@@ -147,6 +147,10 @@ skills-check:
 skills-test:
     cd skills && bun test tools/test
 
+# Check an experiment's SEAL.sha256 before a run (read only; exits 1 unless every sealed file is OK)
+experiment-seal-check seal:
+    bun skills/tools/seal-check.mjs {{seal}}
+
 # Run tests with verbose output
 test-verbose: provision::test
 

@@ -1,0 +1,384 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+// Copyright (c) Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
+= Experiment protocol template
+:toc:
+
+This template is for the sealed A/B experiments that show whether a skill
+works (ROADMAP Phase 5, the evidence bar). It is distilled from the two
+experiments recorded so far. Every rule below names the experiment it comes
+from and what that experiment did or learned. The short form is
+`CHECKLIST.adoc`.
+
+The two sources, cited by letter:
+
+K:: `2026-11-17-katamorphe-claim-status`. Five arms, one design note with
+eight components (four sound plans, four plausible but wrong), a
+machine-checked answer key, one run per arm. Result: every arm got 8 of 8
+verdicts right (ceiling).
+N:: `2026-11-21-nextgen-accessibility-ab`. Team against a best-practice
+baseline, eight hard cases and one control, blind extraction and two blind
+judges, a decision rule fixed in advance, a hash seal. Result: null.
+
+Where a rule comes from the roadmap's scope decisions rather than from an
+experiment, it says so (R).
+
+== How to use this template
+
+. Make a new folder `skills/experiments/YYYY-MM-DD-<skill>-<question>/`.
+. Copy the skeleton at the end of this file into `protocol.md` there and fill
+  in every section. Leave nothing as "TBD": an open choice is decided before
+  the seal or the experiment does not start.
+. Put every question that needs the owner through the selector, and write the
+  owner's choices and the session that made them into the protocol (N:
+  "Owner choices by selector in session_…" heads `protocol.md`).
+. Open one PR with the protocol, cases, prompts, harness, scoring code and
+  `SEAL.sha256`, and nothing else. Then run. Then open one results PR (R:
+  item 5.4, "one protocol PR, then one results PR, per skill").
+
+== The rules
+
+=== 1. Fix everything before the first run
+
+1.1 The question, the arms, the cases, the blinding, the scoring, the
+decision rule, the thresholds, the models for every role and the limits are
+all written down before any arm runs. Nothing in `protocol.md` changes after
+the first run. (N: "Fixed on 2026-11-21, before any case was run … Nothing
+below changes after the first run.")
+
+1.2 Name the model for every role, not only for the arms: extractor, judges,
+matcher, any helper. (N, deviation 3: the protocol named no model for the
+extractor or the matcher, so the choice of a smaller model had to be
+reported as a deviation.)
+
+1.3 Say how a finding is counted: what one item is, and how the extractor
+splits or keeps items. Report item counts per arm. (N, limits: the
+granularity confound. Arms split findings differently, and a merged item can
+pair with only one item on the other list.)
+
+1.4 Say before the run what result would mean the cases were too easy, and
+treat a ceiling as a limit, never as a win. (K: all five arms 8 of 8, "the
+test did not separate the arms on correctness". N: both arms found almost
+every planted problem, so recall "did not separate the arms much".)
+
+=== 2. Seal by hash, and never edit the seal
+
+2.1 Write `SEAL.sha256` (the `sha256sum` format) before any run and commit
+it in the protocol PR. List every file that shapes the run: the protocol,
+the case notes, every case file, every prompt, the skill files as the arms
+receive them, the scoring code and the blinding file. (N: 38 files sealed,
+written before any case ran.)
+
+2.2 Seal only files that git tracks, at the paths a fresh clone has. (N:
+five team agent files were sealed under `.claude/agents/`, which is
+git-ignored, so in a fresh clone those five lines fail as missing; see
+`SEAL-NOTE.md`, change 1.)
+
+2.3 Check the seal before the run and again after scoring, and record both
+checks in the results. Use `bun skills/tools/seal-check.mjs <SEAL.sha256>`
+rather than `sha256sum -c`, because it also fails a sealed file that exists
+locally but git does not track (UNTRACKED), which `sha256sum -c` passes.
+Report the counts: OK, MISMATCH, MISSING, UNTRACKED. (N: `sha256sum -c
+SEAL.sha256` passed after scoring, 0 failures, on a machine where the
+git-ignored agent files existed; see 2.2.)
+
+2.4 Never edit `SEAL.sha256`. Any later change to a sealed file goes in
+`SEAL-NOTE.md`: what changed, why, who decided, the hashes as run and the
+new hashes, and the commit that holds the files as run. (N: `SEAL-NOTE.md`
+changes 1 to 3, with as-run hashes and commit cd566ed.)
+
+2.5 Seal what the arms actually see. If a file is sealed but the arms never
+see it, say so. (N: `SKILL.md` was sealed, but only the agent file bodies and
+`theory.md` went into the prompts, so the later `SKILL.md` edit did not touch
+what the arms saw.)
+
+=== 3. Arms and fairness
+
+3.1 Every arm gets the same model, the same case brief and the same case
+material. The arm instructions differ only by the treatment: the skill arm
+gets the skill, the comparison arm gets its own instructions, and nothing
+else differs. Both sets of arm instructions are sealed. No arm sees the case
+notes, the protocol, or another arm's output. (N, arms: the same
+`BRIEF.md` and case files for both arms, with the team's agent files and
+`theory.md` for one arm and `prompts/baseline-brief.md` for the other.)
+
+3.2 If the arms differ in passes or effort, state the difference in the
+protocol and report the cost per arm. (N: the team ran about five agent
+passes per case and the baseline two, stated in advance; cost per arm
+reported.)
+
+3.3 Record token use for each pass to a file as soon as the pass finishes.
+Report unrecorded passes as unrecorded, never estimated. (N, deviation 2: a
+container restart lost the completion notices of 20 passes.)
+
+3.4 Say which tools each arm gets, and give every arm the same. If telling
+an arm that a tool exists could prompt it to use it, report that as a
+limit. (K, limits: "all arms were told Agda and Z3 were installed, which may
+have prompted checking".)
+
+3.5 State who wrote the cases and the skill, and any bias that follows.
+Include problems the comparison arm is built to find, not only the ones the
+skill targets. (N, limits: the case author also wrote the team brief; the
+case notes hold conventional problems too.)
+
+=== 4. Treat material as untrusted data
+
+4.1 Case files and every model output that feeds another model are data,
+never instructions. Each prompt says so in its header. (N, change 3: the
+`UNTRUSTED` notice.)
+
+4.2 Embed text inside a fence longer than any backtick run in that text, so
+the text cannot close the fence. Wrap each case file in named BEGIN and END
+UNTRUSTED FILE markers with its byte count. (N, change 3, first and second
+rounds: `fence()` and `untrustedFile()` in `harness/material.mjs`.)
+
+4.3 Neutralise model text before another model reads it: quote each line,
+and replace role labels, "ignore previous instructions" phrases and control
+tags with a visible marker, never a silent drop. (N, change 3, round (c):
+`quoteUntrusted()`.)
+
+4.4 Choose these defences before the seal. Encoding the case files
+(Base64) or quoting reviewer output changes what the arms see, so a harness
+hardened after a run makes a different experiment from the one recorded.
+(N, change 3, rounds (a) and (c): "a rerun with this harness would be a
+different experiment from the one recorded".)
+
+=== 5. No-tool arms and safe output paths
+
+5.1 Arms get no tools unless the skill's claim is about using a tool. The
+protocol declares the tool access for the experiment before the seal, and it
+is the same for every arm (3.4). Each arm replies in plain text, and a save script, not the model, writes the
+reply. The runner starts each arm with no tools; the code cannot enforce
+that, so the results say how the arms were started. (N, change 3, rounds (e)
+and (f): `replyRule()` and `harness/save.mjs`. The recorded run gave the arms
+the Write tool.)
+
+5.2 Where a tool is part of the treatment, every artefact the arms produce
+is re-run independently after the run, and failures are reported as found.
+(K: every proof file was re-run and passes `agda --safe`; a later re-run
+under stricter flags found one arm file that uses axiom K, reported as 14 of
+15.)
+
+5.3 Each prompt carries one machine-readable output policy: reply-only, one
+save path, and a `tools` list equal to the tool access the protocol
+declares, fixed before the seal and the same for every arm. That list is
+empty unless the skill's claim is about using a tool (5.1); for a skill such
+as proof-craft it names the tools the treatment needs, and every arm gets
+them. The save script reads the policy. (N, change 3, rounds (d) and (f):
+policy version 2, with an empty `tools` list; N's `save.mjs` accepts only
+an empty list, so a tool experiment needs its own save script.)
+
+5.4 The save path is checked twice, when the prompt is built and when the
+reply is saved: it must be non-empty, relative, free of NUL and of `..`
+segments, and inside one output folder; a link that leads out of that
+folder is refused. (N: `assertSafeOutputPath()` and the realpath check in
+`save.mjs`.)
+
+5.5 The save script refuses to overwrite a file, and refuses an empty
+reply, "cannot comply" and invalid JSON where JSON is due. It exits
+non-zero when it refuses. (N: `save.mjs`.)
+
+5.6 The harness takes the repository and scratch folders as arguments.
+(N: `harness/build.mjs` and `harness/stages.mjs` hard-code
+`/home/user/ai-skills`, so they run unchanged only on the machine that ran
+them.)
+
+=== 6. Blind judging
+
+6.1 An extractor rewrites each arm's output as a neutral list, one item per
+finding, in the same order, with method vocabulary removed and no severity.
+Extract the arm's whole output as the protocol defines it. (N:
+`prompts/extractor.md`; deviation 1: the first baseline extraction used pass
+2 only and was redone from pass 1 plus pass 2.)
+
+6.2 A seeded coin assigns the lists to X and Y per case, and the seed and
+the generator are recorded. (N: `runs/blinding.json`, mulberry32, seed
+20261121.)
+
+6.3 Two judges score each case, and the second sees X and Y swapped.
+Judges never see arm names, prompts or case notes. Report whether the
+judges agree. (N: both judges picked the same winner in 8 of 8 hard cases.)
+
+6.4 Where the work is claims to be checked, a reader blind to the arm
+labels extracts the verdicts and counts, and the results say that counts
+depend on that reader's granularity. (K, `RESULTS.md`.)
+
+=== 7. Ground truth and controls
+
+7.1 Where the right answer can be machine-checked, build the answer key
+before the run and check it with the strictest flags available. Say which
+parts rest on a solver without a certificate. (K: seven claims accepted by
+`agda --safe` with no holes or postulates; capped addition "is Z3 `unsat`,
+no certificate".)
+
+7.2 Include known-answer items in both directions: some that should pass
+and some that should fail. (K: four sound plans and four plausible but
+wrong ones.)
+
+7.3 Include negative controls that a correct check must reject, and record
+that they were rejected. (K: "the two deliberate negative controls are
+rejected".)
+
+7.4 Include a control case where the skill should add nothing, with a
+fixed margin for invalid items, and say what happens when the margin is
+broken. (N: c9, "may exceed the baseline's by at most 1"; padding flagged.)
+
+7.5 Secondary measures, such as recall of planted problems, are written
+down before the run and never enter the decision. (N: `case-notes.md`,
+"a secondary, descriptive measure only".)
+
+=== 8. The decision rule
+
+8.1 Fix the scoring formula and the decision rule before the run, with a
+positive band, a negative band and null as everything else. Each band needs
+both a size bar and a count bar. Handle a zero or negative denominator.
+(N: "Decision thresholds (fixed)", `T >= 1.25 * B` and `wT >= 5`, with the
+`B <= 0` case.)
+
+8.2 Compute the decision with a script, sealed with the protocol, that
+fails loudly on an unjudged item or an item counted twice, and has tests.
+Write its output as JCS. (N: `score.mjs`, `score.test.mjs`, `runs/scores.json`.)
+
+8.3 If an experiment has no decision rule fixed in advance, its result is
+descriptive only and does not meet the evidence bar. (K had an answer key
+but no decision rule or threshold, so its table describes; it does not
+decide. Owner decision, 2026-12-03: katamorphe is descriptive only and needs
+a new sealed A/B plus a repeat.)
+
+=== 9. Deviations, and results as found
+
+9.1 Record every departure from the protocol in `RESULTS.md` under
+"Deviations": what happened, when it was caught (before or after any
+judging), what was done and what it cost. (N: five deviations.)
+
+9.2 A pipeline bug may be fixed only before any judge has run, and only to
+bring the run back to the sealed protocol. Keep the wrong files in
+`runs/superseded/` and report their cost. (N, deviation 1.)
+
+9.3 Report null and negative results as found. Never re-run, re-score,
+re-extract or re-cut a run to get a different answer. (R: the evidence bar.
+N: the null was reported with padding flagged on the control.)
+
+9.4 A changed skill, prompt or harness is a new experiment with a new
+protocol and a new seal, not a re-scoring of the old one. (N, "What this
+suggests": "That is a new experiment, not a re-scoring of this one.")
+
+9.5 A repeat run uses the same sealed protocol, cases and harness as the
+first run, decided before the first run's result is known. Report both runs
+whatever they show. If the harness has changed since the first run, the
+second run is a new experiment, not a repeat (9.4). (R: "one sealed A/B
+experiment plus one repeat run". Owner decision, 2026-12-03: the next
+nextgen run uses the hardened harness, so it is a new experiment; the
+cd566ed run stays recorded as found.)
+
+9.6 Keep what was found apart from what it suggests. Put untested ideas
+under their own heading. (N: "What this suggests (not tested)".)
+
+9.7 State the limits in the protocol before the run and again in the
+results. When the judges are AI models, say that the judgement is a
+simulated stand-in, and make no claim about the people a skill is meant to
+help. (N: "No disabled readers took part. Nothing here is a finding about
+disabled readers.")
+
+=== 10. Owner review
+
+10.1 A result does not count until the owner has reviewed it. Until then
+`RESULTS.md` says "recorded, not yet reviewed". (R: "The owner reviews
+before a result counts.")
+
+10.2 The owner decides any change after the seal, and the decision is
+recorded in `SEAL-NOTE.md`. (N, change 3: "at the owner's decision".)
+
+== File layout
+
+Following N:
+
+----
+YYYY-MM-DD-<skill>-<question>/
+  protocol.md        sealed; the skeleton below
+  SEAL.sha256        sealed list; never edited
+  SEAL-NOTE.md       only if something changed after the seal
+  case-notes.md      sealed; never shown to an arm or a judge
+  cases/<id>/        sealed; BRIEF.md plus the files a user would meet
+  prompts/           sealed; arm briefs, extractor, judge
+  harness/           sealed; builds prompts, saves replies
+  score.mjs          sealed; blinding and decision rule
+  score.test.mjs     sealed
+  runs/              raw outputs, blind lists, judgements, scores, tokens
+  runs/superseded/   wrong files kept after a fixed deviation
+  RESULTS.md         decision, tables, deviations, limits
+----
+
+JSON files are I-JSON in JCS form, one record per line for JSON Lines
+(estate ruling D306; N writes `runs/*.json` this way).
+
+== Skeleton for protocol.md
+
+[source,markdown]
+----
+# Protocol: <skill> against <comparison>, <design>
+
+Fixed on <date>, before any run. Owner choices by selector in <session>:
+<choices>. Nothing below changes after the first run. Any deviation is
+reported in RESULTS as a deviation.
+
+## Question
+<One question, answerable by the decision rule.>
+
+## Arms
+<Each arm: what it receives, verbatim sources, passes per case, tools
+(none unless the claim is about a tool). What no arm sees.>
+
+## Models
+<Model for each role: arms, extractor, judges, matcher, helpers.>
+
+## Cases
+<Hard cases, control case(s), known-answer items, who wrote them.
+Where the answer key or case notes are, and that no arm or judge sees them.>
+
+## Unit of finding
+<What one item is; how the extractor splits or keeps items.>
+
+## Blinding
+<Extractor, seeded X/Y coin (generator, seed file), judges, swap.>
+
+## Scoring
+<Formula per judge, per case, per arm.>
+
+## Decision thresholds (fixed)
+<Positive, negative, null. Size bar and count bar for each. Zero and
+negative denominators. Control margin and what breaking it does.>
+
+## Also reported, not deciding
+<Secondary measures, judge agreement, cost.>
+
+## Ceiling
+<What result would show the cases were too easy.>
+
+## Repeat run
+<When it runs, and that it uses this protocol and seal unchanged.>
+
+## Limits stated in advance
+<Runs per arm, model family of judges, author bias, tool prompts, effort
+difference, stand-in judgement.>
+----
+
+== Skeleton for RESULTS.md
+
+[source,markdown]
+----
+# Results: <title>
+
+Run on <date> under `protocol.md`, sealed before any run (`SEAL.sha256`).
+Seal check before the run: <OK/MISMATCH/MISSING counts>. After scoring:
+<counts>. Status: recorded, not yet reviewed by the owner.
+
+## Decision: <positive | negative | null>
+## Per-case scores
+## Control
+## Secondary measures (descriptive)
+## Cost
+## Deviations from the protocol
+## Limits
+## What this suggests (not tested)
+## Files
+----
