@@ -24,128 +24,48 @@ image:https://api.thegreenwebfoundation.org/greencheckimage/github.com[Green Web
 
 A public library of reusable agent skills, independent of any one estate, with tooling to verify each skill against its source.
 
-[IMPORTANT]
-====
-*This file is a template.* You are reading `README.adoc` from the *RSR template repo*
-(or a freshly-cloned copy of it). Run `just repo-init` to replace every `{{PLACEHOLDER}}`
-token with your project's details, then delete this admonition. Until you do, the
-`{{...}}` markers below are intentional placeholders, not content.
-====
-
 == What this is
 
-A new repository scaffolded from the *Rhodium Standard Repository (RSR)* template:
-a batteries-included starting point that ships with CI/CD, machine-readable project
-metadata, an AI-agent gatekeeper protocol, a formally-typed ABI/FFI seam
-(Idris2 + Zig), container and reproducible-build scaffolding, and governance
-infrastructure — all wired and passing the RSR validators on day one.
+`ai-skills` holds three things:
 
-Replace this section with a description of *your* project once initialised.
+. *Skills*: portable Agent Skills (`<name>/SKILL.md` plus reference files) in `skills/skills/`.
+. *Tools that verify them*: plain JavaScript modules in `skills/tools/`, run with Bun. They render a skill from its data, check its format and family rules, and check that the committed output matches a fresh render.
+. *Experiments that show whether a skill works*: sealed protocols, answers and results in `skills/experiments/`. Null results are reported as found.
+
+It is not a marketplace. The owner curates what goes in.
+
+== Where it stands today
+
+The repository is incubating and experimental. Nothing here is released: there is no tag and no signed archive yet.
+
+* There are ten skills in `skills/skills/`. Only one, `seam-architect`, is built from data (`skills/data/seam-architect/`) and checked by `skills/tools/check.mjs`. The other nine are hand-written `SKILL.md` files that no tool checks yet.
+* Two experiments are recorded, each with a single run: `katamorphe` (a ceiling result, every arm correct) and `nextgen-accessibility-team` (a null result). No skill has the planned two runs yet.
+* The planned work is in link:docs/status/ROADMAP.adoc[`docs/status/ROADMAP.adoc`]: every skill as data, an Idris2 specification of the skill format, hardening, evidence for each skill, a read-only catalogue site, and signed tagged releases.
+
+Not built yet: the catalogue site (`www/`), the format specification (`src/`), and releases.
 
 == Quick start
 
+You need link:https://bun.sh[Bun] and link:https://just.systems[just]. The repository's `mise.toml` pins the wider toolchain.
+
 [source,bash]
 ----
-# 1. Create a repo from this template (or clone it), then from the repo root:
-mise trust                    # allow this repository's mise.toml (needed without a TTY)
-mise install                  # the toolchain, including the yq repo-init needs
-mise exec -- just repo-init   # interactive bootstrap: fills every {{PLACEHOLDER}}
+# Render skills/skills/ from skills/data/, then check everything
+bun skills/tools/build.mjs
+bun skills/tools/check.mjs
 
-# 2. See the available tasks:
-mise exec -- just             # lists all phases (build, test, validate, audit, ...)
+# The tools' own tests
+(cd skills && bun test tools/test)
 
-# 3. Check the repo still satisfies the RSR shape:
-mise exec -- just validate    # structure + metadata checks
+# The same steps through the Justfile, as part of the full test suite
+just test
 ----
 
-`mise exec --` puts the toolchain on `PATH` for that one command. Once mise is
-activated in your shell (`eval "$(mise activate bash)"`, or your shell's
-equivalent), plain `just` works and the prefix can be dropped.
-
-`just repo-init` prompts for the project name, owner, author, licence contact, and the
-other values listed in `.machine_readable/ai/PLACEHOLDERS.adoc`, substitutes them
-across the tree, validates the result, and (if available) runs the `k9-svc` checks.
-
-[[ai-install]]
-== AI-Assisted Installation (Recommended)
-
-=== Just say it
-
-Say this to any AI assistant that can read a URL and run commands (or give you
-commands to paste):
-
-[source,text]
-----
-Create a new repository from https://github.com/metadatastician/ai-skills
-----
-
-The URL is the key: it leads the assistant to
-link:docs/AI_INSTALLATION_GUIDE.adoc[`docs/AI_INSTALLATION_GUIDE.adoc`], the
-complete step-by-step recipe. The assistant checks your system, installs the
-prerequisites, instantiates the template with `just repo-init`, and verifies the
-result with `just doctor`.
-
-* "Set up ai-skills so I can work on the template itself — https://github.com/metadatastician/ai-skills"
-* `./launcher.sh --ai-setup` (or `just ai-setup`) prints the line and the guide path.
-
-=== What you will be asked
-
-. Your operating system (Linux, macOS, or Windows via WSL2).
-. The new project's name, owner, author and licence contact (the values listed in
-  `.machine_readable/ai/PLACEHOLDERS.adoc`).
-. To confirm the privacy notice below.
-
-=== Privacy and security
-
-[IMPORTANT]
-====
-Setting up ai-skills clones this repository and installs its developer
-tools per-user with mise (no administrator rights, nothing sent anywhere).
-`just repo-init` rewrites files only inside the new checkout; it creates no
-remote repository and pushes nothing until you do.
-====
-
-=== Minting without a terminal
-
-Agents and CI can mint non-interactively: set `RSR_NON_INTERACTIVE=1` and pass
-the answers as environment variables named like the prompts' variables in
-`build/just/repo-init.just` (`PROJECT_NAME`, `REPO`, `OWNER`, `AUTHOR` and
-`AUTHOR_EMAIL` are required; any other answer left unset is blank or takes its
-default). Piping the answers to stdin in prompt order also works.
-
-=== Troubleshooting
-
-Run `just doctor`; each FAIL carries a code explained in
-link:docs/SETUP.adoc#troubleshooting[`docs/SETUP.adoc` §Troubleshooting], and
-`just heal` applies the automatic fixes. Prefer to do it yourself? The full
-manual route is link:docs/SETUP.adoc[`docs/SETUP.adoc`]; developers and
-maintainers can brief an AI with `just ai-warmup dev` / `just ai-warmup maintainer`.
-
-== What you get
-
-* *Machine-readable metadata* (`.machine_readable/descriptiles/`) — `STATE`, `META`,
-  `ECOSYSTEM`, `PLAYBOOK`, `AGENTIC`, `NEUROSYM`, `CLADE`, and `anchors/ANCHOR`,
-  in deed, so tools and agents can read the project's state and boundaries.
-* *AI gatekeeper protocol* — `ai-skills_chora.deed` (the repo deed) is the
-  universal entry point that tells an AI agent how to work in this repo before it
-  touches anything; it carries the AI allocation policy and the ply directory tree.
-* *Typed ABI/FFI seam* — `src/interface/Abi/` (Idris2 type + layout proofs) over
-  `src/interface/ffi/` (Zig implementation), with generated C headers.
-* *CI/CD* — GitHub Actions for quality, security (CodeQL, Scorecard, secret
-  scanning), multi-forge mirroring, and RSR anti-pattern enforcement.
-* *Supply-chain & reproducibility* — container layering (stapeln), Guix shells,
-  SBOM, and signing hooks.
-* *Governance* — `GOVERNANCE.adoc`, `MAINTAINERS.adoc`, `.github/` community health
-  files, and a release `AUDIT.adoc` gate.
+`check.mjs` prints `NOT RUN` for any check whose input is missing, such as the source text kept in a private overlay. A `NOT RUN` is never a pass. Details are in link:skills/README.md[`skills/README.md`].
 
 == Governance badges
 
-The *K9 conformance* badge in the row at the top becomes live after
-`just repo-init` replaces the owner and repository placeholders in its URL,
-GitHub Pages is enabled with source "GitHub Actions", and an eligible push to
-`main` publishes it. `.github/workflows/dogfood-gate.yml` stages it and
-`.github/workflows/pages.yml` deploys it with the repository's GitHub Pages
-site; it is read back through the shields endpoint.
+The *K9 conformance* badge in the row at the top is served from the GitHub Pages site and is not live yet (roadmap item 6.3). `.github/workflows/dogfood-gate.yml` stages it and `.github/workflows/pages.yml` deploys it.
 
 [cols="1,3",options="header"]
 |===
@@ -163,15 +83,11 @@ site; it is read back through the shields endpoint.
   earlier green badge with grey.
 |===
 
-* The badge is *generated output*, served from the Pages site. It is not written
-  to a branch because the estate's branch ruleset requires a pull request for
-  every branch write; a Pages deployment is not one.
-* Nothing in the badge pipeline can turn a failing validation green: only a
-  lane that ran and passed, with its artifact present, renders brightgreen.
+Nothing in the badge pipeline can turn a failing validation green. The full operational contract is in link:.github/workflows/README.adoc[`.github/workflows/README.adoc`].
 
-The full operational contract - the exact state table, how API errors are
-classified, how concurrent publications are serialised, and how to repair a bad
-file - is in link:.github/workflows/README.adoc[`.github/workflows/README.adoc`].
+== Contributing
+
+Contributions are owner-curated. Outside pull requests are welcome in the data layout (`skills/data/<name>/`), with the checks passing and a two-run A/B experiment. A contributor guide for skills is planned (roadmap item 7.4). `CONTRIBUTING.adoc` covers working on the repository's template spine, not adding skills.
 
 == Repository map
 
@@ -179,28 +95,31 @@ The authoritative map is generated, so it cannot drift from the tree:
 link:docs/architecture/REPOSITORY-MAP.adoc[docs/architecture/REPOSITORY-MAP.adoc]
 (regenerate with `just repo-map`; CI fails if it is stale).
 
-The short version:
-
 [cols="1,3"]
 |===
 | Path | What lives there
 
-| `README.adoc`, `CLAUDE.md` | Start here - humans and AI agents respectively.
-| `src/`, `tests/`           | The code and its tests.
-| `docs/`                    | Human documentation, including the full map above.
-| `.machine_readable/`        | Manifests, contractiles and policies that tools read.
-| `build/`, `Justfile`       | Every task runs through `just`; phases live in `build/just/`.
-| `ci/`, `.github/`          | CI configuration; GitHub reads `.github/` and no other path.
+| `skills/skills/`      | The skills themselves.
+| `skills/data/`        | The source of truth for each skill built from data.
+| `skills/tools/`       | The build, check, import and recovery tools, with tests.
+| `skills/experiments/` | Recorded experiments: protocol, answers, results.
+| `docs/`               | Human documentation, including the roadmap in `docs/status/`.
+| `.machine_readable/`  | Manifests, contractiles and policies that tools read.
+| `build/`, `Justfile`  | Every task runs through `just`; phases live in `build/just/`.
+| `ci/`, `.github/`     | CI configuration; GitHub reads `.github/` and no other path.
+| `benches/`, `benchmarks/` | The benchmark workloads and the notes on their baseline.
 |===
+
+Some directories (`src/`, `www/`, `features/`) came with the repository template and are not yet wired to the skills library. The roadmap says what each is for.
 
 == Where to go next
 
-* link:docs/architecture/REPOSITORY-MAP.adoc[The repository map] — generated; what every directory is for.
-* link:docs/EXPLAINME.adoc[EXPLAINME] — the engineering deep-dive: how the pieces actually work.
-* link:docs/AFFIRMATION.adoc[AFFIRMATION] — the dated, signed honesty snapshot of the repo's true state.
-* link:docs/AUDIT.adoc[AUDIT] — the release audit gate.
-* link:docs/AI_INSTALLATION_GUIDE.adoc[AI installation guide] — for agents instantiating this template.
-* link:.machine_readable/ai/PLACEHOLDERS.adoc[PLACEHOLDERS] — the full placeholder reference.
+* link:docs/status/ROADMAP.adoc[The roadmap], what is planned and what is done.
+* link:skills/README.md[The skills library notes], the data layout and the tools.
+* link:docs/architecture/REPOSITORY-MAP.adoc[The repository map], generated; what every directory is for.
+* link:docs/EXPLAINME.adoc[EXPLAINME], the engineering deep-dive.
+* link:docs/AFFIRMATION.adoc[AFFIRMATION], the dated, signed honesty snapshot of the repo's state.
+* link:docs/AUDIT.adoc[AUDIT], the release audit gate.
 
 == Licence
 
