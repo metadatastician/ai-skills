@@ -78,9 +78,18 @@ and this file does not invent a replacement.
 . Collect at least ten distinct runs from `main`. Put each in a folder named
   with the digits of its run id, for example `runs/123456/run.json`. The script
   takes the run id from that folder name and refuses duplicates.
-. Run `scripts/compute-bench-baseline.sh runs/*/run.json > benches/baseline.json`.
-  It refuses fewer than ten runs, and refuses runs that disagree on the
-  workload set or the iteration counts. It writes canonical I-JSON (JCS).
+. Write to a new file first, and replace the baseline only if the script
+  succeeds. A redirect straight into `benches/baseline.json` empties it when
+  the script refuses its input:
++
+[source,bash]
+----
+scripts/compute-bench-baseline.sh runs/*/run.json > baseline.new.json \
+  && mv baseline.new.json benches/baseline.json
+----
++
+The script refuses fewer than ten runs, and refuses runs that disagree on the
+workload set or the iteration counts. It writes canonical I-JSON (JCS).
 . Update the table above from the new file, and keep the note in the baseline
   consistent with the gate's limits.
 . Run `bash scripts/check-bench-regression.sh <a run> benches/baseline.json`
