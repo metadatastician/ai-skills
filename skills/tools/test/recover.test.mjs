@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MPL-2.0
+// SPDX-FileCopyrightText: 2026 Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
 // Findings 2-6: recover-skills.mjs containment, cache/version keys, entity decoding, malformed JSONL.
 import test from "node:test";
 import assert from "node:assert/strict";

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MPL-2.0
+// SPDX-FileCopyrightText: 2026 Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
 // Finding 9: the destination must lie inside the tools root (skills/, DEFAULT_ROOT). The importer reads
 // that root from its own location, so the paste file lives in a scratch directory inside it, removed afterwards.
 import test from "node:test";

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MPL-2.0
+// SPDX-FileCopyrightText: 2026 Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
 // Findings 7 and 8: YAML flow collections accepted as strings; AGENTSKILLS_BIN executed from the environment.
 import test from "node:test";
 import assert from "node:assert/strict";
