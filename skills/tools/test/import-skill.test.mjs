@@ -238,3 +238,33 @@ test("R1 inline YAML comments are not part of a value, quoted or plain", () => {
   assert.deepEqual(formatProblems("---\n" + fm + "---\n", "demo"), []);
   assert.match(String((() => { try { frontmatterFields("name: 'demo' trailing\ndescription: d\n"); } catch (e) { return e; } })()), /not a string/);
 });
+
+test("R4 the executable bit survives import and build", () => {
+  const root = tmp("import-exec-");
+  try {
+    const src = path.join(root, "in", "demo");
+    fs.mkdirSync(path.join(src, "scripts"), { recursive: true });
+    fs.writeFileSync(path.join(src, "SKILL.md"), SKILL_MIN);
+    fs.writeFileSync(path.join(src, "scripts", "run.sh"), "#!/bin/sh\necho hi\n", { mode: 0o755 });
+    fs.writeFileSync(path.join(src, "scripts", "data.txt"), "plain\n", { mode: 0o644 });
+    const r = run("import-skill.mjs", [src, "--root", root]);
+    assert.equal(r.status, 0, r.out);
+    build(root, path.join(root, "out"));
+    const mode = (f) => fs.statSync(path.join(root, "out", "demo", "scripts", f)).mode & 0o111;
+    assert.notEqual(mode("run.sh"), 0, "run.sh lost its executable bit");
+    assert.equal(mode("data.txt"), 0, "data.txt became executable");
+  } finally { rm(root); }
+});
+
+test("R4 check.mjs reports a changed executable bit as drift", () => {
+  const root = tmp("check-exec-");
+  try {
+    fs.cpSync(path.join(SKILLS, "data"), path.join(root, "data"), { recursive: true });
+    build(root, path.join(root, "skills"));
+    assert.equal(run("check.mjs", ["--root", root]).status, 0);
+    fs.chmodSync(path.join(root, "skills", "seam-architect", "references", "glossary.md"), 0o755);
+    const r = run("check.mjs", ["--root", root]);
+    assert.equal(r.status, 1, r.out);
+    assert.match(r.out, /executable bit differs: references\/glossary\.md/);
+  } finally { rm(root); }
+});

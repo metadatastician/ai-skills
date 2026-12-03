@@ -97,6 +97,19 @@ function renderVerbatim(data, body) {
   return files;
 }
 
+// Places of the verbatim file sections marked executable. "executable" is either absent or true, and only on a
+// file section: SKILL.md itself is never executable.
+export function executables(data) {
+  const out = new Set();
+  if (data.layout !== "verbatim") return out;
+  for (const s of data.sections) {
+    if (s.executable === undefined) continue;
+    if (s.executable !== true || s.place === "SKILL.md") throw new Error(`section ${s.id}: executable must be absent or true, and only on a file section`);
+    out.add(s.place);
+  }
+  return out;
+}
+
 export function render(data, body) {
   if (data.layout === "verbatim") return renderVerbatim(data, body);
   if (data.layout !== undefined) throw new Error(`unknown layout ${JSON.stringify(data.layout)}`);
@@ -168,8 +181,9 @@ export function build(root, outroot) {
     const { data, body } = loadSkill(root, dirName);
     assertSegment(data.name, `data/${dirName}: manifest name`);
     const skillDir = resolveInside(outroot, data.name);
+    const exec = executables(data);
     const files = Object.entries(render(data, body)).map(([rel, text]) => {
-      try { return [resolveInside(outroot, rel, data.name), text]; }
+      try { return [resolveInside(outroot, rel, data.name), text, exec.has(rel)]; }
       catch (e) { throw new Error(`data/${dirName}: section place ${JSON.stringify(rel)}: ${e.message}`); }
     });
     // Two places that resolve to one file ("a/b.md" and "a//b.md") would let one silently overwrite the other.
@@ -179,9 +193,10 @@ export function build(root, outroot) {
   }
   for (const { skillDir, files } of plan) {
     fs.rmSync(skillDir, { recursive: true, force: true });
-    for (const [p, text] of files) {
+    for (const [p, text, x] of files) {
       fs.mkdirSync(path.dirname(p), { recursive: true });
       fs.writeFileSync(p, text, "utf8");
+      if (x) fs.chmodSync(p, 0o755);
     }
   }
   return plan.map((p) => p.name);

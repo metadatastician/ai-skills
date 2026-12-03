@@ -27,14 +27,14 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { DEFAULT_ROOT, manifestText, render } from "./build.mjs";
+import { DEFAULT_ROOT, executables, manifestText, render } from "./build.mjs";
 import { assertSegment, resolveInside } from "./contain.mjs";
 import { decodeUtf8, firstH1, frontmatterFields, splitFrontmatter, splitSections } from "./skillmd.mjs";
 
 const NAME = /^[\p{Ll}\p{Nd}]+(-[\p{Ll}\p{Nd}]+)*$/u;
 const byCodeUnit = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 
-// Every file below dir, as { rel, text }, sorted by path. Nothing is followed; anything unusual is refused.
+// Every file below dir, as { rel, text, exec }, sorted by path; exec is true when any execute bit is set. Nothing is followed; anything unusual is refused.
 export function readTree(dir) {
   const out = [];
   const rec = (abs, rel) => {
@@ -47,7 +47,7 @@ export function readTree(dir) {
       const st = fs.lstatSync(p);
       if (st.isSymbolicLink()) throw new Error(`refusing symlink ${r}`);
       if (st.isDirectory()) rec(p, r);
-      else if (st.isFile()) out.push({ rel: r, text: decodeUtf8(fs.readFileSync(p), r) });
+      else if (st.isFile()) out.push({ rel: r, text: decodeUtf8(fs.readFileSync(p), r), exec: (st.mode & 0o111) !== 0 });
       else throw new Error(`refusing ${r}: not a regular file or directory`);
     }
   };
@@ -61,6 +61,7 @@ const slug = (s) => s.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().re
 export function importSkill(tree, dirName) {
   const main = tree.find((f) => f.rel === "SKILL.md");
   if (!main) throw new Error("no SKILL.md at the top of the skill directory");
+  if (main.exec) throw new Error("SKILL.md is executable, which is not supported");
   const { frontmatter, body } = splitFrontmatter(main.text);
   const fields = frontmatterFields(frontmatter);
   if (fields.name === undefined) throw new Error("frontmatter has no name");
@@ -84,6 +85,7 @@ export function importSkill(tree, dirName) {
     if (f.rel === "SKILL.md") continue;
     const id = uniq(slug(f.rel.replace(/\.[^./]*$/, "")));
     const s = { id, title: f.rel, kind: "file", place: f.rel, body: id + path.posix.extname(f.rel) };
+    if (f.exec) s.executable = true;
     bodies[s.body] = f.text;
     sections.push(s);
   }
@@ -101,6 +103,9 @@ export function importSkill(tree, dirName) {
   const keys = [...new Set([...Object.keys(files), ...Object.keys(want)])].sort(byCodeUnit);
   const bad = keys.filter((k) => files[k] !== want[k]);
   if (bad.length) throw new Error(`render is not byte-identical to the original: ${JSON.stringify(bad)}`);
+  const exec = executables(stored);
+  const badX = tree.filter((f) => f.rel !== "SKILL.md" && Boolean(f.exec) !== exec.has(f.rel)).map((f) => f.rel);
+  if (badX.length) throw new Error(`executable bit would not survive the round trip: ${JSON.stringify(badX)}`);
   return { manifest: stored, bodies };
 }
 

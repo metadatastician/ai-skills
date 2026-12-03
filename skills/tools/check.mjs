@@ -43,6 +43,8 @@ function walk(dir, rel = "") {
   return out.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
 }
 
+const isExec = (p) => (fs.statSync(p).mode & 0o111) !== 0;
+
 function treeDiff(fresh, actual) {
   if (!fs.existsSync(actual)) return [`${actual} does not exist`];
   const a = new Set(walk(fresh)), b = new Set(walk(actual));
@@ -50,6 +52,7 @@ function treeDiff(fresh, actual) {
   for (const f of a) {
     if (!b.has(f)) diff.push(`missing: ${f}`);
     else if (!fs.readFileSync(path.join(fresh, f)).equals(fs.readFileSync(path.join(actual, f)))) diff.push(`differs: ${f}`);
+    else if (isExec(path.join(fresh, f)) !== isExec(path.join(actual, f))) diff.push(`executable bit differs: ${f}`);
   }
   for (const f of b) if (!a.has(f)) diff.push(`unexpected: ${f}`);
   return diff;
