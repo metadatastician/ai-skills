@@ -35,6 +35,20 @@ bun skills/tools/inventory.mjs --overlay DIR
 
 `check.mjs` fails if the output is not valid Agent Skills format (checked natively), if a required section for the skill's family is missing, if any line of the source text is absent from the output (needs the source in the overlay), or if `skills/` differs from a fresh render. The third-party `agentskills` validator runs only when you pass `--agentskills PATH` naming its executable; without the flag the check reports `NOT AVAILABLE (not run)` on its own line and does not fail. `tools/import-seam.mjs <paste.txt> <data/seam-architect>` is the one-off importer that created the data layout from a pasted source text.
 
+### Importing a hand-written skill
+
+```bash
+bun skills/tools/import-skill.mjs skills/skills/<name> [--root DIR]
+```
+
+`tools/import-skill.mjs` reads any hand-written skill directory (`SKILL.md` and every other file under it: `references/`, `agents/`, `assets/`, `evals/`, `scripts/`, `PROVENANCE.md`) and writes `data/<name>/` in the `verbatim` layout. The manifest then also holds:
+
+- `layout`: `"verbatim"`. A manifest without `layout` uses the original seam-architect layout, unchanged.
+- `frontmatter`: the frontmatter text between the two `---` lines, exactly as written. `name`, `description`, and `version` and `family` when the frontmatter has `metadata.version` or `metadata.family`, are parsed from it; `build.mjs` refuses a manifest whose fields disagree with this text. A family is never invented: without `metadata.family` it is left out (unassigned), and `check.mjs` then fails the family rule.
+- `sections`: first the parts of `SKILL.md` in order (`kind` `preamble` for the text before the first `## ` heading, then `section` for each `## ` heading, never split inside a fenced code block; `place` `core`), then one section of `kind` `file` per other file, whose `place` is its path and whose body keeps its extension (`sections/<id>.svg`, `sections/<id>.json`, ...). These kinds are structural; family kinds are not assigned by the importer.
+
+The build writes `---`, the frontmatter, `---`, then the core section bodies with nothing added, and every file section to its place, so the output is the original byte for byte. The importer proves this in memory before it writes anything and fails if it does not hold. It also fails, writing nothing, on a symlink anywhere in the skill tree, a file or file name that is not valid UTF-8, anything that is not a regular file or directory, an empty directory, a frontmatter name that differs from the directory name or is not a plain name, frontmatter delimiters that are not `---` with LF, block-scalar or multi-line `name`/`description`, and a destination that already exists or lies outside the root.
+
 ## Recovering skills from chat exports
 
 `tools/recover-skills.mjs` searches exported AI chat histories (`.json`, `.jsonl`, `.ndjson`, files or whole directories) for long messages that look like skill texts: it walks every JSON value generically, scores each string of at least `--min-words` words (default 300) against a list of skill features and, when a names file is given (`--names FILE`, or `names.txt` in the overlay), the names in it (a short name, "Use when", an `Instructions` line, a version marker, typical headings, a "You are ..." opener, YAML frontmatter), de-duplicates identical texts and writes every distinct version under `recovered/<name>/`, longest first, together with `recovered/INDEX.md` (skill, rank, words, date, role, conversation title, source file, score, features, hash, and all locations).
