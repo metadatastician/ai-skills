@@ -27,11 +27,17 @@ export const RULES = ["segmentOk", "frontmatterOk", "placeOk", "bodyOk", "family
 const MANIFEST_KEYS = new Set(["name", "family", "version", "title", "subtitle", "description", "source", "sections"]);
 const SECTION_KEYS = new Set(["id", "title", "kind", "place", "when", "question", "body"]);
 
+// Parse one golden file; a malformed file is reported by its path, not as a bare SyntaxError.
+function readJson(file) {
+  try { return JSON.parse(fs.readFileSync(file, "utf8")); }
+  catch (e) { throw new Error(`${file}: ${e.message}`); }
+}
+
 export function loadGolden() {
   const dir = path.join(GOLDEN, "cases");
   return fs.readdirSync(dir).sort((a, b) => (a < b ? -1 : a > b ? 1 : 0)).map((id) => {
     const d = path.join(dir, id);
-    const expect = JSON.parse(fs.readFileSync(path.join(d, "expect.json"), "utf8"));
+    const expect = readJson(path.join(d, "expect.json"));
     if (!Array.isArray(expect.fails) || !expect.fails.every((r) => RULES.includes(r))) {
       throw new Error(`golden case ${id}: expect.json fails must list rule names from ${RULES.join(", ")}`);
     }
@@ -39,8 +45,8 @@ export function loadGolden() {
     const fam = path.join(d, "families.json");
     return {
       id, dir: d, expect,
-      manifest: JSON.parse(fs.readFileSync(path.join(d, "manifest.json"), "utf8")),
-      families: fs.existsSync(fam) ? JSON.parse(fs.readFileSync(fam, "utf8")) : null,
+      manifest: readJson(path.join(d, "manifest.json")),
+      families: fs.existsSync(fam) ? readJson(fam) : null,
     };
   });
 }
@@ -58,26 +64,23 @@ function onlyKeys(obj, allowed, what) {
   for (const k of Object.keys(obj)) if (!allowed.has(k)) throw new Error(`${what}: field ${JSON.stringify(k)} is not modelled by the specification`);
 }
 
-function manifestTerm(m, id) {
+// Most cases share most sections and texts, so each distinct section is one named term (sec0, sec1, ...), each
+// distinct title, subtitle, description and source one named string (text0, ...), and a manifest uses the names. This keeps the module small: every line of it is scanned by scripts/check-escape-hatches.sh.
+function sectionTerm(s, w) {
+  onlyKeys(s, SECTION_KEYS, w);
+  const place = s.place === "core" ? "Core" : `(Ref ${str(s.place, w + " place")})`;
+  return `MkSection ${str(s.id, w + " id")} ${str(s.title, w + " title")} ${str(s.kind, w + " kind")} ${place} ${maybe(s.when, w + " when")} ${maybe(s.question, w + " question")} ${str(s.body, w + " body")}`;
+}
+
+function manifestTerm(m, id, secName, textName) {
   onlyKeys(m, MANIFEST_KEYS, `golden case ${id}`);
   if (!Array.isArray(m.sections)) throw new Error(`golden case ${id}: sections must be a list`);
-  const secs = m.sections.map((s, i) => {
-    const w = `golden case ${id} section ${i}`;
-    onlyKeys(s, SECTION_KEYS, w);
-    const place = s.place === "core" ? "Core" : `(Ref ${str(s.place, w + " place")})`;
-    return `MkSection ${str(s.id, w + " id")} ${str(s.title, w + " title")} ${str(s.kind, w + " kind")} ${place}\n      ${maybe(s.when, w + " when")}\n      ${maybe(s.question, w + " question")}\n      ${str(s.body, w + " body")}`;
-  });
-  return [
-    "MkManifest",
-    "  " + str(m.name, id + " name"),
-    "  " + str(m.family, id + " family"),
-    "  " + str(m.version, id + " version"),
-    "  " + str(m.title, id + " title"),
-    "  " + maybe(m.subtitle, id + " subtitle"),
-    "  " + str(m.description, id + " description"),
-    "  " + maybe(m.source, id + " source"),
-    "  [ " + secs.join("\n  , ") + "\n  ]",
-  ].join("\n");
+  const names = m.sections.map((s, i) => secName(sectionTerm(s, `golden case ${id} section ${i}`)));
+  const t = (v, what) => textName(str(v, `${id} ${what}`));
+  const mt = (v, what) => (v === undefined ? "Nothing" : `(Just ${t(v, what)})`);
+  return `MkManifest ${str(m.name, id + " name")} ${str(m.family, id + " family")} ${str(m.version, id + " version")} `
+    + `${t(m.title, "title")} ${mt(m.subtitle, "subtitle")} ${t(m.description, "description")} ${mt(m.source, "source")}\n`
+    + `  [${names.join(", ")}]`;
 }
 
 function tableTerm(families, id) {
@@ -112,26 +115,39 @@ export function renderIdris(cases = loadGolden()) {
     "%default total",
   ];
   const first = cases[0];
+  const sectionNames = new Map(); // section term -> its name
+  const secName = (term) => {
+    if (!sectionNames.has(term)) sectionNames.set(term, `sec${sectionNames.size}`);
+    return sectionNames.get(term);
+  };
+  const texts = new Map(); // string literal -> its name
+  const textName = (lit) => {
+    if (!texts.has(lit)) texts.set(lit, `text${texts.size}`);
+    return texts.get(lit);
+  };
+  const body = [];
   for (const c of cases) {
     const n = ident(c.id);
     const table = tableTerm(c.families, c.id);
     const fails = "[" + c.expect.fails.map((r) => str(r, "rule")).join(", ") + "]";
-    out.push(
+    body.push(
       "",
       `||| ${c.id}: ${c.expect.note}`,
       "public export",
       `${n} : Manifest`,
-      `${n} =\n  ${manifestTerm(c.manifest, c.id).split("\n").join("\n  ")}`,
-      "",
+      `${n} =\n  ${manifestTerm(c.manifest, c.id, secName, textName)}`,
       "export",
       `${n}Fails : failingRules Frontmatter.asciiClass ${table} Golden.${n} = ${fails}`,
       `${n}Fails = Refl`,
-      "",
       "export",
       `${n}Verdict : checkOk Frontmatter.asciiClass ${table} Golden.${n} = ${c.expect.fails.length === 0 ? "True" : "False"}`,
       `${n}Verdict = Refl`,
     );
   }
+  out.push("", "-- The distinct texts and sections of the golden manifests.");
+  for (const [lit, name] of texts) out.push("public export", `${name} : String`, `${name} = ${lit}`);
+  for (const [term, name] of sectionNames) out.push("public export", `${name} : Section`, `${name} = ${term}`);
+  out.push(...body);
   out.push(
     "",
     "||| The rule names agree with RULES in skills/tools/golden-idris.mjs.",

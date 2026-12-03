@@ -18,100 +18,116 @@ import SkillFormat.Manifest
 
 %default total
 
+-- The distinct texts and sections of the golden manifests.
+public export
+text0 : String
+text0 = "Seam Architect: Advanced System Boundary & Integration Analyzer"
+public export
+text1 : String
+text1 = "Complete Skill Specification v2.0"
+public export
+text2 : String
+text2 = "Advanced System Boundary & Integration Analyzer. Analyzes architecture seams, integration points, contract definitions, coupling, resilience, failure modes, Conway's Law alignment, and data flow across distributed systems. Use when analyzing system boundaries, mapping integration points, running seam audits, tracing requests across boundaries, running chaos or failure analysis, or evaluating architectural options."
+public export
+text3 : String
+text3 = "originals/raw/seam-architect.paste.txt"
+public export
+text4 : String
+text4 = "Analyzes architecture seams."
+public export
+sec0 : Section
+sec0 = MkSection "x" "X" "glossary" Core Nothing Nothing "sub/x.md"
+public export
+sec1 : Section
+sec1 = MkSection "section-0" "SECTION 0: SKILL METADATA & ACTIVATION" "modes" Core Nothing Nothing "section-0.md"
+public export
+sec2 : Section
+sec2 = MkSection "section-1" "SECTION 1: CORE MANDATE" "mandate" Core Nothing Nothing "section-1.md"
+public export
+sec3 : Section
+sec3 = MkSection "section-2" "SECTION 2: MULTI-PERSPECTIVE ANALYTICAL FRAMEWORKS" "lenses-intro" Core Nothing Nothing "section-2.md"
+public export
+sec4 : Section
+sec4 = MkSection "lens-a" "LENS A: THE WIRE (Technical Integration)" "lens" (Ref "references/lens-a-the-wire.md") Nothing (Just "Question: How do these systems physically communicate?") "lens-a.md"
+public export
+sec5 : Section
+sec5 = MkSection "lens-b" "LENS B: CONWAY'S LAW (Organizational Alignment)" "lens" (Ref "references/lens-b-conways-law.md") Nothing (Just "Question: Do the team boundaries match the system boundaries?") "lens-b.md"
+public export
+sec6 : Section
+sec6 = MkSection "lens-c" "LENS C: THE RUN (Operational Readiness)" "lens" (Ref "references/lens-c-the-run.md") Nothing (Just "Question: When this seam fails at 3 AM on a Saturday, what happens?") "lens-c.md"
+public export
+sec7 : Section
+sec7 = MkSection "lens-d" "LENS D: THE GATE (Security Boundaries)" "lens" (Ref "references/lens-d-the-gate.md") Nothing (Just "Question: What trust assumptions change at this seam, and are they defended?") "lens-d.md"
+public export
+sec8 : Section
+sec8 = MkSection "lens-e" "LENS E: THE BREAK (Chaos & Failure Analysis)" "lens" (Ref "references/lens-e-the-break.md") Nothing (Just "Question: What is the worst thing that can happen at this seam, and are we ready?") "lens-e.md"
+public export
+sec9 : Section
+sec9 = MkSection "lens-f" "LENS F: THE FLOW (Data Consistency & Integrity)" "lens" (Ref "references/lens-f-the-flow.md") Nothing (Just "Question: Does data stay correct, complete, and coherent as it crosses seams?") "lens-f.md"
+public export
+sec10 : Section
+sec10 = MkSection "lens-g" "LENS G: THE EVOLUTION (Future-Proofing & Adaptability)" "lens" (Ref "references/lens-g-the-evolution.md") Nothing (Just "Question: How well will this seam accommodate change?") "lens-g.md"
+public export
+sec11 : Section
+sec11 = MkSection "lens-h" "LENS H: THE COST (Economic & Resource Analysis)" "lens" (Ref "references/lens-h-the-cost.md") Nothing (Just "Question: What does this seam cost to build, run, and maintain?") "lens-h.md"
+public export
+sec12 : Section
+sec12 = MkSection "section-3" "SECTION 3: ANALYTICAL WORKFLOWS" "workflows" Core Nothing Nothing "section-3.md"
+public export
+sec13 : Section
+sec13 = MkSection "section-4" "SECTION 4: OUTPUT ARTIFACTS" "outputs" Core Nothing Nothing "section-4.md"
+public export
+sec14 : Section
+sec14 = MkSection "section-5" "SECTION 5: INTERACTION PATTERNS" "interaction" Core Nothing Nothing "section-5.md"
+public export
+sec15 : Section
+sec15 = MkSection "section-6" "SECTION 6: SPECIALIZED ANALYSIS TEMPLATES" "templates" (Ref "references/specialized-templates.md") (Just "when the architecture includes an API gateway or BFF, event-driven integration, a shared database, a legacy monolith, or multi-cloud or hybrid seams") Nothing "section-6.md"
+public export
+sec16 : Section
+sec16 = MkSection "section-7" "SECTION 7: SEAM PATTERN CATALOG" "patterns" (Ref "references/pattern-catalog.md") (Just "when naming or recommending an integration pattern") Nothing "section-7.md"
+public export
+sec17 : Section
+sec17 = MkSection "section-8" "SECTION 8: GLOSSARY OF SEAM TERMINOLOGY" "glossary" (Ref "references/glossary.md") (Just "when a seam term needs defining for the user") Nothing "section-8.md"
+public export
+sec18 : Section
+sec18 = MkSection "section-9" "SECTION 9: META-INSTRUCTIONS FOR THE MODEL" "meta" Core Nothing Nothing "section-9.md"
+public export
+sec19 : Section
+sec19 = MkSection "x" "X" "glossary" (Ref "references/glossary.md") (Just "when needed") Nothing "x.md"
+public export
+sec20 : Section
+sec20 = MkSection "x" "X" "glossary" (Ref "references/./glossary.md") (Just "when needed") Nothing "x.md"
+public export
+sec21 : Section
+sec21 = MkSection "x" "X" "glossary" (Ref "../outside.md") (Just "when needed") Nothing "x.md"
+public export
+sec22 : Section
+sec22 = MkSection "x" "X" "lens" (Ref "references/x.md") Nothing Nothing "x.md"
+public export
+sec23 : Section
+sec23 = MkSection "x" "X" "glossary" (Ref "references/x.md") Nothing Nothing "x.md"
+public export
+sec24 : Section
+sec24 = MkSection "x" "X" "glossary" (Ref "references/SKILL.md") (Just "when needed") Nothing "x.md"
+public export
+sec25 : Section
+sec25 = MkSection "x" "X" "my-new-kind" (Ref "references/x.md") (Just "when needed") Nothing "x.md"
+public export
+sec26 : Section
+sec26 = MkSection "x" "X" "glossary" (Ref "SKILL.md") (Just "when needed") Nothing "x.md"
+public export
+sec27 : Section
+sec27 = MkSection "x" "X" "glossary" (Ref "./SKILL.md") (Just "when needed") Nothing "x.md"
+
 ||| bad-body: a body that is not a plain .md file name (Examples.badBodyRejected)
 public export
 badBody : Manifest
 badBody =
-  MkManifest
-    "seam-architect"
-    "seam"
-    "2.0"
-    "Seam Architect: Advanced System Boundary & Integration Analyzer"
-    (Just "Complete Skill Specification v2.0")
-    "Advanced System Boundary & Integration Analyzer. Analyzes architecture seams, integration points, contract definitions, coupling, resilience, failure modes, Conway's Law alignment, and data flow across distributed systems. Use when analyzing system boundaries, mapping integration points, running seam audits, tracing requests across boundaries, running chaos or failure analysis, or evaluating architectural options."
-    (Just "originals/raw/seam-architect.paste.txt")
-    [ MkSection "x" "X" "glossary" Core
-        Nothing
-        Nothing
-        "sub/x.md"
-    , MkSection "section-0" "SECTION 0: SKILL METADATA & ACTIVATION" "modes" Core
-        Nothing
-        Nothing
-        "section-0.md"
-    , MkSection "section-1" "SECTION 1: CORE MANDATE" "mandate" Core
-        Nothing
-        Nothing
-        "section-1.md"
-    , MkSection "section-2" "SECTION 2: MULTI-PERSPECTIVE ANALYTICAL FRAMEWORKS" "lenses-intro" Core
-        Nothing
-        Nothing
-        "section-2.md"
-    , MkSection "lens-a" "LENS A: THE WIRE (Technical Integration)" "lens" (Ref "references/lens-a-the-wire.md")
-        Nothing
-        (Just "Question: How do these systems physically communicate?")
-        "lens-a.md"
-    , MkSection "lens-b" "LENS B: CONWAY'S LAW (Organizational Alignment)" "lens" (Ref "references/lens-b-conways-law.md")
-        Nothing
-        (Just "Question: Do the team boundaries match the system boundaries?")
-        "lens-b.md"
-    , MkSection "lens-c" "LENS C: THE RUN (Operational Readiness)" "lens" (Ref "references/lens-c-the-run.md")
-        Nothing
-        (Just "Question: When this seam fails at 3 AM on a Saturday, what happens?")
-        "lens-c.md"
-    , MkSection "lens-d" "LENS D: THE GATE (Security Boundaries)" "lens" (Ref "references/lens-d-the-gate.md")
-        Nothing
-        (Just "Question: What trust assumptions change at this seam, and are they defended?")
-        "lens-d.md"
-    , MkSection "lens-e" "LENS E: THE BREAK (Chaos & Failure Analysis)" "lens" (Ref "references/lens-e-the-break.md")
-        Nothing
-        (Just "Question: What is the worst thing that can happen at this seam, and are we ready?")
-        "lens-e.md"
-    , MkSection "lens-f" "LENS F: THE FLOW (Data Consistency & Integrity)" "lens" (Ref "references/lens-f-the-flow.md")
-        Nothing
-        (Just "Question: Does data stay correct, complete, and coherent as it crosses seams?")
-        "lens-f.md"
-    , MkSection "lens-g" "LENS G: THE EVOLUTION (Future-Proofing & Adaptability)" "lens" (Ref "references/lens-g-the-evolution.md")
-        Nothing
-        (Just "Question: How well will this seam accommodate change?")
-        "lens-g.md"
-    , MkSection "lens-h" "LENS H: THE COST (Economic & Resource Analysis)" "lens" (Ref "references/lens-h-the-cost.md")
-        Nothing
-        (Just "Question: What does this seam cost to build, run, and maintain?")
-        "lens-h.md"
-    , MkSection "section-3" "SECTION 3: ANALYTICAL WORKFLOWS" "workflows" Core
-        Nothing
-        Nothing
-        "section-3.md"
-    , MkSection "section-4" "SECTION 4: OUTPUT ARTIFACTS" "outputs" Core
-        Nothing
-        Nothing
-        "section-4.md"
-    , MkSection "section-5" "SECTION 5: INTERACTION PATTERNS" "interaction" Core
-        Nothing
-        Nothing
-        "section-5.md"
-    , MkSection "section-6" "SECTION 6: SPECIALIZED ANALYSIS TEMPLATES" "templates" (Ref "references/specialized-templates.md")
-        (Just "when the architecture includes an API gateway or BFF, event-driven integration, a shared database, a legacy monolith, or multi-cloud or hybrid seams")
-        Nothing
-        "section-6.md"
-    , MkSection "section-7" "SECTION 7: SEAM PATTERN CATALOG" "patterns" (Ref "references/pattern-catalog.md")
-        (Just "when naming or recommending an integration pattern")
-        Nothing
-        "section-7.md"
-    , MkSection "section-8" "SECTION 8: GLOSSARY OF SEAM TERMINOLOGY" "glossary" (Ref "references/glossary.md")
-        (Just "when a seam term needs defining for the user")
-        Nothing
-        "section-8.md"
-    , MkSection "section-9" "SECTION 9: META-INSTRUCTIONS FOR THE MODEL" "meta" Core
-        Nothing
-        Nothing
-        "section-9.md"
-    ]
-
+  MkManifest "seam-architect" "seam" "2.0" text0 (Just text1) text2 (Just text3)
+  [sec0, sec1, sec2, sec3, sec4, sec5, sec6, sec7, sec8, sec9, sec10, sec11, sec12, sec13, sec14, sec15, sec16, sec17, sec18]
 export
 badBodyFails : failingRules Frontmatter.asciiClass Family.builtinFamilies Golden.badBody = ["bodyOk"]
 badBodyFails = Refl
-
 export
 badBodyVerdict : checkOk Frontmatter.asciiClass Family.builtinFamilies Golden.badBody = False
 badBodyVerdict = Refl
@@ -120,92 +136,11 @@ badBodyVerdict = Refl
 public export
 doubleHyphen : Manifest
 doubleHyphen =
-  MkManifest
-    "seam--architect"
-    "seam"
-    "2.0"
-    "Seam Architect: Advanced System Boundary & Integration Analyzer"
-    (Just "Complete Skill Specification v2.0")
-    "Advanced System Boundary & Integration Analyzer. Analyzes architecture seams, integration points, contract definitions, coupling, resilience, failure modes, Conway's Law alignment, and data flow across distributed systems. Use when analyzing system boundaries, mapping integration points, running seam audits, tracing requests across boundaries, running chaos or failure analysis, or evaluating architectural options."
-    (Just "originals/raw/seam-architect.paste.txt")
-    [ MkSection "section-0" "SECTION 0: SKILL METADATA & ACTIVATION" "modes" Core
-        Nothing
-        Nothing
-        "section-0.md"
-    , MkSection "section-1" "SECTION 1: CORE MANDATE" "mandate" Core
-        Nothing
-        Nothing
-        "section-1.md"
-    , MkSection "section-2" "SECTION 2: MULTI-PERSPECTIVE ANALYTICAL FRAMEWORKS" "lenses-intro" Core
-        Nothing
-        Nothing
-        "section-2.md"
-    , MkSection "lens-a" "LENS A: THE WIRE (Technical Integration)" "lens" (Ref "references/lens-a-the-wire.md")
-        Nothing
-        (Just "Question: How do these systems physically communicate?")
-        "lens-a.md"
-    , MkSection "lens-b" "LENS B: CONWAY'S LAW (Organizational Alignment)" "lens" (Ref "references/lens-b-conways-law.md")
-        Nothing
-        (Just "Question: Do the team boundaries match the system boundaries?")
-        "lens-b.md"
-    , MkSection "lens-c" "LENS C: THE RUN (Operational Readiness)" "lens" (Ref "references/lens-c-the-run.md")
-        Nothing
-        (Just "Question: When this seam fails at 3 AM on a Saturday, what happens?")
-        "lens-c.md"
-    , MkSection "lens-d" "LENS D: THE GATE (Security Boundaries)" "lens" (Ref "references/lens-d-the-gate.md")
-        Nothing
-        (Just "Question: What trust assumptions change at this seam, and are they defended?")
-        "lens-d.md"
-    , MkSection "lens-e" "LENS E: THE BREAK (Chaos & Failure Analysis)" "lens" (Ref "references/lens-e-the-break.md")
-        Nothing
-        (Just "Question: What is the worst thing that can happen at this seam, and are we ready?")
-        "lens-e.md"
-    , MkSection "lens-f" "LENS F: THE FLOW (Data Consistency & Integrity)" "lens" (Ref "references/lens-f-the-flow.md")
-        Nothing
-        (Just "Question: Does data stay correct, complete, and coherent as it crosses seams?")
-        "lens-f.md"
-    , MkSection "lens-g" "LENS G: THE EVOLUTION (Future-Proofing & Adaptability)" "lens" (Ref "references/lens-g-the-evolution.md")
-        Nothing
-        (Just "Question: How well will this seam accommodate change?")
-        "lens-g.md"
-    , MkSection "lens-h" "LENS H: THE COST (Economic & Resource Analysis)" "lens" (Ref "references/lens-h-the-cost.md")
-        Nothing
-        (Just "Question: What does this seam cost to build, run, and maintain?")
-        "lens-h.md"
-    , MkSection "section-3" "SECTION 3: ANALYTICAL WORKFLOWS" "workflows" Core
-        Nothing
-        Nothing
-        "section-3.md"
-    , MkSection "section-4" "SECTION 4: OUTPUT ARTIFACTS" "outputs" Core
-        Nothing
-        Nothing
-        "section-4.md"
-    , MkSection "section-5" "SECTION 5: INTERACTION PATTERNS" "interaction" Core
-        Nothing
-        Nothing
-        "section-5.md"
-    , MkSection "section-6" "SECTION 6: SPECIALIZED ANALYSIS TEMPLATES" "templates" (Ref "references/specialized-templates.md")
-        (Just "when the architecture includes an API gateway or BFF, event-driven integration, a shared database, a legacy monolith, or multi-cloud or hybrid seams")
-        Nothing
-        "section-6.md"
-    , MkSection "section-7" "SECTION 7: SEAM PATTERN CATALOG" "patterns" (Ref "references/pattern-catalog.md")
-        (Just "when naming or recommending an integration pattern")
-        Nothing
-        "section-7.md"
-    , MkSection "section-8" "SECTION 8: GLOSSARY OF SEAM TERMINOLOGY" "glossary" (Ref "references/glossary.md")
-        (Just "when a seam term needs defining for the user")
-        Nothing
-        "section-8.md"
-    , MkSection "section-9" "SECTION 9: META-INSTRUCTIONS FOR THE MODEL" "meta" Core
-        Nothing
-        Nothing
-        "section-9.md"
-    ]
-
+  MkManifest "seam--architect" "seam" "2.0" text0 (Just text1) text2 (Just text3)
+  [sec1, sec2, sec3, sec4, sec5, sec6, sec7, sec8, sec9, sec10, sec11, sec12, sec13, sec14, sec15, sec16, sec17, sec18]
 export
 doubleHyphenFails : failingRules Frontmatter.asciiClass Family.builtinFamilies Golden.doubleHyphen = ["frontmatterOk"]
 doubleHyphenFails = Refl
-
 export
 doubleHyphenVerdict : checkOk Frontmatter.asciiClass Family.builtinFamilies Golden.doubleHyphen = False
 doubleHyphenVerdict = Refl
@@ -214,96 +149,11 @@ doubleHyphenVerdict = Refl
 public export
 duplicatePlace : Manifest
 duplicatePlace =
-  MkManifest
-    "seam-architect"
-    "seam"
-    "2.0"
-    "Seam Architect: Advanced System Boundary & Integration Analyzer"
-    (Just "Complete Skill Specification v2.0")
-    "Advanced System Boundary & Integration Analyzer. Analyzes architecture seams, integration points, contract definitions, coupling, resilience, failure modes, Conway's Law alignment, and data flow across distributed systems. Use when analyzing system boundaries, mapping integration points, running seam audits, tracing requests across boundaries, running chaos or failure analysis, or evaluating architectural options."
-    (Just "originals/raw/seam-architect.paste.txt")
-    [ MkSection "x" "X" "glossary" (Ref "references/glossary.md")
-        (Just "when needed")
-        Nothing
-        "x.md"
-    , MkSection "section-0" "SECTION 0: SKILL METADATA & ACTIVATION" "modes" Core
-        Nothing
-        Nothing
-        "section-0.md"
-    , MkSection "section-1" "SECTION 1: CORE MANDATE" "mandate" Core
-        Nothing
-        Nothing
-        "section-1.md"
-    , MkSection "section-2" "SECTION 2: MULTI-PERSPECTIVE ANALYTICAL FRAMEWORKS" "lenses-intro" Core
-        Nothing
-        Nothing
-        "section-2.md"
-    , MkSection "lens-a" "LENS A: THE WIRE (Technical Integration)" "lens" (Ref "references/lens-a-the-wire.md")
-        Nothing
-        (Just "Question: How do these systems physically communicate?")
-        "lens-a.md"
-    , MkSection "lens-b" "LENS B: CONWAY'S LAW (Organizational Alignment)" "lens" (Ref "references/lens-b-conways-law.md")
-        Nothing
-        (Just "Question: Do the team boundaries match the system boundaries?")
-        "lens-b.md"
-    , MkSection "lens-c" "LENS C: THE RUN (Operational Readiness)" "lens" (Ref "references/lens-c-the-run.md")
-        Nothing
-        (Just "Question: When this seam fails at 3 AM on a Saturday, what happens?")
-        "lens-c.md"
-    , MkSection "lens-d" "LENS D: THE GATE (Security Boundaries)" "lens" (Ref "references/lens-d-the-gate.md")
-        Nothing
-        (Just "Question: What trust assumptions change at this seam, and are they defended?")
-        "lens-d.md"
-    , MkSection "lens-e" "LENS E: THE BREAK (Chaos & Failure Analysis)" "lens" (Ref "references/lens-e-the-break.md")
-        Nothing
-        (Just "Question: What is the worst thing that can happen at this seam, and are we ready?")
-        "lens-e.md"
-    , MkSection "lens-f" "LENS F: THE FLOW (Data Consistency & Integrity)" "lens" (Ref "references/lens-f-the-flow.md")
-        Nothing
-        (Just "Question: Does data stay correct, complete, and coherent as it crosses seams?")
-        "lens-f.md"
-    , MkSection "lens-g" "LENS G: THE EVOLUTION (Future-Proofing & Adaptability)" "lens" (Ref "references/lens-g-the-evolution.md")
-        Nothing
-        (Just "Question: How well will this seam accommodate change?")
-        "lens-g.md"
-    , MkSection "lens-h" "LENS H: THE COST (Economic & Resource Analysis)" "lens" (Ref "references/lens-h-the-cost.md")
-        Nothing
-        (Just "Question: What does this seam cost to build, run, and maintain?")
-        "lens-h.md"
-    , MkSection "section-3" "SECTION 3: ANALYTICAL WORKFLOWS" "workflows" Core
-        Nothing
-        Nothing
-        "section-3.md"
-    , MkSection "section-4" "SECTION 4: OUTPUT ARTIFACTS" "outputs" Core
-        Nothing
-        Nothing
-        "section-4.md"
-    , MkSection "section-5" "SECTION 5: INTERACTION PATTERNS" "interaction" Core
-        Nothing
-        Nothing
-        "section-5.md"
-    , MkSection "section-6" "SECTION 6: SPECIALIZED ANALYSIS TEMPLATES" "templates" (Ref "references/specialized-templates.md")
-        (Just "when the architecture includes an API gateway or BFF, event-driven integration, a shared database, a legacy monolith, or multi-cloud or hybrid seams")
-        Nothing
-        "section-6.md"
-    , MkSection "section-7" "SECTION 7: SEAM PATTERN CATALOG" "patterns" (Ref "references/pattern-catalog.md")
-        (Just "when naming or recommending an integration pattern")
-        Nothing
-        "section-7.md"
-    , MkSection "section-8" "SECTION 8: GLOSSARY OF SEAM TERMINOLOGY" "glossary" (Ref "references/glossary.md")
-        (Just "when a seam term needs defining for the user")
-        Nothing
-        "section-8.md"
-    , MkSection "section-9" "SECTION 9: META-INSTRUCTIONS FOR THE MODEL" "meta" Core
-        Nothing
-        Nothing
-        "section-9.md"
-    ]
-
+  MkManifest "seam-architect" "seam" "2.0" text0 (Just text1) text2 (Just text3)
+  [sec19, sec1, sec2, sec3, sec4, sec5, sec6, sec7, sec8, sec9, sec10, sec11, sec12, sec13, sec14, sec15, sec16, sec17, sec18]
 export
 duplicatePlaceFails : failingRules Frontmatter.asciiClass Family.builtinFamilies Golden.duplicatePlace = ["placesDistinct"]
 duplicatePlaceFails = Refl
-
 export
 duplicatePlaceVerdict : checkOk Frontmatter.asciiClass Family.builtinFamilies Golden.duplicatePlace = False
 duplicatePlaceVerdict = Refl
@@ -312,96 +162,11 @@ duplicatePlaceVerdict = Refl
 public export
 duplicatePlaceNormalised : Manifest
 duplicatePlaceNormalised =
-  MkManifest
-    "seam-architect"
-    "seam"
-    "2.0"
-    "Seam Architect: Advanced System Boundary & Integration Analyzer"
-    (Just "Complete Skill Specification v2.0")
-    "Advanced System Boundary & Integration Analyzer. Analyzes architecture seams, integration points, contract definitions, coupling, resilience, failure modes, Conway's Law alignment, and data flow across distributed systems. Use when analyzing system boundaries, mapping integration points, running seam audits, tracing requests across boundaries, running chaos or failure analysis, or evaluating architectural options."
-    (Just "originals/raw/seam-architect.paste.txt")
-    [ MkSection "x" "X" "glossary" (Ref "references/./glossary.md")
-        (Just "when needed")
-        Nothing
-        "x.md"
-    , MkSection "section-0" "SECTION 0: SKILL METADATA & ACTIVATION" "modes" Core
-        Nothing
-        Nothing
-        "section-0.md"
-    , MkSection "section-1" "SECTION 1: CORE MANDATE" "mandate" Core
-        Nothing
-        Nothing
-        "section-1.md"
-    , MkSection "section-2" "SECTION 2: MULTI-PERSPECTIVE ANALYTICAL FRAMEWORKS" "lenses-intro" Core
-        Nothing
-        Nothing
-        "section-2.md"
-    , MkSection "lens-a" "LENS A: THE WIRE (Technical Integration)" "lens" (Ref "references/lens-a-the-wire.md")
-        Nothing
-        (Just "Question: How do these systems physically communicate?")
-        "lens-a.md"
-    , MkSection "lens-b" "LENS B: CONWAY'S LAW (Organizational Alignment)" "lens" (Ref "references/lens-b-conways-law.md")
-        Nothing
-        (Just "Question: Do the team boundaries match the system boundaries?")
-        "lens-b.md"
-    , MkSection "lens-c" "LENS C: THE RUN (Operational Readiness)" "lens" (Ref "references/lens-c-the-run.md")
-        Nothing
-        (Just "Question: When this seam fails at 3 AM on a Saturday, what happens?")
-        "lens-c.md"
-    , MkSection "lens-d" "LENS D: THE GATE (Security Boundaries)" "lens" (Ref "references/lens-d-the-gate.md")
-        Nothing
-        (Just "Question: What trust assumptions change at this seam, and are they defended?")
-        "lens-d.md"
-    , MkSection "lens-e" "LENS E: THE BREAK (Chaos & Failure Analysis)" "lens" (Ref "references/lens-e-the-break.md")
-        Nothing
-        (Just "Question: What is the worst thing that can happen at this seam, and are we ready?")
-        "lens-e.md"
-    , MkSection "lens-f" "LENS F: THE FLOW (Data Consistency & Integrity)" "lens" (Ref "references/lens-f-the-flow.md")
-        Nothing
-        (Just "Question: Does data stay correct, complete, and coherent as it crosses seams?")
-        "lens-f.md"
-    , MkSection "lens-g" "LENS G: THE EVOLUTION (Future-Proofing & Adaptability)" "lens" (Ref "references/lens-g-the-evolution.md")
-        Nothing
-        (Just "Question: How well will this seam accommodate change?")
-        "lens-g.md"
-    , MkSection "lens-h" "LENS H: THE COST (Economic & Resource Analysis)" "lens" (Ref "references/lens-h-the-cost.md")
-        Nothing
-        (Just "Question: What does this seam cost to build, run, and maintain?")
-        "lens-h.md"
-    , MkSection "section-3" "SECTION 3: ANALYTICAL WORKFLOWS" "workflows" Core
-        Nothing
-        Nothing
-        "section-3.md"
-    , MkSection "section-4" "SECTION 4: OUTPUT ARTIFACTS" "outputs" Core
-        Nothing
-        Nothing
-        "section-4.md"
-    , MkSection "section-5" "SECTION 5: INTERACTION PATTERNS" "interaction" Core
-        Nothing
-        Nothing
-        "section-5.md"
-    , MkSection "section-6" "SECTION 6: SPECIALIZED ANALYSIS TEMPLATES" "templates" (Ref "references/specialized-templates.md")
-        (Just "when the architecture includes an API gateway or BFF, event-driven integration, a shared database, a legacy monolith, or multi-cloud or hybrid seams")
-        Nothing
-        "section-6.md"
-    , MkSection "section-7" "SECTION 7: SEAM PATTERN CATALOG" "patterns" (Ref "references/pattern-catalog.md")
-        (Just "when naming or recommending an integration pattern")
-        Nothing
-        "section-7.md"
-    , MkSection "section-8" "SECTION 8: GLOSSARY OF SEAM TERMINOLOGY" "glossary" (Ref "references/glossary.md")
-        (Just "when a seam term needs defining for the user")
-        Nothing
-        "section-8.md"
-    , MkSection "section-9" "SECTION 9: META-INSTRUCTIONS FOR THE MODEL" "meta" Core
-        Nothing
-        Nothing
-        "section-9.md"
-    ]
-
+  MkManifest "seam-architect" "seam" "2.0" text0 (Just text1) text2 (Just text3)
+  [sec20, sec1, sec2, sec3, sec4, sec5, sec6, sec7, sec8, sec9, sec10, sec11, sec12, sec13, sec14, sec15, sec16, sec17, sec18]
 export
 duplicatePlaceNormalisedFails : failingRules Frontmatter.asciiClass Family.builtinFamilies Golden.duplicatePlaceNormalised = ["placesDistinct"]
 duplicatePlaceNormalisedFails = Refl
-
 export
 duplicatePlaceNormalisedVerdict : checkOk Frontmatter.asciiClass Family.builtinFamilies Golden.duplicatePlaceNormalised = False
 duplicatePlaceNormalisedVerdict = Refl
@@ -410,96 +175,11 @@ duplicatePlaceNormalisedVerdict = Refl
 public export
 escapingPlace : Manifest
 escapingPlace =
-  MkManifest
-    "seam-architect"
-    "seam"
-    "2.0"
-    "Seam Architect: Advanced System Boundary & Integration Analyzer"
-    (Just "Complete Skill Specification v2.0")
-    "Advanced System Boundary & Integration Analyzer. Analyzes architecture seams, integration points, contract definitions, coupling, resilience, failure modes, Conway's Law alignment, and data flow across distributed systems. Use when analyzing system boundaries, mapping integration points, running seam audits, tracing requests across boundaries, running chaos or failure analysis, or evaluating architectural options."
-    (Just "originals/raw/seam-architect.paste.txt")
-    [ MkSection "x" "X" "glossary" (Ref "../outside.md")
-        (Just "when needed")
-        Nothing
-        "x.md"
-    , MkSection "section-0" "SECTION 0: SKILL METADATA & ACTIVATION" "modes" Core
-        Nothing
-        Nothing
-        "section-0.md"
-    , MkSection "section-1" "SECTION 1: CORE MANDATE" "mandate" Core
-        Nothing
-        Nothing
-        "section-1.md"
-    , MkSection "section-2" "SECTION 2: MULTI-PERSPECTIVE ANALYTICAL FRAMEWORKS" "lenses-intro" Core
-        Nothing
-        Nothing
-        "section-2.md"
-    , MkSection "lens-a" "LENS A: THE WIRE (Technical Integration)" "lens" (Ref "references/lens-a-the-wire.md")
-        Nothing
-        (Just "Question: How do these systems physically communicate?")
-        "lens-a.md"
-    , MkSection "lens-b" "LENS B: CONWAY'S LAW (Organizational Alignment)" "lens" (Ref "references/lens-b-conways-law.md")
-        Nothing
-        (Just "Question: Do the team boundaries match the system boundaries?")
-        "lens-b.md"
-    , MkSection "lens-c" "LENS C: THE RUN (Operational Readiness)" "lens" (Ref "references/lens-c-the-run.md")
-        Nothing
-        (Just "Question: When this seam fails at 3 AM on a Saturday, what happens?")
-        "lens-c.md"
-    , MkSection "lens-d" "LENS D: THE GATE (Security Boundaries)" "lens" (Ref "references/lens-d-the-gate.md")
-        Nothing
-        (Just "Question: What trust assumptions change at this seam, and are they defended?")
-        "lens-d.md"
-    , MkSection "lens-e" "LENS E: THE BREAK (Chaos & Failure Analysis)" "lens" (Ref "references/lens-e-the-break.md")
-        Nothing
-        (Just "Question: What is the worst thing that can happen at this seam, and are we ready?")
-        "lens-e.md"
-    , MkSection "lens-f" "LENS F: THE FLOW (Data Consistency & Integrity)" "lens" (Ref "references/lens-f-the-flow.md")
-        Nothing
-        (Just "Question: Does data stay correct, complete, and coherent as it crosses seams?")
-        "lens-f.md"
-    , MkSection "lens-g" "LENS G: THE EVOLUTION (Future-Proofing & Adaptability)" "lens" (Ref "references/lens-g-the-evolution.md")
-        Nothing
-        (Just "Question: How well will this seam accommodate change?")
-        "lens-g.md"
-    , MkSection "lens-h" "LENS H: THE COST (Economic & Resource Analysis)" "lens" (Ref "references/lens-h-the-cost.md")
-        Nothing
-        (Just "Question: What does this seam cost to build, run, and maintain?")
-        "lens-h.md"
-    , MkSection "section-3" "SECTION 3: ANALYTICAL WORKFLOWS" "workflows" Core
-        Nothing
-        Nothing
-        "section-3.md"
-    , MkSection "section-4" "SECTION 4: OUTPUT ARTIFACTS" "outputs" Core
-        Nothing
-        Nothing
-        "section-4.md"
-    , MkSection "section-5" "SECTION 5: INTERACTION PATTERNS" "interaction" Core
-        Nothing
-        Nothing
-        "section-5.md"
-    , MkSection "section-6" "SECTION 6: SPECIALIZED ANALYSIS TEMPLATES" "templates" (Ref "references/specialized-templates.md")
-        (Just "when the architecture includes an API gateway or BFF, event-driven integration, a shared database, a legacy monolith, or multi-cloud or hybrid seams")
-        Nothing
-        "section-6.md"
-    , MkSection "section-7" "SECTION 7: SEAM PATTERN CATALOG" "patterns" (Ref "references/pattern-catalog.md")
-        (Just "when naming or recommending an integration pattern")
-        Nothing
-        "section-7.md"
-    , MkSection "section-8" "SECTION 8: GLOSSARY OF SEAM TERMINOLOGY" "glossary" (Ref "references/glossary.md")
-        (Just "when a seam term needs defining for the user")
-        Nothing
-        "section-8.md"
-    , MkSection "section-9" "SECTION 9: META-INSTRUCTIONS FOR THE MODEL" "meta" Core
-        Nothing
-        Nothing
-        "section-9.md"
-    ]
-
+  MkManifest "seam-architect" "seam" "2.0" text0 (Just text1) text2 (Just text3)
+  [sec21, sec1, sec2, sec3, sec4, sec5, sec6, sec7, sec8, sec9, sec10, sec11, sec12, sec13, sec14, sec15, sec16, sec17, sec18]
 export
 escapingPlaceFails : failingRules Frontmatter.asciiClass Family.builtinFamilies Golden.escapingPlace = ["placeOk"]
 escapingPlaceFails = Refl
-
 export
 escapingPlaceVerdict : checkOk Frontmatter.asciiClass Family.builtinFamilies Golden.escapingPlace = False
 escapingPlaceVerdict = Refl
@@ -508,96 +188,11 @@ escapingPlaceVerdict = Refl
 public export
 lensNoQuestion : Manifest
 lensNoQuestion =
-  MkManifest
-    "seam-architect"
-    "seam"
-    "2.0"
-    "Seam Architect: Advanced System Boundary & Integration Analyzer"
-    (Just "Complete Skill Specification v2.0")
-    "Advanced System Boundary & Integration Analyzer. Analyzes architecture seams, integration points, contract definitions, coupling, resilience, failure modes, Conway's Law alignment, and data flow across distributed systems. Use when analyzing system boundaries, mapping integration points, running seam audits, tracing requests across boundaries, running chaos or failure analysis, or evaluating architectural options."
-    (Just "originals/raw/seam-architect.paste.txt")
-    [ MkSection "x" "X" "lens" (Ref "references/x.md")
-        Nothing
-        Nothing
-        "x.md"
-    , MkSection "section-0" "SECTION 0: SKILL METADATA & ACTIVATION" "modes" Core
-        Nothing
-        Nothing
-        "section-0.md"
-    , MkSection "section-1" "SECTION 1: CORE MANDATE" "mandate" Core
-        Nothing
-        Nothing
-        "section-1.md"
-    , MkSection "section-2" "SECTION 2: MULTI-PERSPECTIVE ANALYTICAL FRAMEWORKS" "lenses-intro" Core
-        Nothing
-        Nothing
-        "section-2.md"
-    , MkSection "lens-a" "LENS A: THE WIRE (Technical Integration)" "lens" (Ref "references/lens-a-the-wire.md")
-        Nothing
-        (Just "Question: How do these systems physically communicate?")
-        "lens-a.md"
-    , MkSection "lens-b" "LENS B: CONWAY'S LAW (Organizational Alignment)" "lens" (Ref "references/lens-b-conways-law.md")
-        Nothing
-        (Just "Question: Do the team boundaries match the system boundaries?")
-        "lens-b.md"
-    , MkSection "lens-c" "LENS C: THE RUN (Operational Readiness)" "lens" (Ref "references/lens-c-the-run.md")
-        Nothing
-        (Just "Question: When this seam fails at 3 AM on a Saturday, what happens?")
-        "lens-c.md"
-    , MkSection "lens-d" "LENS D: THE GATE (Security Boundaries)" "lens" (Ref "references/lens-d-the-gate.md")
-        Nothing
-        (Just "Question: What trust assumptions change at this seam, and are they defended?")
-        "lens-d.md"
-    , MkSection "lens-e" "LENS E: THE BREAK (Chaos & Failure Analysis)" "lens" (Ref "references/lens-e-the-break.md")
-        Nothing
-        (Just "Question: What is the worst thing that can happen at this seam, and are we ready?")
-        "lens-e.md"
-    , MkSection "lens-f" "LENS F: THE FLOW (Data Consistency & Integrity)" "lens" (Ref "references/lens-f-the-flow.md")
-        Nothing
-        (Just "Question: Does data stay correct, complete, and coherent as it crosses seams?")
-        "lens-f.md"
-    , MkSection "lens-g" "LENS G: THE EVOLUTION (Future-Proofing & Adaptability)" "lens" (Ref "references/lens-g-the-evolution.md")
-        Nothing
-        (Just "Question: How well will this seam accommodate change?")
-        "lens-g.md"
-    , MkSection "lens-h" "LENS H: THE COST (Economic & Resource Analysis)" "lens" (Ref "references/lens-h-the-cost.md")
-        Nothing
-        (Just "Question: What does this seam cost to build, run, and maintain?")
-        "lens-h.md"
-    , MkSection "section-3" "SECTION 3: ANALYTICAL WORKFLOWS" "workflows" Core
-        Nothing
-        Nothing
-        "section-3.md"
-    , MkSection "section-4" "SECTION 4: OUTPUT ARTIFACTS" "outputs" Core
-        Nothing
-        Nothing
-        "section-4.md"
-    , MkSection "section-5" "SECTION 5: INTERACTION PATTERNS" "interaction" Core
-        Nothing
-        Nothing
-        "section-5.md"
-    , MkSection "section-6" "SECTION 6: SPECIALIZED ANALYSIS TEMPLATES" "templates" (Ref "references/specialized-templates.md")
-        (Just "when the architecture includes an API gateway or BFF, event-driven integration, a shared database, a legacy monolith, or multi-cloud or hybrid seams")
-        Nothing
-        "section-6.md"
-    , MkSection "section-7" "SECTION 7: SEAM PATTERN CATALOG" "patterns" (Ref "references/pattern-catalog.md")
-        (Just "when naming or recommending an integration pattern")
-        Nothing
-        "section-7.md"
-    , MkSection "section-8" "SECTION 8: GLOSSARY OF SEAM TERMINOLOGY" "glossary" (Ref "references/glossary.md")
-        (Just "when a seam term needs defining for the user")
-        Nothing
-        "section-8.md"
-    , MkSection "section-9" "SECTION 9: META-INSTRUCTIONS FOR THE MODEL" "meta" Core
-        Nothing
-        Nothing
-        "section-9.md"
-    ]
-
+  MkManifest "seam-architect" "seam" "2.0" text0 (Just text1) text2 (Just text3)
+  [sec22, sec1, sec2, sec3, sec4, sec5, sec6, sec7, sec8, sec9, sec10, sec11, sec12, sec13, sec14, sec15, sec16, sec17, sec18]
 export
 lensNoQuestionFails : failingRules Frontmatter.asciiClass Family.builtinFamilies Golden.lensNoQuestion = ["indexTextOk"]
 lensNoQuestionFails = Refl
-
 export
 lensNoQuestionVerdict : checkOk Frontmatter.asciiClass Family.builtinFamilies Golden.lensNoQuestion = False
 lensNoQuestionVerdict = Refl
@@ -606,96 +201,11 @@ lensNoQuestionVerdict = Refl
 public export
 missingWhen : Manifest
 missingWhen =
-  MkManifest
-    "seam-architect"
-    "seam"
-    "2.0"
-    "Seam Architect: Advanced System Boundary & Integration Analyzer"
-    (Just "Complete Skill Specification v2.0")
-    "Advanced System Boundary & Integration Analyzer. Analyzes architecture seams, integration points, contract definitions, coupling, resilience, failure modes, Conway's Law alignment, and data flow across distributed systems. Use when analyzing system boundaries, mapping integration points, running seam audits, tracing requests across boundaries, running chaos or failure analysis, or evaluating architectural options."
-    (Just "originals/raw/seam-architect.paste.txt")
-    [ MkSection "x" "X" "glossary" (Ref "references/x.md")
-        Nothing
-        Nothing
-        "x.md"
-    , MkSection "section-0" "SECTION 0: SKILL METADATA & ACTIVATION" "modes" Core
-        Nothing
-        Nothing
-        "section-0.md"
-    , MkSection "section-1" "SECTION 1: CORE MANDATE" "mandate" Core
-        Nothing
-        Nothing
-        "section-1.md"
-    , MkSection "section-2" "SECTION 2: MULTI-PERSPECTIVE ANALYTICAL FRAMEWORKS" "lenses-intro" Core
-        Nothing
-        Nothing
-        "section-2.md"
-    , MkSection "lens-a" "LENS A: THE WIRE (Technical Integration)" "lens" (Ref "references/lens-a-the-wire.md")
-        Nothing
-        (Just "Question: How do these systems physically communicate?")
-        "lens-a.md"
-    , MkSection "lens-b" "LENS B: CONWAY'S LAW (Organizational Alignment)" "lens" (Ref "references/lens-b-conways-law.md")
-        Nothing
-        (Just "Question: Do the team boundaries match the system boundaries?")
-        "lens-b.md"
-    , MkSection "lens-c" "LENS C: THE RUN (Operational Readiness)" "lens" (Ref "references/lens-c-the-run.md")
-        Nothing
-        (Just "Question: When this seam fails at 3 AM on a Saturday, what happens?")
-        "lens-c.md"
-    , MkSection "lens-d" "LENS D: THE GATE (Security Boundaries)" "lens" (Ref "references/lens-d-the-gate.md")
-        Nothing
-        (Just "Question: What trust assumptions change at this seam, and are they defended?")
-        "lens-d.md"
-    , MkSection "lens-e" "LENS E: THE BREAK (Chaos & Failure Analysis)" "lens" (Ref "references/lens-e-the-break.md")
-        Nothing
-        (Just "Question: What is the worst thing that can happen at this seam, and are we ready?")
-        "lens-e.md"
-    , MkSection "lens-f" "LENS F: THE FLOW (Data Consistency & Integrity)" "lens" (Ref "references/lens-f-the-flow.md")
-        Nothing
-        (Just "Question: Does data stay correct, complete, and coherent as it crosses seams?")
-        "lens-f.md"
-    , MkSection "lens-g" "LENS G: THE EVOLUTION (Future-Proofing & Adaptability)" "lens" (Ref "references/lens-g-the-evolution.md")
-        Nothing
-        (Just "Question: How well will this seam accommodate change?")
-        "lens-g.md"
-    , MkSection "lens-h" "LENS H: THE COST (Economic & Resource Analysis)" "lens" (Ref "references/lens-h-the-cost.md")
-        Nothing
-        (Just "Question: What does this seam cost to build, run, and maintain?")
-        "lens-h.md"
-    , MkSection "section-3" "SECTION 3: ANALYTICAL WORKFLOWS" "workflows" Core
-        Nothing
-        Nothing
-        "section-3.md"
-    , MkSection "section-4" "SECTION 4: OUTPUT ARTIFACTS" "outputs" Core
-        Nothing
-        Nothing
-        "section-4.md"
-    , MkSection "section-5" "SECTION 5: INTERACTION PATTERNS" "interaction" Core
-        Nothing
-        Nothing
-        "section-5.md"
-    , MkSection "section-6" "SECTION 6: SPECIALIZED ANALYSIS TEMPLATES" "templates" (Ref "references/specialized-templates.md")
-        (Just "when the architecture includes an API gateway or BFF, event-driven integration, a shared database, a legacy monolith, or multi-cloud or hybrid seams")
-        Nothing
-        "section-6.md"
-    , MkSection "section-7" "SECTION 7: SEAM PATTERN CATALOG" "patterns" (Ref "references/pattern-catalog.md")
-        (Just "when naming or recommending an integration pattern")
-        Nothing
-        "section-7.md"
-    , MkSection "section-8" "SECTION 8: GLOSSARY OF SEAM TERMINOLOGY" "glossary" (Ref "references/glossary.md")
-        (Just "when a seam term needs defining for the user")
-        Nothing
-        "section-8.md"
-    , MkSection "section-9" "SECTION 9: META-INSTRUCTIONS FOR THE MODEL" "meta" Core
-        Nothing
-        Nothing
-        "section-9.md"
-    ]
-
+  MkManifest "seam-architect" "seam" "2.0" text0 (Just text1) text2 (Just text3)
+  [sec23, sec1, sec2, sec3, sec4, sec5, sec6, sec7, sec8, sec9, sec10, sec11, sec12, sec13, sec14, sec15, sec16, sec17, sec18]
 export
 missingWhenFails : failingRules Frontmatter.asciiClass Family.builtinFamilies Golden.missingWhen = ["indexTextOk"]
 missingWhenFails = Refl
-
 export
 missingWhenVerdict : checkOk Frontmatter.asciiClass Family.builtinFamilies Golden.missingWhen = False
 missingWhenVerdict = Refl
@@ -704,96 +214,11 @@ missingWhenVerdict = Refl
 public export
 nestedSkillMd : Manifest
 nestedSkillMd =
-  MkManifest
-    "seam-architect"
-    "seam"
-    "2.0"
-    "Seam Architect: Advanced System Boundary & Integration Analyzer"
-    (Just "Complete Skill Specification v2.0")
-    "Advanced System Boundary & Integration Analyzer. Analyzes architecture seams, integration points, contract definitions, coupling, resilience, failure modes, Conway's Law alignment, and data flow across distributed systems. Use when analyzing system boundaries, mapping integration points, running seam audits, tracing requests across boundaries, running chaos or failure analysis, or evaluating architectural options."
-    (Just "originals/raw/seam-architect.paste.txt")
-    [ MkSection "x" "X" "glossary" (Ref "references/SKILL.md")
-        (Just "when needed")
-        Nothing
-        "x.md"
-    , MkSection "section-0" "SECTION 0: SKILL METADATA & ACTIVATION" "modes" Core
-        Nothing
-        Nothing
-        "section-0.md"
-    , MkSection "section-1" "SECTION 1: CORE MANDATE" "mandate" Core
-        Nothing
-        Nothing
-        "section-1.md"
-    , MkSection "section-2" "SECTION 2: MULTI-PERSPECTIVE ANALYTICAL FRAMEWORKS" "lenses-intro" Core
-        Nothing
-        Nothing
-        "section-2.md"
-    , MkSection "lens-a" "LENS A: THE WIRE (Technical Integration)" "lens" (Ref "references/lens-a-the-wire.md")
-        Nothing
-        (Just "Question: How do these systems physically communicate?")
-        "lens-a.md"
-    , MkSection "lens-b" "LENS B: CONWAY'S LAW (Organizational Alignment)" "lens" (Ref "references/lens-b-conways-law.md")
-        Nothing
-        (Just "Question: Do the team boundaries match the system boundaries?")
-        "lens-b.md"
-    , MkSection "lens-c" "LENS C: THE RUN (Operational Readiness)" "lens" (Ref "references/lens-c-the-run.md")
-        Nothing
-        (Just "Question: When this seam fails at 3 AM on a Saturday, what happens?")
-        "lens-c.md"
-    , MkSection "lens-d" "LENS D: THE GATE (Security Boundaries)" "lens" (Ref "references/lens-d-the-gate.md")
-        Nothing
-        (Just "Question: What trust assumptions change at this seam, and are they defended?")
-        "lens-d.md"
-    , MkSection "lens-e" "LENS E: THE BREAK (Chaos & Failure Analysis)" "lens" (Ref "references/lens-e-the-break.md")
-        Nothing
-        (Just "Question: What is the worst thing that can happen at this seam, and are we ready?")
-        "lens-e.md"
-    , MkSection "lens-f" "LENS F: THE FLOW (Data Consistency & Integrity)" "lens" (Ref "references/lens-f-the-flow.md")
-        Nothing
-        (Just "Question: Does data stay correct, complete, and coherent as it crosses seams?")
-        "lens-f.md"
-    , MkSection "lens-g" "LENS G: THE EVOLUTION (Future-Proofing & Adaptability)" "lens" (Ref "references/lens-g-the-evolution.md")
-        Nothing
-        (Just "Question: How well will this seam accommodate change?")
-        "lens-g.md"
-    , MkSection "lens-h" "LENS H: THE COST (Economic & Resource Analysis)" "lens" (Ref "references/lens-h-the-cost.md")
-        Nothing
-        (Just "Question: What does this seam cost to build, run, and maintain?")
-        "lens-h.md"
-    , MkSection "section-3" "SECTION 3: ANALYTICAL WORKFLOWS" "workflows" Core
-        Nothing
-        Nothing
-        "section-3.md"
-    , MkSection "section-4" "SECTION 4: OUTPUT ARTIFACTS" "outputs" Core
-        Nothing
-        Nothing
-        "section-4.md"
-    , MkSection "section-5" "SECTION 5: INTERACTION PATTERNS" "interaction" Core
-        Nothing
-        Nothing
-        "section-5.md"
-    , MkSection "section-6" "SECTION 6: SPECIALIZED ANALYSIS TEMPLATES" "templates" (Ref "references/specialized-templates.md")
-        (Just "when the architecture includes an API gateway or BFF, event-driven integration, a shared database, a legacy monolith, or multi-cloud or hybrid seams")
-        Nothing
-        "section-6.md"
-    , MkSection "section-7" "SECTION 7: SEAM PATTERN CATALOG" "patterns" (Ref "references/pattern-catalog.md")
-        (Just "when naming or recommending an integration pattern")
-        Nothing
-        "section-7.md"
-    , MkSection "section-8" "SECTION 8: GLOSSARY OF SEAM TERMINOLOGY" "glossary" (Ref "references/glossary.md")
-        (Just "when a seam term needs defining for the user")
-        Nothing
-        "section-8.md"
-    , MkSection "section-9" "SECTION 9: META-INSTRUCTIONS FOR THE MODEL" "meta" Core
-        Nothing
-        Nothing
-        "section-9.md"
-    ]
-
+  MkManifest "seam-architect" "seam" "2.0" text0 (Just text1) text2 (Just text3)
+  [sec24, sec1, sec2, sec3, sec4, sec5, sec6, sec7, sec8, sec9, sec10, sec11, sec12, sec13, sec14, sec15, sec16, sec17, sec18]
 export
 nestedSkillMdFails : failingRules Frontmatter.asciiClass Family.builtinFamilies Golden.nestedSkillMd = []
 nestedSkillMdFails = Refl
-
 export
 nestedSkillMdVerdict : checkOk Frontmatter.asciiClass Family.builtinFamilies Golden.nestedSkillMd = True
 nestedSkillMdVerdict = Refl
@@ -802,60 +227,11 @@ nestedSkillMdVerdict = Refl
 public export
 noLenses : Manifest
 noLenses =
-  MkManifest
-    "seam-architect"
-    "seam"
-    "2.0"
-    "Seam Architect: Advanced System Boundary & Integration Analyzer"
-    (Just "Complete Skill Specification v2.0")
-    "Advanced System Boundary & Integration Analyzer. Analyzes architecture seams, integration points, contract definitions, coupling, resilience, failure modes, Conway's Law alignment, and data flow across distributed systems. Use when analyzing system boundaries, mapping integration points, running seam audits, tracing requests across boundaries, running chaos or failure analysis, or evaluating architectural options."
-    (Just "originals/raw/seam-architect.paste.txt")
-    [ MkSection "section-0" "SECTION 0: SKILL METADATA & ACTIVATION" "modes" Core
-        Nothing
-        Nothing
-        "section-0.md"
-    , MkSection "section-1" "SECTION 1: CORE MANDATE" "mandate" Core
-        Nothing
-        Nothing
-        "section-1.md"
-    , MkSection "section-2" "SECTION 2: MULTI-PERSPECTIVE ANALYTICAL FRAMEWORKS" "lenses-intro" Core
-        Nothing
-        Nothing
-        "section-2.md"
-    , MkSection "section-3" "SECTION 3: ANALYTICAL WORKFLOWS" "workflows" Core
-        Nothing
-        Nothing
-        "section-3.md"
-    , MkSection "section-4" "SECTION 4: OUTPUT ARTIFACTS" "outputs" Core
-        Nothing
-        Nothing
-        "section-4.md"
-    , MkSection "section-5" "SECTION 5: INTERACTION PATTERNS" "interaction" Core
-        Nothing
-        Nothing
-        "section-5.md"
-    , MkSection "section-6" "SECTION 6: SPECIALIZED ANALYSIS TEMPLATES" "templates" (Ref "references/specialized-templates.md")
-        (Just "when the architecture includes an API gateway or BFF, event-driven integration, a shared database, a legacy monolith, or multi-cloud or hybrid seams")
-        Nothing
-        "section-6.md"
-    , MkSection "section-7" "SECTION 7: SEAM PATTERN CATALOG" "patterns" (Ref "references/pattern-catalog.md")
-        (Just "when naming or recommending an integration pattern")
-        Nothing
-        "section-7.md"
-    , MkSection "section-8" "SECTION 8: GLOSSARY OF SEAM TERMINOLOGY" "glossary" (Ref "references/glossary.md")
-        (Just "when a seam term needs defining for the user")
-        Nothing
-        "section-8.md"
-    , MkSection "section-9" "SECTION 9: META-INSTRUCTIONS FOR THE MODEL" "meta" Core
-        Nothing
-        Nothing
-        "section-9.md"
-    ]
-
+  MkManifest "seam-architect" "seam" "2.0" text0 (Just text1) text2 (Just text3)
+  [sec1, sec2, sec3, sec12, sec13, sec14, sec15, sec16, sec17, sec18]
 export
 noLensesFails : failingRules Frontmatter.asciiClass Family.builtinFamilies Golden.noLenses = ["familyOk"]
 noLensesFails = Refl
-
 export
 noLensesVerdict : checkOk Frontmatter.asciiClass Family.builtinFamilies Golden.noLenses = False
 noLensesVerdict = Refl
@@ -864,92 +240,11 @@ noLensesVerdict = Refl
 public export
 noTrigger : Manifest
 noTrigger =
-  MkManifest
-    "seam-architect"
-    "seam"
-    "2.0"
-    "Seam Architect: Advanced System Boundary & Integration Analyzer"
-    (Just "Complete Skill Specification v2.0")
-    "Analyzes architecture seams."
-    (Just "originals/raw/seam-architect.paste.txt")
-    [ MkSection "section-0" "SECTION 0: SKILL METADATA & ACTIVATION" "modes" Core
-        Nothing
-        Nothing
-        "section-0.md"
-    , MkSection "section-1" "SECTION 1: CORE MANDATE" "mandate" Core
-        Nothing
-        Nothing
-        "section-1.md"
-    , MkSection "section-2" "SECTION 2: MULTI-PERSPECTIVE ANALYTICAL FRAMEWORKS" "lenses-intro" Core
-        Nothing
-        Nothing
-        "section-2.md"
-    , MkSection "lens-a" "LENS A: THE WIRE (Technical Integration)" "lens" (Ref "references/lens-a-the-wire.md")
-        Nothing
-        (Just "Question: How do these systems physically communicate?")
-        "lens-a.md"
-    , MkSection "lens-b" "LENS B: CONWAY'S LAW (Organizational Alignment)" "lens" (Ref "references/lens-b-conways-law.md")
-        Nothing
-        (Just "Question: Do the team boundaries match the system boundaries?")
-        "lens-b.md"
-    , MkSection "lens-c" "LENS C: THE RUN (Operational Readiness)" "lens" (Ref "references/lens-c-the-run.md")
-        Nothing
-        (Just "Question: When this seam fails at 3 AM on a Saturday, what happens?")
-        "lens-c.md"
-    , MkSection "lens-d" "LENS D: THE GATE (Security Boundaries)" "lens" (Ref "references/lens-d-the-gate.md")
-        Nothing
-        (Just "Question: What trust assumptions change at this seam, and are they defended?")
-        "lens-d.md"
-    , MkSection "lens-e" "LENS E: THE BREAK (Chaos & Failure Analysis)" "lens" (Ref "references/lens-e-the-break.md")
-        Nothing
-        (Just "Question: What is the worst thing that can happen at this seam, and are we ready?")
-        "lens-e.md"
-    , MkSection "lens-f" "LENS F: THE FLOW (Data Consistency & Integrity)" "lens" (Ref "references/lens-f-the-flow.md")
-        Nothing
-        (Just "Question: Does data stay correct, complete, and coherent as it crosses seams?")
-        "lens-f.md"
-    , MkSection "lens-g" "LENS G: THE EVOLUTION (Future-Proofing & Adaptability)" "lens" (Ref "references/lens-g-the-evolution.md")
-        Nothing
-        (Just "Question: How well will this seam accommodate change?")
-        "lens-g.md"
-    , MkSection "lens-h" "LENS H: THE COST (Economic & Resource Analysis)" "lens" (Ref "references/lens-h-the-cost.md")
-        Nothing
-        (Just "Question: What does this seam cost to build, run, and maintain?")
-        "lens-h.md"
-    , MkSection "section-3" "SECTION 3: ANALYTICAL WORKFLOWS" "workflows" Core
-        Nothing
-        Nothing
-        "section-3.md"
-    , MkSection "section-4" "SECTION 4: OUTPUT ARTIFACTS" "outputs" Core
-        Nothing
-        Nothing
-        "section-4.md"
-    , MkSection "section-5" "SECTION 5: INTERACTION PATTERNS" "interaction" Core
-        Nothing
-        Nothing
-        "section-5.md"
-    , MkSection "section-6" "SECTION 6: SPECIALIZED ANALYSIS TEMPLATES" "templates" (Ref "references/specialized-templates.md")
-        (Just "when the architecture includes an API gateway or BFF, event-driven integration, a shared database, a legacy monolith, or multi-cloud or hybrid seams")
-        Nothing
-        "section-6.md"
-    , MkSection "section-7" "SECTION 7: SEAM PATTERN CATALOG" "patterns" (Ref "references/pattern-catalog.md")
-        (Just "when naming or recommending an integration pattern")
-        Nothing
-        "section-7.md"
-    , MkSection "section-8" "SECTION 8: GLOSSARY OF SEAM TERMINOLOGY" "glossary" (Ref "references/glossary.md")
-        (Just "when a seam term needs defining for the user")
-        Nothing
-        "section-8.md"
-    , MkSection "section-9" "SECTION 9: META-INSTRUCTIONS FOR THE MODEL" "meta" Core
-        Nothing
-        Nothing
-        "section-9.md"
-    ]
-
+  MkManifest "seam-architect" "seam" "2.0" text0 (Just text1) text4 (Just text3)
+  [sec1, sec2, sec3, sec4, sec5, sec6, sec7, sec8, sec9, sec10, sec11, sec12, sec13, sec14, sec15, sec16, sec17, sec18]
 export
 noTriggerFails : failingRules Frontmatter.asciiClass Family.builtinFamilies Golden.noTrigger = ["hasUseWhen"]
 noTriggerFails = Refl
-
 export
 noTriggerVerdict : checkOk Frontmatter.asciiClass Family.builtinFamilies Golden.noTrigger = False
 noTriggerVerdict = Refl
@@ -958,96 +253,11 @@ noTriggerVerdict = Refl
 public export
 openKind : Manifest
 openKind =
-  MkManifest
-    "seam-architect"
-    "seam"
-    "2.0"
-    "Seam Architect: Advanced System Boundary & Integration Analyzer"
-    (Just "Complete Skill Specification v2.0")
-    "Advanced System Boundary & Integration Analyzer. Analyzes architecture seams, integration points, contract definitions, coupling, resilience, failure modes, Conway's Law alignment, and data flow across distributed systems. Use when analyzing system boundaries, mapping integration points, running seam audits, tracing requests across boundaries, running chaos or failure analysis, or evaluating architectural options."
-    (Just "originals/raw/seam-architect.paste.txt")
-    [ MkSection "x" "X" "my-new-kind" (Ref "references/x.md")
-        (Just "when needed")
-        Nothing
-        "x.md"
-    , MkSection "section-0" "SECTION 0: SKILL METADATA & ACTIVATION" "modes" Core
-        Nothing
-        Nothing
-        "section-0.md"
-    , MkSection "section-1" "SECTION 1: CORE MANDATE" "mandate" Core
-        Nothing
-        Nothing
-        "section-1.md"
-    , MkSection "section-2" "SECTION 2: MULTI-PERSPECTIVE ANALYTICAL FRAMEWORKS" "lenses-intro" Core
-        Nothing
-        Nothing
-        "section-2.md"
-    , MkSection "lens-a" "LENS A: THE WIRE (Technical Integration)" "lens" (Ref "references/lens-a-the-wire.md")
-        Nothing
-        (Just "Question: How do these systems physically communicate?")
-        "lens-a.md"
-    , MkSection "lens-b" "LENS B: CONWAY'S LAW (Organizational Alignment)" "lens" (Ref "references/lens-b-conways-law.md")
-        Nothing
-        (Just "Question: Do the team boundaries match the system boundaries?")
-        "lens-b.md"
-    , MkSection "lens-c" "LENS C: THE RUN (Operational Readiness)" "lens" (Ref "references/lens-c-the-run.md")
-        Nothing
-        (Just "Question: When this seam fails at 3 AM on a Saturday, what happens?")
-        "lens-c.md"
-    , MkSection "lens-d" "LENS D: THE GATE (Security Boundaries)" "lens" (Ref "references/lens-d-the-gate.md")
-        Nothing
-        (Just "Question: What trust assumptions change at this seam, and are they defended?")
-        "lens-d.md"
-    , MkSection "lens-e" "LENS E: THE BREAK (Chaos & Failure Analysis)" "lens" (Ref "references/lens-e-the-break.md")
-        Nothing
-        (Just "Question: What is the worst thing that can happen at this seam, and are we ready?")
-        "lens-e.md"
-    , MkSection "lens-f" "LENS F: THE FLOW (Data Consistency & Integrity)" "lens" (Ref "references/lens-f-the-flow.md")
-        Nothing
-        (Just "Question: Does data stay correct, complete, and coherent as it crosses seams?")
-        "lens-f.md"
-    , MkSection "lens-g" "LENS G: THE EVOLUTION (Future-Proofing & Adaptability)" "lens" (Ref "references/lens-g-the-evolution.md")
-        Nothing
-        (Just "Question: How well will this seam accommodate change?")
-        "lens-g.md"
-    , MkSection "lens-h" "LENS H: THE COST (Economic & Resource Analysis)" "lens" (Ref "references/lens-h-the-cost.md")
-        Nothing
-        (Just "Question: What does this seam cost to build, run, and maintain?")
-        "lens-h.md"
-    , MkSection "section-3" "SECTION 3: ANALYTICAL WORKFLOWS" "workflows" Core
-        Nothing
-        Nothing
-        "section-3.md"
-    , MkSection "section-4" "SECTION 4: OUTPUT ARTIFACTS" "outputs" Core
-        Nothing
-        Nothing
-        "section-4.md"
-    , MkSection "section-5" "SECTION 5: INTERACTION PATTERNS" "interaction" Core
-        Nothing
-        Nothing
-        "section-5.md"
-    , MkSection "section-6" "SECTION 6: SPECIALIZED ANALYSIS TEMPLATES" "templates" (Ref "references/specialized-templates.md")
-        (Just "when the architecture includes an API gateway or BFF, event-driven integration, a shared database, a legacy monolith, or multi-cloud or hybrid seams")
-        Nothing
-        "section-6.md"
-    , MkSection "section-7" "SECTION 7: SEAM PATTERN CATALOG" "patterns" (Ref "references/pattern-catalog.md")
-        (Just "when naming or recommending an integration pattern")
-        Nothing
-        "section-7.md"
-    , MkSection "section-8" "SECTION 8: GLOSSARY OF SEAM TERMINOLOGY" "glossary" (Ref "references/glossary.md")
-        (Just "when a seam term needs defining for the user")
-        Nothing
-        "section-8.md"
-    , MkSection "section-9" "SECTION 9: META-INSTRUCTIONS FOR THE MODEL" "meta" Core
-        Nothing
-        Nothing
-        "section-9.md"
-    ]
-
+  MkManifest "seam-architect" "seam" "2.0" text0 (Just text1) text2 (Just text3)
+  [sec25, sec1, sec2, sec3, sec4, sec5, sec6, sec7, sec8, sec9, sec10, sec11, sec12, sec13, sec14, sec15, sec16, sec17, sec18]
 export
 openKindFails : failingRules Frontmatter.asciiClass Family.builtinFamilies Golden.openKind = []
 openKindFails = Refl
-
 export
 openKindVerdict : checkOk Frontmatter.asciiClass Family.builtinFamilies Golden.openKind = True
 openKindVerdict = Refl
@@ -1056,92 +266,11 @@ openKindVerdict = Refl
 public export
 overlayRule : Manifest
 overlayRule =
-  MkManifest
-    "seam-architect"
-    "seam"
-    "2.0"
-    "Seam Architect: Advanced System Boundary & Integration Analyzer"
-    (Just "Complete Skill Specification v2.0")
-    "Advanced System Boundary & Integration Analyzer. Analyzes architecture seams, integration points, contract definitions, coupling, resilience, failure modes, Conway's Law alignment, and data flow across distributed systems. Use when analyzing system boundaries, mapping integration points, running seam audits, tracing requests across boundaries, running chaos or failure analysis, or evaluating architectural options."
-    (Just "originals/raw/seam-architect.paste.txt")
-    [ MkSection "section-0" "SECTION 0: SKILL METADATA & ACTIVATION" "modes" Core
-        Nothing
-        Nothing
-        "section-0.md"
-    , MkSection "section-1" "SECTION 1: CORE MANDATE" "mandate" Core
-        Nothing
-        Nothing
-        "section-1.md"
-    , MkSection "section-2" "SECTION 2: MULTI-PERSPECTIVE ANALYTICAL FRAMEWORKS" "lenses-intro" Core
-        Nothing
-        Nothing
-        "section-2.md"
-    , MkSection "lens-a" "LENS A: THE WIRE (Technical Integration)" "lens" (Ref "references/lens-a-the-wire.md")
-        Nothing
-        (Just "Question: How do these systems physically communicate?")
-        "lens-a.md"
-    , MkSection "lens-b" "LENS B: CONWAY'S LAW (Organizational Alignment)" "lens" (Ref "references/lens-b-conways-law.md")
-        Nothing
-        (Just "Question: Do the team boundaries match the system boundaries?")
-        "lens-b.md"
-    , MkSection "lens-c" "LENS C: THE RUN (Operational Readiness)" "lens" (Ref "references/lens-c-the-run.md")
-        Nothing
-        (Just "Question: When this seam fails at 3 AM on a Saturday, what happens?")
-        "lens-c.md"
-    , MkSection "lens-d" "LENS D: THE GATE (Security Boundaries)" "lens" (Ref "references/lens-d-the-gate.md")
-        Nothing
-        (Just "Question: What trust assumptions change at this seam, and are they defended?")
-        "lens-d.md"
-    , MkSection "lens-e" "LENS E: THE BREAK (Chaos & Failure Analysis)" "lens" (Ref "references/lens-e-the-break.md")
-        Nothing
-        (Just "Question: What is the worst thing that can happen at this seam, and are we ready?")
-        "lens-e.md"
-    , MkSection "lens-f" "LENS F: THE FLOW (Data Consistency & Integrity)" "lens" (Ref "references/lens-f-the-flow.md")
-        Nothing
-        (Just "Question: Does data stay correct, complete, and coherent as it crosses seams?")
-        "lens-f.md"
-    , MkSection "lens-g" "LENS G: THE EVOLUTION (Future-Proofing & Adaptability)" "lens" (Ref "references/lens-g-the-evolution.md")
-        Nothing
-        (Just "Question: How well will this seam accommodate change?")
-        "lens-g.md"
-    , MkSection "lens-h" "LENS H: THE COST (Economic & Resource Analysis)" "lens" (Ref "references/lens-h-the-cost.md")
-        Nothing
-        (Just "Question: What does this seam cost to build, run, and maintain?")
-        "lens-h.md"
-    , MkSection "section-3" "SECTION 3: ANALYTICAL WORKFLOWS" "workflows" Core
-        Nothing
-        Nothing
-        "section-3.md"
-    , MkSection "section-4" "SECTION 4: OUTPUT ARTIFACTS" "outputs" Core
-        Nothing
-        Nothing
-        "section-4.md"
-    , MkSection "section-5" "SECTION 5: INTERACTION PATTERNS" "interaction" Core
-        Nothing
-        Nothing
-        "section-5.md"
-    , MkSection "section-6" "SECTION 6: SPECIALIZED ANALYSIS TEMPLATES" "templates" (Ref "references/specialized-templates.md")
-        (Just "when the architecture includes an API gateway or BFF, event-driven integration, a shared database, a legacy monolith, or multi-cloud or hybrid seams")
-        Nothing
-        "section-6.md"
-    , MkSection "section-7" "SECTION 7: SEAM PATTERN CATALOG" "patterns" (Ref "references/pattern-catalog.md")
-        (Just "when naming or recommending an integration pattern")
-        Nothing
-        "section-7.md"
-    , MkSection "section-8" "SECTION 8: GLOSSARY OF SEAM TERMINOLOGY" "glossary" (Ref "references/glossary.md")
-        (Just "when a seam term needs defining for the user")
-        Nothing
-        "section-8.md"
-    , MkSection "section-9" "SECTION 9: META-INSTRUCTIONS FOR THE MODEL" "meta" Core
-        Nothing
-        Nothing
-        "section-9.md"
-    ]
-
+  MkManifest "seam-architect" "seam" "2.0" text0 (Just text1) text2 (Just text3)
+  [sec1, sec2, sec3, sec4, sec5, sec6, sec7, sec8, sec9, sec10, sec11, sec12, sec13, sec14, sec15, sec16, sec17, sec18]
 export
 overlayRuleFails : failingRules Frontmatter.asciiClass (withOverlay [("seam", ["checklist"])] Family.builtinFamilies) Golden.overlayRule = ["familyOk"]
 overlayRuleFails = Refl
-
 export
 overlayRuleVerdict : checkOk Frontmatter.asciiClass (withOverlay [("seam", ["checklist"])] Family.builtinFamilies) Golden.overlayRule = False
 overlayRuleVerdict = Refl
@@ -1150,92 +279,11 @@ overlayRuleVerdict = Refl
 public export
 seamArchitect : Manifest
 seamArchitect =
-  MkManifest
-    "seam-architect"
-    "seam"
-    "2.0"
-    "Seam Architect: Advanced System Boundary & Integration Analyzer"
-    (Just "Complete Skill Specification v2.0")
-    "Advanced System Boundary & Integration Analyzer. Analyzes architecture seams, integration points, contract definitions, coupling, resilience, failure modes, Conway's Law alignment, and data flow across distributed systems. Use when analyzing system boundaries, mapping integration points, running seam audits, tracing requests across boundaries, running chaos or failure analysis, or evaluating architectural options."
-    (Just "originals/raw/seam-architect.paste.txt")
-    [ MkSection "section-0" "SECTION 0: SKILL METADATA & ACTIVATION" "modes" Core
-        Nothing
-        Nothing
-        "section-0.md"
-    , MkSection "section-1" "SECTION 1: CORE MANDATE" "mandate" Core
-        Nothing
-        Nothing
-        "section-1.md"
-    , MkSection "section-2" "SECTION 2: MULTI-PERSPECTIVE ANALYTICAL FRAMEWORKS" "lenses-intro" Core
-        Nothing
-        Nothing
-        "section-2.md"
-    , MkSection "lens-a" "LENS A: THE WIRE (Technical Integration)" "lens" (Ref "references/lens-a-the-wire.md")
-        Nothing
-        (Just "Question: How do these systems physically communicate?")
-        "lens-a.md"
-    , MkSection "lens-b" "LENS B: CONWAY'S LAW (Organizational Alignment)" "lens" (Ref "references/lens-b-conways-law.md")
-        Nothing
-        (Just "Question: Do the team boundaries match the system boundaries?")
-        "lens-b.md"
-    , MkSection "lens-c" "LENS C: THE RUN (Operational Readiness)" "lens" (Ref "references/lens-c-the-run.md")
-        Nothing
-        (Just "Question: When this seam fails at 3 AM on a Saturday, what happens?")
-        "lens-c.md"
-    , MkSection "lens-d" "LENS D: THE GATE (Security Boundaries)" "lens" (Ref "references/lens-d-the-gate.md")
-        Nothing
-        (Just "Question: What trust assumptions change at this seam, and are they defended?")
-        "lens-d.md"
-    , MkSection "lens-e" "LENS E: THE BREAK (Chaos & Failure Analysis)" "lens" (Ref "references/lens-e-the-break.md")
-        Nothing
-        (Just "Question: What is the worst thing that can happen at this seam, and are we ready?")
-        "lens-e.md"
-    , MkSection "lens-f" "LENS F: THE FLOW (Data Consistency & Integrity)" "lens" (Ref "references/lens-f-the-flow.md")
-        Nothing
-        (Just "Question: Does data stay correct, complete, and coherent as it crosses seams?")
-        "lens-f.md"
-    , MkSection "lens-g" "LENS G: THE EVOLUTION (Future-Proofing & Adaptability)" "lens" (Ref "references/lens-g-the-evolution.md")
-        Nothing
-        (Just "Question: How well will this seam accommodate change?")
-        "lens-g.md"
-    , MkSection "lens-h" "LENS H: THE COST (Economic & Resource Analysis)" "lens" (Ref "references/lens-h-the-cost.md")
-        Nothing
-        (Just "Question: What does this seam cost to build, run, and maintain?")
-        "lens-h.md"
-    , MkSection "section-3" "SECTION 3: ANALYTICAL WORKFLOWS" "workflows" Core
-        Nothing
-        Nothing
-        "section-3.md"
-    , MkSection "section-4" "SECTION 4: OUTPUT ARTIFACTS" "outputs" Core
-        Nothing
-        Nothing
-        "section-4.md"
-    , MkSection "section-5" "SECTION 5: INTERACTION PATTERNS" "interaction" Core
-        Nothing
-        Nothing
-        "section-5.md"
-    , MkSection "section-6" "SECTION 6: SPECIALIZED ANALYSIS TEMPLATES" "templates" (Ref "references/specialized-templates.md")
-        (Just "when the architecture includes an API gateway or BFF, event-driven integration, a shared database, a legacy monolith, or multi-cloud or hybrid seams")
-        Nothing
-        "section-6.md"
-    , MkSection "section-7" "SECTION 7: SEAM PATTERN CATALOG" "patterns" (Ref "references/pattern-catalog.md")
-        (Just "when naming or recommending an integration pattern")
-        Nothing
-        "section-7.md"
-    , MkSection "section-8" "SECTION 8: GLOSSARY OF SEAM TERMINOLOGY" "glossary" (Ref "references/glossary.md")
-        (Just "when a seam term needs defining for the user")
-        Nothing
-        "section-8.md"
-    , MkSection "section-9" "SECTION 9: META-INSTRUCTIONS FOR THE MODEL" "meta" Core
-        Nothing
-        Nothing
-        "section-9.md"
-    ]
-
+  MkManifest "seam-architect" "seam" "2.0" text0 (Just text1) text2 (Just text3)
+  [sec1, sec2, sec3, sec4, sec5, sec6, sec7, sec8, sec9, sec10, sec11, sec12, sec13, sec14, sec15, sec16, sec17, sec18]
 export
 seamArchitectFails : failingRules Frontmatter.asciiClass Family.builtinFamilies Golden.seamArchitect = []
 seamArchitectFails = Refl
-
 export
 seamArchitectVerdict : checkOk Frontmatter.asciiClass Family.builtinFamilies Golden.seamArchitect = True
 seamArchitectVerdict = Refl
@@ -1244,96 +292,11 @@ seamArchitectVerdict = Refl
 public export
 skillMdPlace : Manifest
 skillMdPlace =
-  MkManifest
-    "seam-architect"
-    "seam"
-    "2.0"
-    "Seam Architect: Advanced System Boundary & Integration Analyzer"
-    (Just "Complete Skill Specification v2.0")
-    "Advanced System Boundary & Integration Analyzer. Analyzes architecture seams, integration points, contract definitions, coupling, resilience, failure modes, Conway's Law alignment, and data flow across distributed systems. Use when analyzing system boundaries, mapping integration points, running seam audits, tracing requests across boundaries, running chaos or failure analysis, or evaluating architectural options."
-    (Just "originals/raw/seam-architect.paste.txt")
-    [ MkSection "x" "X" "glossary" (Ref "SKILL.md")
-        (Just "when needed")
-        Nothing
-        "x.md"
-    , MkSection "section-0" "SECTION 0: SKILL METADATA & ACTIVATION" "modes" Core
-        Nothing
-        Nothing
-        "section-0.md"
-    , MkSection "section-1" "SECTION 1: CORE MANDATE" "mandate" Core
-        Nothing
-        Nothing
-        "section-1.md"
-    , MkSection "section-2" "SECTION 2: MULTI-PERSPECTIVE ANALYTICAL FRAMEWORKS" "lenses-intro" Core
-        Nothing
-        Nothing
-        "section-2.md"
-    , MkSection "lens-a" "LENS A: THE WIRE (Technical Integration)" "lens" (Ref "references/lens-a-the-wire.md")
-        Nothing
-        (Just "Question: How do these systems physically communicate?")
-        "lens-a.md"
-    , MkSection "lens-b" "LENS B: CONWAY'S LAW (Organizational Alignment)" "lens" (Ref "references/lens-b-conways-law.md")
-        Nothing
-        (Just "Question: Do the team boundaries match the system boundaries?")
-        "lens-b.md"
-    , MkSection "lens-c" "LENS C: THE RUN (Operational Readiness)" "lens" (Ref "references/lens-c-the-run.md")
-        Nothing
-        (Just "Question: When this seam fails at 3 AM on a Saturday, what happens?")
-        "lens-c.md"
-    , MkSection "lens-d" "LENS D: THE GATE (Security Boundaries)" "lens" (Ref "references/lens-d-the-gate.md")
-        Nothing
-        (Just "Question: What trust assumptions change at this seam, and are they defended?")
-        "lens-d.md"
-    , MkSection "lens-e" "LENS E: THE BREAK (Chaos & Failure Analysis)" "lens" (Ref "references/lens-e-the-break.md")
-        Nothing
-        (Just "Question: What is the worst thing that can happen at this seam, and are we ready?")
-        "lens-e.md"
-    , MkSection "lens-f" "LENS F: THE FLOW (Data Consistency & Integrity)" "lens" (Ref "references/lens-f-the-flow.md")
-        Nothing
-        (Just "Question: Does data stay correct, complete, and coherent as it crosses seams?")
-        "lens-f.md"
-    , MkSection "lens-g" "LENS G: THE EVOLUTION (Future-Proofing & Adaptability)" "lens" (Ref "references/lens-g-the-evolution.md")
-        Nothing
-        (Just "Question: How well will this seam accommodate change?")
-        "lens-g.md"
-    , MkSection "lens-h" "LENS H: THE COST (Economic & Resource Analysis)" "lens" (Ref "references/lens-h-the-cost.md")
-        Nothing
-        (Just "Question: What does this seam cost to build, run, and maintain?")
-        "lens-h.md"
-    , MkSection "section-3" "SECTION 3: ANALYTICAL WORKFLOWS" "workflows" Core
-        Nothing
-        Nothing
-        "section-3.md"
-    , MkSection "section-4" "SECTION 4: OUTPUT ARTIFACTS" "outputs" Core
-        Nothing
-        Nothing
-        "section-4.md"
-    , MkSection "section-5" "SECTION 5: INTERACTION PATTERNS" "interaction" Core
-        Nothing
-        Nothing
-        "section-5.md"
-    , MkSection "section-6" "SECTION 6: SPECIALIZED ANALYSIS TEMPLATES" "templates" (Ref "references/specialized-templates.md")
-        (Just "when the architecture includes an API gateway or BFF, event-driven integration, a shared database, a legacy monolith, or multi-cloud or hybrid seams")
-        Nothing
-        "section-6.md"
-    , MkSection "section-7" "SECTION 7: SEAM PATTERN CATALOG" "patterns" (Ref "references/pattern-catalog.md")
-        (Just "when naming or recommending an integration pattern")
-        Nothing
-        "section-7.md"
-    , MkSection "section-8" "SECTION 8: GLOSSARY OF SEAM TERMINOLOGY" "glossary" (Ref "references/glossary.md")
-        (Just "when a seam term needs defining for the user")
-        Nothing
-        "section-8.md"
-    , MkSection "section-9" "SECTION 9: META-INSTRUCTIONS FOR THE MODEL" "meta" Core
-        Nothing
-        Nothing
-        "section-9.md"
-    ]
-
+  MkManifest "seam-architect" "seam" "2.0" text0 (Just text1) text2 (Just text3)
+  [sec26, sec1, sec2, sec3, sec4, sec5, sec6, sec7, sec8, sec9, sec10, sec11, sec12, sec13, sec14, sec15, sec16, sec17, sec18]
 export
 skillMdPlaceFails : failingRules Frontmatter.asciiClass Family.builtinFamilies Golden.skillMdPlace = ["noSkillMdPlace"]
 skillMdPlaceFails = Refl
-
 export
 skillMdPlaceVerdict : checkOk Frontmatter.asciiClass Family.builtinFamilies Golden.skillMdPlace = False
 skillMdPlaceVerdict = Refl
@@ -1342,96 +305,11 @@ skillMdPlaceVerdict = Refl
 public export
 skillMdPlaceDotted : Manifest
 skillMdPlaceDotted =
-  MkManifest
-    "seam-architect"
-    "seam"
-    "2.0"
-    "Seam Architect: Advanced System Boundary & Integration Analyzer"
-    (Just "Complete Skill Specification v2.0")
-    "Advanced System Boundary & Integration Analyzer. Analyzes architecture seams, integration points, contract definitions, coupling, resilience, failure modes, Conway's Law alignment, and data flow across distributed systems. Use when analyzing system boundaries, mapping integration points, running seam audits, tracing requests across boundaries, running chaos or failure analysis, or evaluating architectural options."
-    (Just "originals/raw/seam-architect.paste.txt")
-    [ MkSection "x" "X" "glossary" (Ref "./SKILL.md")
-        (Just "when needed")
-        Nothing
-        "x.md"
-    , MkSection "section-0" "SECTION 0: SKILL METADATA & ACTIVATION" "modes" Core
-        Nothing
-        Nothing
-        "section-0.md"
-    , MkSection "section-1" "SECTION 1: CORE MANDATE" "mandate" Core
-        Nothing
-        Nothing
-        "section-1.md"
-    , MkSection "section-2" "SECTION 2: MULTI-PERSPECTIVE ANALYTICAL FRAMEWORKS" "lenses-intro" Core
-        Nothing
-        Nothing
-        "section-2.md"
-    , MkSection "lens-a" "LENS A: THE WIRE (Technical Integration)" "lens" (Ref "references/lens-a-the-wire.md")
-        Nothing
-        (Just "Question: How do these systems physically communicate?")
-        "lens-a.md"
-    , MkSection "lens-b" "LENS B: CONWAY'S LAW (Organizational Alignment)" "lens" (Ref "references/lens-b-conways-law.md")
-        Nothing
-        (Just "Question: Do the team boundaries match the system boundaries?")
-        "lens-b.md"
-    , MkSection "lens-c" "LENS C: THE RUN (Operational Readiness)" "lens" (Ref "references/lens-c-the-run.md")
-        Nothing
-        (Just "Question: When this seam fails at 3 AM on a Saturday, what happens?")
-        "lens-c.md"
-    , MkSection "lens-d" "LENS D: THE GATE (Security Boundaries)" "lens" (Ref "references/lens-d-the-gate.md")
-        Nothing
-        (Just "Question: What trust assumptions change at this seam, and are they defended?")
-        "lens-d.md"
-    , MkSection "lens-e" "LENS E: THE BREAK (Chaos & Failure Analysis)" "lens" (Ref "references/lens-e-the-break.md")
-        Nothing
-        (Just "Question: What is the worst thing that can happen at this seam, and are we ready?")
-        "lens-e.md"
-    , MkSection "lens-f" "LENS F: THE FLOW (Data Consistency & Integrity)" "lens" (Ref "references/lens-f-the-flow.md")
-        Nothing
-        (Just "Question: Does data stay correct, complete, and coherent as it crosses seams?")
-        "lens-f.md"
-    , MkSection "lens-g" "LENS G: THE EVOLUTION (Future-Proofing & Adaptability)" "lens" (Ref "references/lens-g-the-evolution.md")
-        Nothing
-        (Just "Question: How well will this seam accommodate change?")
-        "lens-g.md"
-    , MkSection "lens-h" "LENS H: THE COST (Economic & Resource Analysis)" "lens" (Ref "references/lens-h-the-cost.md")
-        Nothing
-        (Just "Question: What does this seam cost to build, run, and maintain?")
-        "lens-h.md"
-    , MkSection "section-3" "SECTION 3: ANALYTICAL WORKFLOWS" "workflows" Core
-        Nothing
-        Nothing
-        "section-3.md"
-    , MkSection "section-4" "SECTION 4: OUTPUT ARTIFACTS" "outputs" Core
-        Nothing
-        Nothing
-        "section-4.md"
-    , MkSection "section-5" "SECTION 5: INTERACTION PATTERNS" "interaction" Core
-        Nothing
-        Nothing
-        "section-5.md"
-    , MkSection "section-6" "SECTION 6: SPECIALIZED ANALYSIS TEMPLATES" "templates" (Ref "references/specialized-templates.md")
-        (Just "when the architecture includes an API gateway or BFF, event-driven integration, a shared database, a legacy monolith, or multi-cloud or hybrid seams")
-        Nothing
-        "section-6.md"
-    , MkSection "section-7" "SECTION 7: SEAM PATTERN CATALOG" "patterns" (Ref "references/pattern-catalog.md")
-        (Just "when naming or recommending an integration pattern")
-        Nothing
-        "section-7.md"
-    , MkSection "section-8" "SECTION 8: GLOSSARY OF SEAM TERMINOLOGY" "glossary" (Ref "references/glossary.md")
-        (Just "when a seam term needs defining for the user")
-        Nothing
-        "section-8.md"
-    , MkSection "section-9" "SECTION 9: META-INSTRUCTIONS FOR THE MODEL" "meta" Core
-        Nothing
-        Nothing
-        "section-9.md"
-    ]
-
+  MkManifest "seam-architect" "seam" "2.0" text0 (Just text1) text2 (Just text3)
+  [sec27, sec1, sec2, sec3, sec4, sec5, sec6, sec7, sec8, sec9, sec10, sec11, sec12, sec13, sec14, sec15, sec16, sec17, sec18]
 export
 skillMdPlaceDottedFails : failingRules Frontmatter.asciiClass Family.builtinFamilies Golden.skillMdPlaceDotted = ["noSkillMdPlace"]
 skillMdPlaceDottedFails = Refl
-
 export
 skillMdPlaceDottedVerdict : checkOk Frontmatter.asciiClass Family.builtinFamilies Golden.skillMdPlaceDotted = False
 skillMdPlaceDottedVerdict = Refl
@@ -1440,92 +318,11 @@ skillMdPlaceDottedVerdict = Refl
 public export
 slashName : Manifest
 slashName =
-  MkManifest
-    "seam/architect"
-    "seam"
-    "2.0"
-    "Seam Architect: Advanced System Boundary & Integration Analyzer"
-    (Just "Complete Skill Specification v2.0")
-    "Advanced System Boundary & Integration Analyzer. Analyzes architecture seams, integration points, contract definitions, coupling, resilience, failure modes, Conway's Law alignment, and data flow across distributed systems. Use when analyzing system boundaries, mapping integration points, running seam audits, tracing requests across boundaries, running chaos or failure analysis, or evaluating architectural options."
-    (Just "originals/raw/seam-architect.paste.txt")
-    [ MkSection "section-0" "SECTION 0: SKILL METADATA & ACTIVATION" "modes" Core
-        Nothing
-        Nothing
-        "section-0.md"
-    , MkSection "section-1" "SECTION 1: CORE MANDATE" "mandate" Core
-        Nothing
-        Nothing
-        "section-1.md"
-    , MkSection "section-2" "SECTION 2: MULTI-PERSPECTIVE ANALYTICAL FRAMEWORKS" "lenses-intro" Core
-        Nothing
-        Nothing
-        "section-2.md"
-    , MkSection "lens-a" "LENS A: THE WIRE (Technical Integration)" "lens" (Ref "references/lens-a-the-wire.md")
-        Nothing
-        (Just "Question: How do these systems physically communicate?")
-        "lens-a.md"
-    , MkSection "lens-b" "LENS B: CONWAY'S LAW (Organizational Alignment)" "lens" (Ref "references/lens-b-conways-law.md")
-        Nothing
-        (Just "Question: Do the team boundaries match the system boundaries?")
-        "lens-b.md"
-    , MkSection "lens-c" "LENS C: THE RUN (Operational Readiness)" "lens" (Ref "references/lens-c-the-run.md")
-        Nothing
-        (Just "Question: When this seam fails at 3 AM on a Saturday, what happens?")
-        "lens-c.md"
-    , MkSection "lens-d" "LENS D: THE GATE (Security Boundaries)" "lens" (Ref "references/lens-d-the-gate.md")
-        Nothing
-        (Just "Question: What trust assumptions change at this seam, and are they defended?")
-        "lens-d.md"
-    , MkSection "lens-e" "LENS E: THE BREAK (Chaos & Failure Analysis)" "lens" (Ref "references/lens-e-the-break.md")
-        Nothing
-        (Just "Question: What is the worst thing that can happen at this seam, and are we ready?")
-        "lens-e.md"
-    , MkSection "lens-f" "LENS F: THE FLOW (Data Consistency & Integrity)" "lens" (Ref "references/lens-f-the-flow.md")
-        Nothing
-        (Just "Question: Does data stay correct, complete, and coherent as it crosses seams?")
-        "lens-f.md"
-    , MkSection "lens-g" "LENS G: THE EVOLUTION (Future-Proofing & Adaptability)" "lens" (Ref "references/lens-g-the-evolution.md")
-        Nothing
-        (Just "Question: How well will this seam accommodate change?")
-        "lens-g.md"
-    , MkSection "lens-h" "LENS H: THE COST (Economic & Resource Analysis)" "lens" (Ref "references/lens-h-the-cost.md")
-        Nothing
-        (Just "Question: What does this seam cost to build, run, and maintain?")
-        "lens-h.md"
-    , MkSection "section-3" "SECTION 3: ANALYTICAL WORKFLOWS" "workflows" Core
-        Nothing
-        Nothing
-        "section-3.md"
-    , MkSection "section-4" "SECTION 4: OUTPUT ARTIFACTS" "outputs" Core
-        Nothing
-        Nothing
-        "section-4.md"
-    , MkSection "section-5" "SECTION 5: INTERACTION PATTERNS" "interaction" Core
-        Nothing
-        Nothing
-        "section-5.md"
-    , MkSection "section-6" "SECTION 6: SPECIALIZED ANALYSIS TEMPLATES" "templates" (Ref "references/specialized-templates.md")
-        (Just "when the architecture includes an API gateway or BFF, event-driven integration, a shared database, a legacy monolith, or multi-cloud or hybrid seams")
-        Nothing
-        "section-6.md"
-    , MkSection "section-7" "SECTION 7: SEAM PATTERN CATALOG" "patterns" (Ref "references/pattern-catalog.md")
-        (Just "when naming or recommending an integration pattern")
-        Nothing
-        "section-7.md"
-    , MkSection "section-8" "SECTION 8: GLOSSARY OF SEAM TERMINOLOGY" "glossary" (Ref "references/glossary.md")
-        (Just "when a seam term needs defining for the user")
-        Nothing
-        "section-8.md"
-    , MkSection "section-9" "SECTION 9: META-INSTRUCTIONS FOR THE MODEL" "meta" Core
-        Nothing
-        Nothing
-        "section-9.md"
-    ]
-
+  MkManifest "seam/architect" "seam" "2.0" text0 (Just text1) text2 (Just text3)
+  [sec1, sec2, sec3, sec4, sec5, sec6, sec7, sec8, sec9, sec10, sec11, sec12, sec13, sec14, sec15, sec16, sec17, sec18]
 export
 slashNameFails : failingRules Frontmatter.asciiClass Family.builtinFamilies Golden.slashName = ["segmentOk", "frontmatterOk"]
 slashNameFails = Refl
-
 export
 slashNameVerdict : checkOk Frontmatter.asciiClass Family.builtinFamilies Golden.slashName = False
 slashNameVerdict = Refl
@@ -1534,92 +331,11 @@ slashNameVerdict = Refl
 public export
 unknownFamily : Manifest
 unknownFamily =
-  MkManifest
-    "seam-architect"
-    "no-such-family"
-    "2.0"
-    "Seam Architect: Advanced System Boundary & Integration Analyzer"
-    (Just "Complete Skill Specification v2.0")
-    "Advanced System Boundary & Integration Analyzer. Analyzes architecture seams, integration points, contract definitions, coupling, resilience, failure modes, Conway's Law alignment, and data flow across distributed systems. Use when analyzing system boundaries, mapping integration points, running seam audits, tracing requests across boundaries, running chaos or failure analysis, or evaluating architectural options."
-    (Just "originals/raw/seam-architect.paste.txt")
-    [ MkSection "section-0" "SECTION 0: SKILL METADATA & ACTIVATION" "modes" Core
-        Nothing
-        Nothing
-        "section-0.md"
-    , MkSection "section-1" "SECTION 1: CORE MANDATE" "mandate" Core
-        Nothing
-        Nothing
-        "section-1.md"
-    , MkSection "section-2" "SECTION 2: MULTI-PERSPECTIVE ANALYTICAL FRAMEWORKS" "lenses-intro" Core
-        Nothing
-        Nothing
-        "section-2.md"
-    , MkSection "lens-a" "LENS A: THE WIRE (Technical Integration)" "lens" (Ref "references/lens-a-the-wire.md")
-        Nothing
-        (Just "Question: How do these systems physically communicate?")
-        "lens-a.md"
-    , MkSection "lens-b" "LENS B: CONWAY'S LAW (Organizational Alignment)" "lens" (Ref "references/lens-b-conways-law.md")
-        Nothing
-        (Just "Question: Do the team boundaries match the system boundaries?")
-        "lens-b.md"
-    , MkSection "lens-c" "LENS C: THE RUN (Operational Readiness)" "lens" (Ref "references/lens-c-the-run.md")
-        Nothing
-        (Just "Question: When this seam fails at 3 AM on a Saturday, what happens?")
-        "lens-c.md"
-    , MkSection "lens-d" "LENS D: THE GATE (Security Boundaries)" "lens" (Ref "references/lens-d-the-gate.md")
-        Nothing
-        (Just "Question: What trust assumptions change at this seam, and are they defended?")
-        "lens-d.md"
-    , MkSection "lens-e" "LENS E: THE BREAK (Chaos & Failure Analysis)" "lens" (Ref "references/lens-e-the-break.md")
-        Nothing
-        (Just "Question: What is the worst thing that can happen at this seam, and are we ready?")
-        "lens-e.md"
-    , MkSection "lens-f" "LENS F: THE FLOW (Data Consistency & Integrity)" "lens" (Ref "references/lens-f-the-flow.md")
-        Nothing
-        (Just "Question: Does data stay correct, complete, and coherent as it crosses seams?")
-        "lens-f.md"
-    , MkSection "lens-g" "LENS G: THE EVOLUTION (Future-Proofing & Adaptability)" "lens" (Ref "references/lens-g-the-evolution.md")
-        Nothing
-        (Just "Question: How well will this seam accommodate change?")
-        "lens-g.md"
-    , MkSection "lens-h" "LENS H: THE COST (Economic & Resource Analysis)" "lens" (Ref "references/lens-h-the-cost.md")
-        Nothing
-        (Just "Question: What does this seam cost to build, run, and maintain?")
-        "lens-h.md"
-    , MkSection "section-3" "SECTION 3: ANALYTICAL WORKFLOWS" "workflows" Core
-        Nothing
-        Nothing
-        "section-3.md"
-    , MkSection "section-4" "SECTION 4: OUTPUT ARTIFACTS" "outputs" Core
-        Nothing
-        Nothing
-        "section-4.md"
-    , MkSection "section-5" "SECTION 5: INTERACTION PATTERNS" "interaction" Core
-        Nothing
-        Nothing
-        "section-5.md"
-    , MkSection "section-6" "SECTION 6: SPECIALIZED ANALYSIS TEMPLATES" "templates" (Ref "references/specialized-templates.md")
-        (Just "when the architecture includes an API gateway or BFF, event-driven integration, a shared database, a legacy monolith, or multi-cloud or hybrid seams")
-        Nothing
-        "section-6.md"
-    , MkSection "section-7" "SECTION 7: SEAM PATTERN CATALOG" "patterns" (Ref "references/pattern-catalog.md")
-        (Just "when naming or recommending an integration pattern")
-        Nothing
-        "section-7.md"
-    , MkSection "section-8" "SECTION 8: GLOSSARY OF SEAM TERMINOLOGY" "glossary" (Ref "references/glossary.md")
-        (Just "when a seam term needs defining for the user")
-        Nothing
-        "section-8.md"
-    , MkSection "section-9" "SECTION 9: META-INSTRUCTIONS FOR THE MODEL" "meta" Core
-        Nothing
-        Nothing
-        "section-9.md"
-    ]
-
+  MkManifest "seam-architect" "no-such-family" "2.0" text0 (Just text1) text2 (Just text3)
+  [sec1, sec2, sec3, sec4, sec5, sec6, sec7, sec8, sec9, sec10, sec11, sec12, sec13, sec14, sec15, sec16, sec17, sec18]
 export
 unknownFamilyFails : failingRules Frontmatter.asciiClass Family.builtinFamilies Golden.unknownFamily = ["familyOk"]
 unknownFamilyFails = Refl
-
 export
 unknownFamilyVerdict : checkOk Frontmatter.asciiClass Family.builtinFamilies Golden.unknownFamily = False
 unknownFamilyVerdict = Refl
@@ -1628,92 +344,11 @@ unknownFamilyVerdict = Refl
 public export
 upperName : Manifest
 upperName =
-  MkManifest
-    "Seam-architect"
-    "seam"
-    "2.0"
-    "Seam Architect: Advanced System Boundary & Integration Analyzer"
-    (Just "Complete Skill Specification v2.0")
-    "Advanced System Boundary & Integration Analyzer. Analyzes architecture seams, integration points, contract definitions, coupling, resilience, failure modes, Conway's Law alignment, and data flow across distributed systems. Use when analyzing system boundaries, mapping integration points, running seam audits, tracing requests across boundaries, running chaos or failure analysis, or evaluating architectural options."
-    (Just "originals/raw/seam-architect.paste.txt")
-    [ MkSection "section-0" "SECTION 0: SKILL METADATA & ACTIVATION" "modes" Core
-        Nothing
-        Nothing
-        "section-0.md"
-    , MkSection "section-1" "SECTION 1: CORE MANDATE" "mandate" Core
-        Nothing
-        Nothing
-        "section-1.md"
-    , MkSection "section-2" "SECTION 2: MULTI-PERSPECTIVE ANALYTICAL FRAMEWORKS" "lenses-intro" Core
-        Nothing
-        Nothing
-        "section-2.md"
-    , MkSection "lens-a" "LENS A: THE WIRE (Technical Integration)" "lens" (Ref "references/lens-a-the-wire.md")
-        Nothing
-        (Just "Question: How do these systems physically communicate?")
-        "lens-a.md"
-    , MkSection "lens-b" "LENS B: CONWAY'S LAW (Organizational Alignment)" "lens" (Ref "references/lens-b-conways-law.md")
-        Nothing
-        (Just "Question: Do the team boundaries match the system boundaries?")
-        "lens-b.md"
-    , MkSection "lens-c" "LENS C: THE RUN (Operational Readiness)" "lens" (Ref "references/lens-c-the-run.md")
-        Nothing
-        (Just "Question: When this seam fails at 3 AM on a Saturday, what happens?")
-        "lens-c.md"
-    , MkSection "lens-d" "LENS D: THE GATE (Security Boundaries)" "lens" (Ref "references/lens-d-the-gate.md")
-        Nothing
-        (Just "Question: What trust assumptions change at this seam, and are they defended?")
-        "lens-d.md"
-    , MkSection "lens-e" "LENS E: THE BREAK (Chaos & Failure Analysis)" "lens" (Ref "references/lens-e-the-break.md")
-        Nothing
-        (Just "Question: What is the worst thing that can happen at this seam, and are we ready?")
-        "lens-e.md"
-    , MkSection "lens-f" "LENS F: THE FLOW (Data Consistency & Integrity)" "lens" (Ref "references/lens-f-the-flow.md")
-        Nothing
-        (Just "Question: Does data stay correct, complete, and coherent as it crosses seams?")
-        "lens-f.md"
-    , MkSection "lens-g" "LENS G: THE EVOLUTION (Future-Proofing & Adaptability)" "lens" (Ref "references/lens-g-the-evolution.md")
-        Nothing
-        (Just "Question: How well will this seam accommodate change?")
-        "lens-g.md"
-    , MkSection "lens-h" "LENS H: THE COST (Economic & Resource Analysis)" "lens" (Ref "references/lens-h-the-cost.md")
-        Nothing
-        (Just "Question: What does this seam cost to build, run, and maintain?")
-        "lens-h.md"
-    , MkSection "section-3" "SECTION 3: ANALYTICAL WORKFLOWS" "workflows" Core
-        Nothing
-        Nothing
-        "section-3.md"
-    , MkSection "section-4" "SECTION 4: OUTPUT ARTIFACTS" "outputs" Core
-        Nothing
-        Nothing
-        "section-4.md"
-    , MkSection "section-5" "SECTION 5: INTERACTION PATTERNS" "interaction" Core
-        Nothing
-        Nothing
-        "section-5.md"
-    , MkSection "section-6" "SECTION 6: SPECIALIZED ANALYSIS TEMPLATES" "templates" (Ref "references/specialized-templates.md")
-        (Just "when the architecture includes an API gateway or BFF, event-driven integration, a shared database, a legacy monolith, or multi-cloud or hybrid seams")
-        Nothing
-        "section-6.md"
-    , MkSection "section-7" "SECTION 7: SEAM PATTERN CATALOG" "patterns" (Ref "references/pattern-catalog.md")
-        (Just "when naming or recommending an integration pattern")
-        Nothing
-        "section-7.md"
-    , MkSection "section-8" "SECTION 8: GLOSSARY OF SEAM TERMINOLOGY" "glossary" (Ref "references/glossary.md")
-        (Just "when a seam term needs defining for the user")
-        Nothing
-        "section-8.md"
-    , MkSection "section-9" "SECTION 9: META-INSTRUCTIONS FOR THE MODEL" "meta" Core
-        Nothing
-        Nothing
-        "section-9.md"
-    ]
-
+  MkManifest "Seam-architect" "seam" "2.0" text0 (Just text1) text2 (Just text3)
+  [sec1, sec2, sec3, sec4, sec5, sec6, sec7, sec8, sec9, sec10, sec11, sec12, sec13, sec14, sec15, sec16, sec17, sec18]
 export
 upperNameFails : failingRules Frontmatter.asciiClass Family.builtinFamilies Golden.upperName = ["frontmatterOk"]
 upperNameFails = Refl
-
 export
 upperNameVerdict : checkOk Frontmatter.asciiClass Family.builtinFamilies Golden.upperName = False
 upperNameVerdict = Refl
