@@ -1,0 +1,96 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+// Copyright (c) Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
+= Benchmarks
+:toc:
+
+This folder explains the benchmark baseline and the regression gate. The
+baseline file itself is `benches/baseline.json`, and the gate that reads it is
+`scripts/check-bench-regression.sh`. Both name this file as the home of the
+measured numbers. The gate's comments call the baseline `benchmarks/baseline.json`;
+the real path is `benches/baseline.json`.
+
+== What is measured
+
+`benches/template_bench.sh` times four workloads, five iterations each, and
+prints one proven-bench JSON v1 document:
+
+[cols="1,3"]
+|===
+| Workload | What it times
+
+| `escape_hatches` | `scripts/check-escape-hatches.sh`
+| `ijson_jcs` | `scripts/check-ijson-jcs.sh` on `benches/fixtures/ijson-jcs/` only
+| `required_contexts` | `scripts/check-required-contexts.sh`
+| `root_shape` | `scripts/check-root-shape.sh`
+|===
+
+These time the repository's own gate scripts. They do not time any skill. A
+change to the file count or size of the `ijson_jcs` fixture redefines that
+workload, so cut a new baseline first (see `benches/fixtures/ijson-jcs/README.adoc`).
+
+== How the gate decides
+
+CI runs on shared GitHub runners, and their speed varies from run to run. The
+gate therefore compares two statistics with the baseline:
+
+* The leave-one-out ratio: a workload's median divided by the geometric mean
+  of the other workloads' medians in the same run. A slow runner slows every
+  workload, so this divides the common slowdown out.
+* The absolute median, as a backstop for a uniform slowdown that the ratio
+  cannot see.
+
+A workload fails when its ratio is more than 2.0 times the baseline ratio, or
+its absolute median is more than 2.5 times the baseline mean. A ratio under
+0.5 passes but is flagged for investigation. These limits are a stated manual
+override of the taxonomy's 1.5 times, because the noise on shared runners
+would have failed green runs. The reasoning, with the observed spread, is in
+the header comment of `scripts/check-bench-regression.sh`. The exit code is 0
+for a pass, 1 for a regression, and 2 when no check was performed. A skip is
+never a pass.
+
+== The current baseline
+
+`benches/baseline.json` records a window of 12 runs. Every one of its twelve
+`sources` entries names the same commit. Its numbers are copied from the
+baseline file below and are not re-measured here.
+
+[cols="2,1,2,2",options="header"]
+|===
+| Workload | Iterations | Mean median (ns) | Mean leave-one-out ratio
+
+| `escape_hatches` | 5 | 208714204.9 | 6.823
+| `ijson_jcs` | 5 | 176391924.4 | 5.438
+| `required_contexts` | 5 | 12812400.3 | 0.165
+| `root_shape` | 5 | 12782074.1 | 0.164
+|===
+
+*Status: the baseline is not yet re-cut* (roadmap item 0.5). It has not been
+reproduced from `main` CI runs of this repository. The reason is practical.
+The CI job writes each run's JSON to a temporary file and discards it, so the
+runs cannot be fetched afterwards. Until they can, the baseline stays as it is
+and this file does not invent a replacement.
+
+== How to re-cut the baseline
+
+. Make CI keep each run's document, for example by uploading
+  `benches/template_bench.sh --json .` output as a workflow artifact. This is a
+  change to a workflow and needs the owner.
+. Collect at least ten distinct runs from `main`. Put each in a folder named
+  with the digits of its run id, for example `runs/123456/run.json`. The script
+  takes the run id from that folder name and refuses duplicates.
+. Write to a new file first, and replace the baseline only if the script
+  succeeds. A redirect straight into `benches/baseline.json` empties it when
+  the script refuses its input:
++
+[source,bash]
+----
+scripts/compute-bench-baseline.sh runs/*/run.json > baseline.new.json \
+  && mv baseline.new.json benches/baseline.json
+----
++
+The script refuses fewer than ten runs, and refuses runs that disagree on the
+workload set or the iteration counts. It writes canonical I-JSON (JCS).
+. Update the table above from the new file, and keep the note in the baseline
+  consistent with the gate's limits.
+. Run `bash scripts/check-bench-regression.sh <a run> benches/baseline.json`
+  and check that the verdicts are as expected.
