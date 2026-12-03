@@ -1,0 +1,47 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+// Copyright (c) Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
+= Experiment checklist
+
+The short form of `PROTOCOL-TEMPLATE.adoc`. The numbers point to its rules.
+
+== Before the seal
+
+* [ ] Owner choices made by selector and written into `protocol.md` (how to use).
+* [ ] Question, arms, cases, blinding, scoring, decision rule, limits all filled in; nothing left open (1.1).
+* [ ] A model named for every role, extractor and judges included (1.2).
+* [ ] What counts as one finding, and how the extractor splits items (1.3).
+* [ ] What result would show the cases are too easy (1.4).
+* [ ] Same model, brief and files for every arm; effort difference stated (3.1, 3.2).
+* [ ] Tools per arm stated; none unless the claim is about a tool (3.4, 5.1).
+* [ ] Author bias stated; cases include problems the comparison arm targets (3.5).
+* [ ] Known-answer items both ways, negative controls, a control case with a margin (7.2 to 7.4).
+* [ ] Answer key machine-checked where possible (7.1).
+* [ ] Untrusted-data defences chosen: fences, markers, quoting, encoding (4.1 to 4.4).
+* [ ] Harness: reply-only arms, save script, safe output paths, no overwrite, paths as arguments (5.1 to 5.6).
+* [ ] Scoring script with tests; fails loudly on unjudged or double-counted items (8.2).
+* [ ] Seeded X/Y coin with recorded seed; second judge sees the swap (6.2, 6.3).
+
+== The seal
+
+* [ ] `SEAL.sha256` lists every file that shapes the run, all tracked by git (2.1, 2.2).
+* [ ] Protocol PR opened with protocol, cases, prompts, harness, scoring and seal only.
+* [ ] `bun skills/tools/seal-check.mjs <SEAL.sha256>` passes with 0 MISMATCH and 0 MISSING (2.3).
+
+== During the run
+
+* [ ] Arms started with no tools (unless the protocol says otherwise) (5.1).
+* [ ] Token use written to `runs/tokens.txt` as each pass finishes (3.3).
+* [ ] Every departure written down at once, with whether any judge had run (9.1).
+* [ ] Pipeline bugs fixed only before judging; wrong files kept in `runs/superseded/` (9.2).
+
+== After the run
+
+* [ ] Seal checked again after scoring; counts reported (2.3).
+* [ ] Decision computed by the sealed script, output as JCS (8.2).
+* [ ] Every artefact an arm produced re-run independently, failures reported (5.2).
+* [ ] Null or negative reported as found; nothing re-run or re-scored for a win (9.3).
+* [ ] Any later change to a sealed file in `SEAL-NOTE.md` with old and new hashes (2.4).
+* [ ] Limits restated; AI judges called a stand-in; no claim about people (9.7).
+* [ ] Untested ideas under their own heading (9.6).
+* [ ] `RESULTS.md` says "recorded, not yet reviewed" until the owner reviews (10.1).
+* [ ] Repeat run uses this protocol and seal unchanged (9.5).
