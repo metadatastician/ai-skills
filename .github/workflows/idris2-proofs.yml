@@ -88,7 +88,16 @@ jobs:
           # sub-makes, so stage 2 installs outside bootstrap-build and then
           # cannot find chez/support.ss.
           make -C "$src" bootstrap SCHEME=chezscheme
-          make -C "$src" install PREFIX="$IDRIS2_INSTALL_DIR"
+          # install-libs runs `idris2 --install`, which installs into the
+          # compiler's own prefix, not into PREFIX. Without this env var the
+          # libraries land in $HOME/.idris2. The bootstrap has finished, so it
+          # is safe to set it here, for this one command.
+          IDRIS2_PREFIX="$IDRIS2_INSTALL_DIR" make -C "$src" install PREFIX="$IDRIS2_INSTALL_DIR"
+          prelude="$IDRIS2_INSTALL_DIR/idris2-$IDRIS2_VERSION/prelude-$IDRIS2_VERSION"
+          if [ ! -d "$prelude" ]; then
+            echo "FAIL: Prelude was not installed at $prelude" >&2
+            exit 1
+          fi
 
       - name: Save cached Idris2 compiler
         if: steps.idris2-cache.outputs.cache-hit != 'true'
