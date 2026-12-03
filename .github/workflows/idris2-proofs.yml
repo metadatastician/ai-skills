@@ -101,6 +101,11 @@ jobs:
         run: |
           set -euo pipefail
           echo "$IDRIS2_INSTALL_DIR/bin" >> "$GITHUB_PATH"
+          # The compiler was bootstrapped with the default prefix baked in
+          # (Makefile: yprefix), and `make install` only copies it. Point it at
+          # the installed libraries and support files for the later steps.
+          # This is set only now, after the bootstrap has finished.
+          echo "IDRIS2_PREFIX=$IDRIS2_INSTALL_DIR" >> "$GITHUB_ENV"
           v="$("$IDRIS2_INSTALL_DIR/bin/idris2" --version)"
           echo "$v"
           case "$v" in
