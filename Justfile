@@ -93,14 +93,10 @@ import? "build/just/assess.just"
 # body of your own when the project needs a different build.
 build: provision::build
 
-# Build in release mode with optimizations
+# Build the release artefact. NOT WIRED: the release is the generated skills/ tree
+# as a signed archive with checksums (ROADMAP 7.2, Phase 7). Fails loudly until then.
 build-release *args:
-    # TODO: Replace with your release build command
-    # Examples:
-    #   cargo build --release {{args}}
-    #   MIX_ENV=prod mix compile {{args}}
-    #   zig build -Doptimize=ReleaseFast {{args}}
-    @echo "FAIL: 'just build-release' is not wired yet — nothing was built. Edit the 'build-release' recipe." >&2; exit 1
+    @echo "FAIL: 'just build-release' is not wired yet - nothing was built. Planned for ROADMAP 7.2 (Phase 7, release workflow); until then 'just skills-build' renders skills/ without archiving or signing." >&2; exit 1
 
 # Build and watch for changes (requires entr or similar)
 build-watch:
@@ -154,10 +150,8 @@ skills-test:
 # Run tests with verbose output
 test-verbose: provision::test
 
-# Smoke test
-test-smoke:
-    # TODO: Add basic sanity checks
-    @echo "FAIL: 'just test-smoke' is not wired yet — no smoke check ran. Edit the 'test-smoke' recipe." >&2; exit 1
+# Smoke test: the fast read-only skills check (today it covers only the skills built from data/, i.e. seam-architect)
+test-smoke: skills-check
 
 # Run end-to-end tests (full pipeline: build → run → verify)
 e2e:
@@ -197,11 +191,10 @@ bench-check:
 ijson-check:
     bash scripts/check-ijson-jcs.sh --enforce .
 
-# Run readiness tests (Component Readiness Grade: D/C/B)
+# Run readiness tests (Component Readiness Grade: D/C/B). NOT WIRED: readiness here means
+# recorded evidence per skill (ROADMAP Phase 5, check in 5.5). Fails loudly until then.
 readiness:
-    # TODO: Replace with your readiness test command. Examples:
-    #   cargo test --test readiness -- --nocapture
-    @echo "FAIL: 'just readiness' is not wired yet — no readiness test ran. Edit the 'readiness' recipe." >&2; exit 1
+    @echo "FAIL: 'just readiness' is not wired yet - no readiness test ran. Planned for ROADMAP 5.5 (Phase 5, evidence check in check.mjs)." >&2; exit 1
 
 # Print the current CRG grade (reads from READINESS.md '**Current Grade:** X' line)
 crg-grade:
