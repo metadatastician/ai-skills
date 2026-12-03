@@ -1,0 +1,105 @@
+# SPDX-License-Identifier: MPL-2.0
+#
+# idris2-proofs.yml - one receipt per commit for the Idris2 proof rows.
+#
+# Runs `bash scripts/check-proofs.sh idris2`, the same script `just
+# proof-check-idris2` runs, so a green local run and a green CI run mean the
+# same thing. The script fails when idris2 is missing, when a gated module does
+# not compile, when a quarantined module starts to compile, and when a proof
+# file is absent from verification/proofs/idris2/MANIFEST.
+#
+# This lane has no continue-on-error, no `|| true` and no skip path. It is red
+# whenever the script is red. No path filter either: a path filter would strand
+# pull requests if this check is ever made required (see
+# scripts/check-required-contexts.sh). Making it required is a ruleset setting
+# for the owner; it is not done here.
+#
+# Toolchain: Idris2 v0.8.0 (commit 15a3e4e70843f7a34100f6470c04b791330788df),
+# built from source with the Chez Scheme bootstrap (`make bootstrap`), as
+# verification/proofs/idris2/MANIFEST records for the earlier 0.7.0 recheck.
+# The source is fetched by commit and the fetched HEAD is compared with the pin,
+# so a moved tag cannot change what is built. The built compiler is cached; the
+# cache is saved right after the build, before the proofs run, so a red proof
+# run does not throw the build away.
+name: Idris2 Proofs
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: idris2-proofs-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  idris2-proofs:
+    name: Idris2 proof check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      IDRIS2_VERSION: '0.8.0'
+      IDRIS2_COMMIT: '15a3e4e70843f7a34100f6470c04b791330788df'
+      IDRIS2_PREFIX: ${{ github.workspace }}/../idris2-0.8.0-prefix
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Chez Scheme and build tools
+        run: |
+          set -euo pipefail
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends chezscheme libgmp-dev make gcc
+          command -v chezscheme
+          chezscheme --version
+
+      - name: Restore cached Idris2 compiler
+        id: idris2-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ env.IDRIS2_PREFIX }}
+          key: idris2-${{ env.IDRIS2_COMMIT }}-${{ runner.os }}-${{ hashFiles('.github/workflows/idris2-proofs.yml') }}
+
+      - name: Build Idris2 ${{ env.IDRIS2_VERSION }} from source
+        if: steps.idris2-cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          src="$RUNNER_TEMP/idris2-src"
+          git init -q "$src"
+          git -C "$src" remote add origin https://github.com/idris-lang/Idris2.git
+          git -C "$src" fetch -q --depth 1 origin "$IDRIS2_COMMIT"
+          git -C "$src" checkout -q FETCH_HEAD
+          got="$(git -C "$src" rev-parse HEAD)"
+          if [ "$got" != "$IDRIS2_COMMIT" ]; then
+            echo "FAIL: fetched $got, expected $IDRIS2_COMMIT" >&2
+            exit 1
+          fi
+          make -C "$src" bootstrap SCHEME=chezscheme PREFIX="$IDRIS2_PREFIX"
+          make -C "$src" install PREFIX="$IDRIS2_PREFIX"
+
+      - name: Save cached Idris2 compiler
+        if: steps.idris2-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ env.IDRIS2_PREFIX }}
+          key: ${{ steps.idris2-cache.outputs.cache-primary-key }}
+
+      - name: Put Idris2 on PATH and check its version
+        run: |
+          set -euo pipefail
+          echo "$IDRIS2_PREFIX/bin" >> "$GITHUB_PATH"
+          v="$("$IDRIS2_PREFIX/bin/idris2" --version)"
+          echo "$v"
+          case "$v" in
+            *"version $IDRIS2_VERSION"*) ;;
+            *) echo "FAIL: expected Idris2 $IDRIS2_VERSION, got: $v" >&2; exit 1 ;;
+          esac
+
+      - name: Check Idris2 proofs
+        run: bash scripts/check-proofs.sh idris2
