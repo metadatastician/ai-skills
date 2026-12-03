@@ -1,3 +1,19 @@
 // SPDX-License-Identifier: CC-BY-SA-4.0
 // Copyright (c) Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
 = Definitions Unit
+
+== Skill format specification
+
+`SkillFormat/` holds the Idris2 specification of the skill data format
+(roadmap item 3.1): the manifest, section kinds and places, the family
+rules (a table passed as a value; family names are not fixed here), and
+the Agent Skills frontmatter rules that `skills/tools/check.mjs` enforces.
+Package: `skills-format.ipkg`. Typecheck from the repository root:
+
+[source,bash]
+----
+idris2 --typecheck src/definitions/skills-format.ipkg
+----
+
+The modules are gated in `verification/proofs/idris2/MANIFEST`; their
+claims and receipts are in `docs/status/PROOF-STATUS.adoc`.
