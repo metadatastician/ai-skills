@@ -52,7 +52,7 @@ Doctrine 1: holes before anything else.
 | 0.2 | CodeQL `analyze (actions, none)` fails because default setup is on alongside the advanced workflow `codeql.yml`. The owner decided on 2026-11-22 to keep the workflow and switch default setup off in the repo settings. This is separate from the signing key. | S | owner, repo settings
 | 0.3 | Licence notices for the bench fixtures: `.json.license` sidecars and a copyright line on the fixtures README. | S | owner, by hand
 | 0.4 | *Done* (PR #27). Shorten the 83-character line in `benches/fixtures/ijson-jcs/README.adoc`. | S | key
-| 0.5 | *Partly done* (PR #27: `benchmarks/README.adoc` written; the baseline is not re-cut because CI discards each run's JSON, so ten `main` runs cannot be fetched). Re-cut `benches/baseline.json` with `compute-bench-baseline.sh` from 10 or more `main` CI runs. Write `benchmarks/README.adoc`, which the baseline and the gate both cite but which does not exist. | S | CI runs, key
+| 0.5 | *Partly done* (PR #27: `benches/README.adoc` written; the baseline is not re-cut because CI discards each run's JSON, so ten `main` runs cannot be fetched). Re-cut `benches/baseline.json` with `compute-bench-baseline.sh` from 10 or more `main` CI runs. Write `benches/README.adoc`, which the baseline and the gate both cite but which does not exist. | S | CI runs, key
 | 0.6 | Report the `ijson_jcs` bench fix upstream to the RSR template as a needed fix. No edits to other repos. | S | owner
 |===
 

@@ -107,7 +107,7 @@ link:docs/architecture/REPOSITORY-MAP.adoc[docs/architecture/REPOSITORY-MAP.adoc
 | `.machine_readable/`  | Manifests, contractiles and policies that tools read.
 | `build/`, `Justfile`  | Every task runs through `just`; phases live in `build/just/`.
 | `ci/`, `.github/`     | CI configuration; GitHub reads `.github/` and no other path.
-| `benches/`, `benchmarks/` | The benchmark workloads and the notes on their baseline.
+| `benches/` | The benchmark workloads and the notes on their baseline.
 |===
 
 Some directories (`src/`, `www/`, `features/`) came with the repository template and are not yet wired to the skills library. The roadmap says what each is for.
