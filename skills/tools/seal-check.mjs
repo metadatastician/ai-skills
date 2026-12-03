@@ -6,9 +6,12 @@
 //   bun skills/tools/seal-check.mjs <SEAL.sha256> [--root DIR]
 //
 // Paths in the seal are relative to --root (default: the repository root). It only reads. Each line prints
-// OK, MISMATCH or MISSING, then the counts. Exit status is 0 only when every listed file is OK; a malformed
-// line, an empty seal, an absolute path, a ".." segment or a symlink below the root fails loudly (exit 1).
+// OK, MISMATCH, MISSING or UNTRACKED, then the counts. A file that exists but git does not track (untracked or
+// git-ignored) is UNTRACKED, never OK: a fresh clone would not have it. Exit status is 0 only when every listed
+// file is OK; a malformed line, an empty seal, a root outside a git work tree, an absolute path, a ".." segment
+// or a symlink below the root fails loudly (exit 1).
 // This is the pre-run gate of PROTOCOL-TEMPLATE.adoc rule 2.3; it does not run an experiment.
+import { spawnSync } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
@@ -31,17 +34,27 @@ export function parseSeal(text) {
   return entries;
 }
 
+// Paths git tracks below root, relative to root. Throws when root is not inside a git work tree.
+function trackedFiles(root) {
+  const r = spawnSync("git", ["-C", root, "ls-files", "-z", "--cached"], { encoding: "utf8" });
+  if (r.status !== 0) throw new Error(`root is not inside a git work tree: ${root}${r.stderr ? " (" + r.stderr.trim() + ")" : ""}`);
+  return new Set(r.stdout.split("\0").filter(Boolean));
+}
+
 // Check every entry under root. Returns {results: [{rel, status, actual?}], counts}.
 export function checkSeal(text, root) {
-  const results = parseSeal(text).map(({ hash, rel }) => {
+  const entries = parseSeal(text);
+  const tracked = trackedFiles(root);
+  const results = entries.map(({ hash, rel }) => {
     const abs = resolveInside(root, rel); // throws on absolute, "..", NUL or a symlink below root
     let st;
     try { st = fs.statSync(abs); } catch (e) { if (e.code === "ENOENT") return { rel, status: "MISSING" }; throw e; }
     if (!st.isFile()) throw new Error(`not a regular file: ${rel}`);
+    if (!tracked.has(path.posix.normalize(rel.split(/[\\/]+/).join("/")))) return { rel, status: "UNTRACKED" };
     const actual = crypto.createHash("sha256").update(fs.readFileSync(abs)).digest("hex");
     return actual === hash ? { rel, status: "OK" } : { rel, status: "MISMATCH", actual };
   });
-  const counts = { OK: 0, MISMATCH: 0, MISSING: 0 };
+  const counts = { OK: 0, MISMATCH: 0, MISSING: 0, UNTRACKED: 0 };
   for (const r of results) counts[r.status]++;
   return { results, counts };
 }
@@ -57,8 +70,8 @@ if (import.meta.main) {
   if (!seal || !root) { console.error("usage: bun seal-check.mjs <SEAL.sha256> [--root DIR]"); process.exit(2); }
   try {
     const { results, counts } = checkSeal(fs.readFileSync(seal, "utf8"), root);
-    for (const r of results) console.log(`${r.status.padEnd(8)} ${r.rel}`);
-    console.log(`seal ${seal}: ${counts.OK} OK, ${counts.MISMATCH} MISMATCH, ${counts.MISSING} MISSING, of ${results.length}`);
+    for (const r of results) console.log(`${r.status.padEnd(9)} ${r.rel}`);
+    console.log(`seal ${seal}: ${counts.OK} OK, ${counts.MISMATCH} MISMATCH, ${counts.MISSING} MISSING, ${counts.UNTRACKED} UNTRACKED, of ${results.length}`);
     process.exit(counts.OK === results.length ? 0 : 1);
   } catch (e) {
     console.error("seal-check: " + e.message);
