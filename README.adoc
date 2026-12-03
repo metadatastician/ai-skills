@@ -61,7 +61,7 @@ bun skills/tools/check.mjs
 just test
 ----
 
-`check.mjs` prints `NOT RUN` for any check whose input is missing, such as the source text kept in a private overlay. A `NOT RUN` is never a pass. Details are in link:skills/README.md[`skills/README.md`].
+`check.mjs` prints `NOT RUN` for any check whose input is missing, such as the source text kept in a private overlay. A `NOT RUN` is reported on its own line and is not counted as a pass, but today it does not fail the run: the run can still end in `RESULT: PASS` with exit status 0. Details are in link:skills/README.md[`skills/README.md`].
 
 == Governance badges
 
