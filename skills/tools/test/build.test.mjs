@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MPL-2.0
+// SPDX-FileCopyrightText: 2026 Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
 // Finding 1: manifest name / section place must not reach deletion or writes outside the skill directory.
 import test from "node:test";
 import assert from "node:assert/strict";

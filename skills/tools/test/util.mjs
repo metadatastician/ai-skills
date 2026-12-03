@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MPL-2.0
+// SPDX-FileCopyrightText: 2026 Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
 // Shared helpers for the tool tests. Everything is created under os.tmpdir() unless a test says otherwise.
 import fs from "node:fs";
 import os from "node:os";
