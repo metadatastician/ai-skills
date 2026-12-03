@@ -84,6 +84,10 @@ function renderVerbatim(data, body) {
   let skill = "---\n" + data.frontmatter + "---\n";
   for (const s of data.sections) {
     const text = body(s);
+    // A title is derived data (its "## " heading, the first "# " heading of the text before any "## ", or the
+    // file path), so it must still match what it was derived from.
+    const want = s.place !== "SKILL.md" ? s.place : text.startsWith("## ") ? /^## (.*)/.exec(text)[1] : (firstH1(text) ?? "");
+    if (s.title !== want) throw new Error(`section ${s.id}: title ${JSON.stringify(s.title)} does not match ${JSON.stringify(want)}`);
     if (s.place === "SKILL.md") { skill += text; continue; }
     if (Object.hasOwn(files, s.place)) throw new Error(`section ${s.id}: place ${JSON.stringify(s.place)} is used twice`);
     files[s.place] = text;

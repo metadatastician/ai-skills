@@ -190,7 +190,7 @@ test("build refuses a frontmatter that would close early", () =>
 test("build refuses a title that disagrees with the first heading", () =>
   assert.match(String(buildErr({ ...good, title: "Other" })), /title/));
 test("build refuses two sections writing one file", () => {
-  const f = (place) => ({ id: place, title: "", kind: "file", place, body: "b.md" });
+  const f = (place) => ({ id: place, title: place, kind: "file", place, body: "b.md" });
   const err = buildErr({ ...good, sections: [...good.sections, f("references/x.md"), f("references//x.md")] }, { "a.md": "\n# T\n", "b.md": "x" });
   assert.match(String(err), /two sections write/);
 });
@@ -218,4 +218,13 @@ test("R5 a top-level file named 'core' is a file, not part of SKILL.md", () => {
   const tree = [{ rel: "SKILL.md", text: SKILL_MIN }, { rel: "core", text: "not skill text\n" }];
   const { manifest } = importSkill(tree, "demo");
   assert.equal(manifest.sections.find((s) => s.kind === "file").place, "core");
+});
+
+test("R6 build refuses a section title that no longer matches its heading", () => {
+  const sec = { id: "a-2", title: "A", kind: "section", place: "SKILL.md", body: "s.md" };
+  const ok = { ...good, sections: [...good.sections, sec] };
+  assert.equal(buildErr(ok, { "a.md": "\n# T\n", "s.md": "## A\ntext\n" }), null);
+  assert.match(String(buildErr(ok, { "a.md": "\n# T\n", "s.md": "## B\ntext\n" })), /title "A" does not match/);
+  const file = { id: "f", title: "references/old.md", kind: "file", place: "references/x.md", body: "f.md" };
+  assert.match(String(buildErr({ ...good, sections: [...good.sections, file] }, { "a.md": "\n# T\n", "f.md": "x" })), /title "references\/old.md" does not match/);
 });
