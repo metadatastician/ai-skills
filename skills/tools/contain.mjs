@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MPL-2.0
+// SPDX-FileCopyrightText: 2026 Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
 // Path containment shared by build.mjs, recover-skills.mjs and import-seam.mjs.
 //
 // One policy, in one place: a name taken from data (a manifest, a chat export, a flag) is a single path
