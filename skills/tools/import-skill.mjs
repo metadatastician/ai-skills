@@ -76,7 +76,7 @@ export function importSkill(tree, dirName) {
     if (i === 0 && text === "") return;
     const heading = i === 0 ? null : /^## (.*)/.exec(text)[1];
     const id = uniq(i === 0 ? "preamble" : slug(heading));
-    const s = { id, title: i === 0 ? (firstH1(text) ?? "") : heading, kind: i === 0 ? "preamble" : "section", place: "core", body: id + ".md" };
+    const s = { id, title: i === 0 ? (firstH1(text) ?? "") : heading, kind: i === 0 ? "preamble" : "section", place: "SKILL.md", body: id + ".md" };
     bodies[s.body] = text;
     sections.push(s);
   });

@@ -68,8 +68,9 @@ function fmLine(key, value, indent = "") {
 }
 
 // Layout "verbatim": a hand-written SKILL.md carried as data by import-skill.mjs. The frontmatter is kept as
-// text; the body is the core sections in order; every other file of the skill is one section whose place is its
-// path. Nothing is added or reflowed, so the output is the original byte for byte. The parsed fields in the
+// text; the body is the sections whose place is "SKILL.md", in order; every other file of the skill is one
+// section whose place is its path. Every place is a real path, so no file name is reserved ("core" is a file
+// here; it is the core marker only in the original layout). Nothing is added or reflowed, so the output is the original byte for byte. The parsed fields in the
 // manifest must agree with the frontmatter text, so the two can never drift apart silently.
 function renderVerbatim(data, body) {
   if (typeof data.frontmatter !== "string") throw new Error("verbatim layout needs a frontmatter string");
@@ -83,8 +84,8 @@ function renderVerbatim(data, body) {
   let skill = "---\n" + data.frontmatter + "---\n";
   for (const s of data.sections) {
     const text = body(s);
-    if (s.place === "core") { skill += text; continue; }
-    if (s.place === "SKILL.md" || Object.hasOwn(files, s.place)) throw new Error(`section ${s.id}: place ${JSON.stringify(s.place)} is used twice`);
+    if (s.place === "SKILL.md") { skill += text; continue; }
+    if (Object.hasOwn(files, s.place)) throw new Error(`section ${s.id}: place ${JSON.stringify(s.place)} is used twice`);
     files[s.place] = text;
   }
   if (firstH1(splitFrontmatter(skill).body) !== data.title) throw new Error(`manifest title ${JSON.stringify(data.title)} does not match the first '# ' heading`);
@@ -132,9 +133,9 @@ export function loadSkill(root, dirName) {
   const dir = path.join(root, "data", dirName);
   const data = JSON.parse(fs.readFileSync(path.join(dir, "manifest.json"), "utf8"));
   // A body is a plain file name inside sections/, never a symlink, and strict UTF-8. Its extension is .md, except
-  // that a verbatim file section keeps the extension of its place (an .svg asset, a .json eval, ...).
+  // that in the verbatim layout it is the extension of its place (an .svg asset, a .json eval, ...).
   const body = (s) => {
-    const ext = data.layout === "verbatim" && s.place !== "core" && typeof s.place === "string" ? path.posix.extname(s.place) : ".md";
+    const ext = data.layout === "verbatim" && typeof s.place === "string" ? path.posix.extname(s.place) : ".md";
     if (typeof s.body !== "string" || s.body.startsWith(".") || /[\/\\\0]/.test(s.body) || path.extname(s.body) !== ext) {
       throw new Error(`section ${s.id}: body must be a plain ${ext || "extensionless"} file name, got ${JSON.stringify(s.body)}`);
     }

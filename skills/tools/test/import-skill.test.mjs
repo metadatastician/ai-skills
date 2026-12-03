@@ -176,7 +176,7 @@ function dataRoot(manifest, files = { "a.md": "\n# T\n" }) {
   return root;
 }
 const good = { layout: "verbatim", name: "demo", description: "d", title: "T", frontmatter: "name: demo\ndescription: d\n",
-  sections: [{ id: "a", title: "T", kind: "preamble", place: "core", body: "a.md" }] };
+  sections: [{ id: "a", title: "T", kind: "preamble", place: "SKILL.md", body: "a.md" }] };
 function buildErr(manifest, files) {
   const root = dataRoot(manifest, files);
   try { build(root, path.join(root, "out")); return null; } catch (e) { return e; } finally { rm(root); }
@@ -212,4 +212,10 @@ test("R3 top-level files named after Object.prototype members round-trip", () =>
   const tree = [{ rel: "SKILL.md", text: SKILL_MIN }, { rel: "__proto__", text: "p\n" }, { rel: "constructor", text: "c\n" }, { rel: "toString", text: "t\n" }];
   const { manifest } = importSkill(tree, "demo");
   assert.deepEqual(manifest.sections.filter((s) => s.kind === "file").map((s) => s.place), ["__proto__", "constructor", "toString"]);
+});
+
+test("R5 a top-level file named 'core' is a file, not part of SKILL.md", () => {
+  const tree = [{ rel: "SKILL.md", text: SKILL_MIN }, { rel: "core", text: "not skill text\n" }];
+  const { manifest } = importSkill(tree, "demo");
+  assert.equal(manifest.sections.find((s) => s.kind === "file").place, "core");
 });
