@@ -1,0 +1,27 @@
+-- SPDX-License-Identifier: MPL-2.0
+-- Copyright (c) Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
+--
+-- Idris2 package for the skill format specification (roadmap item 3.1):
+-- the manifest, section kinds and places, the family rules, and the Agent
+-- Skills frontmatter rules that skills/tools/check.mjs enforces.
+--
+-- Typecheck from the repository root:
+--   idris2 --typecheck src/definitions/skills-format.ipkg
+
+package skillsformat
+
+version = 0.1.0
+
+authors = "Jonathan D.A. Jewell"
+
+brief = "Idris2 specification of the ai-skills data format checked by skills/tools/check.mjs"
+
+sourcedir = "."
+
+depends = base
+
+modules = SkillFormat.Text
+        , SkillFormat.Frontmatter
+        , SkillFormat.Family
+        , SkillFormat.Manifest
+        , SkillFormat.Examples
