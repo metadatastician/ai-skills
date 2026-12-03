@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: MPL-2.0
 -- Copyright (c) Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
 ||| The skill manifest, data/<name>/manifest.json, and the rules
-||| skills/tools/check.mjs enforces on it at 8de8030 (roadmap item 3.1).
+||| skills/tools/check.mjs enforces on it (roadmap items 3.1 and 3.2).
 |||
 ||| check.mjs enforces these rules directly or by running build.mjs, which
 ||| throws on a bad name, place or body file name. `manifestOk` collects
@@ -13,7 +13,7 @@
 |||
 ||| Where this record is stricter than check.mjs (see "Known differences"
 ||| at the end), the record states the intended format and the difference
-||| is recorded for roadmap item 3.2 to test.
+||| is recorded there. The golden set tests check.mjs against these rules.
 module SkillFormat.Manifest
 
 import Data.List
@@ -193,13 +193,15 @@ validHasFamily (MkValidManifest m ok) =
       (f, _)  = soAnd r3
   in f
 
+
 --------------------------------------------------------------------------------
--- Rendering rules check.mjs does not enforce
+-- Rendering rules (enforced by check.mjs since roadmap item 3.2)
 --------------------------------------------------------------------------------
 
 ||| What render() in build.mjs needs to produce a sensible SKILL.md, beyond
-||| `manifestOk`. check.mjs does NOT enforce these at 8de8030; a manifest
-||| breaking one renders and passes every check:
+||| `manifestOk`. check.mjs did not enforce these at 8de8030: a manifest
+||| breaking one rendered and passed every check. By owner decision of
+||| 2026-12-03, check.mjs enforces them (renderProblems in check.mjs):
 |||
 ||| * a `lens` section with a reference place uses `question`; without it
 |||   the index line reads "undefined";
@@ -210,8 +212,9 @@ validHasFamily (MkValidManifest m ok) =
 ||| * a place that names SKILL.md: the section body is silently replaced
 |||   by SKILL.md itself.
 |||
-||| They are stated separately so that `manifestOk` stays a faithful model
-||| of check.mjs; whether check.mjs should adopt them is an owner decision.
+||| They are stated apart from `manifestOk`, which stays the model of
+||| check.mjs at 8de8030. `checkOk` below is the model of check.mjs now.
+||| Section kinds stay open strings: only `lens` has its own index text.
 ||| A reference section carries the text its index line needs.
 public export
 indexTextOk : Section -> Bool
@@ -227,18 +230,56 @@ refParts (s :: ss) = case s.place of
   Core  => refParts ss
   Ref p => pathParts p :: refParts ss
 
+||| No two reference places name the same file after normalising.
+public export
+placesDistinct : Manifest -> Bool
+placesDistinct m = noDups (refParts m.sections)
+
+||| No reference place names SKILL.md at the top of the skill.
+public export
+noSkillMdPlace : Manifest -> Bool
+noSkillMdPlace m = not (elem ["SKILL.md"] (refParts m.sections))
+
 public export
 renderable : Manifest -> Bool
 renderable m =
      all indexTextOk m.sections
-  && noDups (refParts m.sections)
-  && not (elem ["SKILL.md"] (refParts m.sections))
+  && placesDistinct m
+  && noSkillMdPlace m
+
+||| Every rule check.mjs enforces on one manifest since roadmap item 3.2.
+public export
+checkOk : CharClass -> FamilyTable -> Manifest -> Bool
+checkOk cc table m = manifestOk cc table m && renderable m
+
+||| Each rule of `checkOk` by name, with its result. The names are the
+||| labels the golden set (skills/tools/test/golden/) uses for the rule a
+||| case breaks; the generated module SkillFormat.Golden proves, case by
+||| case, which of them fail.
+public export
+ruleResults : CharClass -> FamilyTable -> Manifest -> List (String, Bool)
+ruleResults cc table m =
+  [ ("segmentOk", segmentOk m.name)
+  , ("frontmatterOk", frontmatterOk cc m.name (renderedFrontmatter m))
+  , ("placeOk", all (\s => placeOk s.place) m.sections)
+  , ("bodyOk", all (\s => bodyOk s.body) m.sections)
+  , ("familyOk", familyOk table m.family (map (.kind) m.sections))
+  , ("hasUseWhen", hasUseWhen m.description)
+  , ("indexTextOk", all indexTextOk m.sections)
+  , ("placesDistinct", placesDistinct m)
+  , ("noSkillMdPlace", noSkillMdPlace m)
+  ]
+
+||| The names of the rules a manifest breaks, in the order of `ruleResults`.
+public export
+failingRules : CharClass -> FamilyTable -> Manifest -> List String
+failingRules cc table m = map fst (filter (\r => not (snd r)) (ruleResults cc table m))
 
 --------------------------------------------------------------------------------
--- Known differences from check.mjs at 8de8030
+-- Known differences from check.mjs
 --------------------------------------------------------------------------------
 -- The record above types every field. check.mjs reads manifest.json as
--- untyped JSON, so it is looser in these ways (for roadmap item 3.2):
+-- untyped JSON, so it is looser in these ways:
 --
 -- * `title` may be missing (the heading renders as "# undefined") and
 --   check.mjs still passes;
@@ -248,3 +289,8 @@ renderable m =
 --   skills/<name>);
 -- * section ids are neither required nor checked for uniqueness;
 -- * \p{Ll} and \p{Nd} are Unicode classes; `asciiClass` is narrower.
+--
+-- For the rendering rules, check.mjs reads a `when` or `question` that is
+-- JSON null as absent, and rejects one that is not a string; the record
+-- cannot hold either. It applies the rendering rules only to the original
+-- layout, not to the verbatim layout, which this module does not model.

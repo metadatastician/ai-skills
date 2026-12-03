@@ -24,4 +24,5 @@ modules = SkillFormat.Text
         , SkillFormat.Frontmatter
         , SkillFormat.Family
         , SkillFormat.Manifest
+        , SkillFormat.Golden
         , SkillFormat.Examples

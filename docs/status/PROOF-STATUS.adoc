@@ -54,7 +54,8 @@ them.
 
 | FS-1
 | The skill format specification (roadmap 3.1) is total: every function in
-`src/definitions/SkillFormat/` (Text, Frontmatter, Family, Manifest, Examples)
+`src/definitions/SkillFormat/` (Text, Frontmatter, Family, Manifest, Golden,
+Examples)
 is checked under `%default total`, with no holes and no escape hatch.
 | `proven` | n/a | n/a | n/a | R-FS
 
@@ -78,18 +79,48 @@ passes the family rule (`Manifest.validHasFamily`).
 `SkillFormat/Examples.idr` (not the file itself): `manifestOk` and
 `renderable` accept it; eight single-breakage variants are rejected; a
 reference section without `when` is accepted by `manifestOk` but not
-`renderable`. Checked by evaluation.
+`renderable`, so `checkOk` rejects it. Each example is equal to its case
+in the generated `SkillFormat/Golden.idr` (`Examples.*IsGolden`). Checked
+by evaluation.
 | `proven` | n/a | n/a | n/a | R-FS
 
 | FS-6
-| `manifestOk` and `frontmatterOk` state the rules `skills/tools/check.mjs`
-enforces at 8de8030, apart from the differences listed at the end of
-`SkillFormat/Manifest.idr`. No checker relates the Idris2 text to the
-JavaScript; roadmap 3.2 is to test it.
-| `argued` | n/a | n/a | n/a | none
+| `checkOk` (`manifestOk` and `renderable`) states the rules
+`skills/tools/check.mjs` enforces since roadmap 3.2, apart from the
+differences listed at the end of `SkillFormat/Manifest.idr`. Tested, not
+proved: `skills/tools/test/golden.test.mjs` runs check.mjs on the 18
+manifests of the golden set (3 accepted, 15 rejected). It fails unless
+check.mjs gives the verdict the specification gives, and reports only rules
+the specification says the case breaks. 18 of 18 agree. This says nothing
+about manifests outside the set. No checker relates the Idris2 text to the
+JavaScript.
+| `tested-only` | n/a | n/a | n/a | R-GT
+
+| FS-7
+| On the 18 manifests of the golden set
+(`skills/tools/test/golden/cases/`, 3 accepted, 15 rejected), the
+specification gives the labelled verdicts: for each case,
+`SkillFormat/Golden.idr` proves the list of rules of `ruleResults` it
+breaks equal to the list in its `expect.json`, and the `checkOk` verdict.
+`ruleNames` proves the rule names equal `RULES` in
+`skills/tools/golden-idris.mjs`. Golden.idr is generated from the golden
+set; `golden.test.mjs` fails when it is stale. Checked by evaluation.
+| `proven` | n/a | n/a | n/a | R-FS
 |===
 
-*R-FS* (receipt for FS-1 to FS-5): commit 1f85c01, 2026-12-03, agent session,
+*R-FS* (receipt for FS-1 to FS-5 and FS-7). Current receipt: the CI lane
+`Idris2 proof check` (`.github/workflows/idris2-proofs.yml`, which runs
+`bash scripts/check-proofs.sh idris2` with Idris 2 0.8.0 built from commit
+15a3e4e) on the pull request for roadmap 3.2; its run is named in the pull
+request. On `main` at 0608c8a, run 47214126518 passed with PASS for the
+five `src/definitions` modules that existed then (FS-1 to FS-5 as they read
+before roadmap 3.2). The same script passed locally on this branch in an
+agent session, for all six modules including Golden.idr, with
+`RESULT: PASS`. Negative control (agent session): changing one label in a
+golden `expect.json` and regenerating Golden.idr made the typecheck fail
+(exit 1), and the golden test failed too.
+
+Earlier receipt for FS-1 to FS-5: commit 1f85c01, 2026-12-03, agent session,
 not CI. Idris 2 0.8.0 built from the `v0.8.0` tag (commit 15a3e4e) with Chez
 Scheme 9.5.8 (Ubuntu package `chezscheme` 9.5.8+dfsg-1).
 `idris2 --typecheck src/definitions/skills-format.ipkg` exited 0.
@@ -98,8 +129,17 @@ Scheme 9.5.8 (Ubuntu package `chezscheme` 9.5.8+dfsg-1).
 `scan-dangerous.sh`); the run's overall result was FAIL because of
 `.machine_readable/coaptation/core/Coaptation.idr`, which also fails on main
 (8de8030) under 0.8.0 and is outside this claim. Negative control: changing
-one expected result in `Examples.idr` made the typecheck fail (exit 1). No
-CI lane runs `check-proofs.sh idris2` yet, so there is no per-commit receipt.
+one expected result in `Examples.idr` made the typecheck fail (exit 1). That
+run predates the CI lane.
+
+*R-GT* (receipt for FS-6): the CI job `skills / build-check-test`
+(`.github/workflows/skills.yml`), whose `just skills-test` step runs
+`bun test tools/test`, including `golden.test.mjs`, on the pull request for
+roadmap 3.2. Locally, in an agent session with Bun 1.4.4: 95 tests passed,
+0 failed, 20 of them in `golden.test.mjs` (18 cases, the census and the
+Golden.idr freshness test). Negative control: with the SKILL.md place rule
+switched off in check.mjs, the case `skill-md-place` failed (19 pass,
+1 fail); restored, 20 pass.
 
 == Trust boundary
 
@@ -108,14 +148,15 @@ List every axiom, `ASSUMED` boundary specification (third-party code, PROOF-POLI
 "none" when there are none, so an empty section cannot read as an oversight.
 
 * `ASSUMED`: the Idris 2 0.8.0 compiler and its `prelude` and `base`
-  libraries (FS-1 to FS-5). They were not checked here; Idris2 has no safe
+  libraries (FS-1 to FS-5, FS-7). They were not checked here; Idris2 has no safe
   mode that would let the import cone count as checked (policy §1.1).
 * `ASSUMED`: the frontmatter build.mjs writes (`yamlScalar`) reads back
   through check.mjs (`scalar`) as the same string
-  (`Manifest.renderedFrontmatter`). Rests on FS-6; for roadmap 3.2 to test.
+  (`Manifest.renderedFrontmatter`). Rests on FS-6. The golden test exercises
+it on 18 manifests, all printable ASCII: evidence, not a check.
 * `ASSUMED`: `Frontmatter.asciiClass` stands in for the Unicode classes
   \p{Ll} and \p{Nd}. It is narrower, so it may reject names check.mjs
-  accepts, never the reverse. Rests on FS-5 and FS-6.
+  accepts, never the reverse. Rests on FS-5, FS-6 and FS-7.
 
 == Verification commands
 
