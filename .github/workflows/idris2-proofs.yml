@@ -44,7 +44,10 @@ jobs:
     env:
       IDRIS2_VERSION: '0.8.0'
       IDRIS2_COMMIT: '15a3e4e70843f7a34100f6470c04b791330788df'
-      IDRIS2_PREFIX: ${{ github.workspace }}/../idris2-0.8.0-prefix
+      # Not IDRIS2_PREFIX: Idris2 reads that name from the environment
+      # (src/Idris/Driver.idr), so the stage 2 bootstrap compiler would look
+      # for chez/support.ss here before anything is installed.
+      IDRIS2_INSTALL_DIR: ${{ github.workspace }}/../idris2-0.8.0-prefix
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -63,7 +66,7 @@ jobs:
         id: idris2-cache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: ${{ env.IDRIS2_PREFIX }}
+          path: ${{ env.IDRIS2_INSTALL_DIR }}
           key: idris2-${{ env.IDRIS2_COMMIT }}-${{ runner.os }}-${{ hashFiles('.github/workflows/idris2-proofs.yml') }}
 
       - name: Build Idris2 ${{ env.IDRIS2_VERSION }} from source
@@ -85,20 +88,20 @@ jobs:
           # sub-makes, so stage 2 installs outside bootstrap-build and then
           # cannot find chez/support.ss.
           make -C "$src" bootstrap SCHEME=chezscheme
-          make -C "$src" install PREFIX="$IDRIS2_PREFIX"
+          make -C "$src" install PREFIX="$IDRIS2_INSTALL_DIR"
 
       - name: Save cached Idris2 compiler
         if: steps.idris2-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: ${{ env.IDRIS2_PREFIX }}
+          path: ${{ env.IDRIS2_INSTALL_DIR }}
           key: ${{ steps.idris2-cache.outputs.cache-primary-key }}
 
       - name: Put Idris2 on PATH and check its version
         run: |
           set -euo pipefail
-          echo "$IDRIS2_PREFIX/bin" >> "$GITHUB_PATH"
-          v="$("$IDRIS2_PREFIX/bin/idris2" --version)"
+          echo "$IDRIS2_INSTALL_DIR/bin" >> "$GITHUB_PATH"
+          v="$("$IDRIS2_INSTALL_DIR/bin/idris2" --version)"
           echo "$v"
           case "$v" in
             *"version $IDRIS2_VERSION"*) ;;
