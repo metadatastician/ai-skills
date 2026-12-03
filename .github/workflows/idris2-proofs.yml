@@ -80,7 +80,11 @@ jobs:
             echo "FAIL: fetched $got, expected $IDRIS2_COMMIT" >&2
             exit 1
           fi
-          make -C "$src" bootstrap SCHEME=chezscheme PREFIX="$IDRIS2_PREFIX"
+          # PREFIX goes to install only. On the bootstrap command line it
+          # overrides the PREFIX that bootstrap-stage2.sh gives its own
+          # sub-makes, so stage 2 installs outside bootstrap-build and then
+          # cannot find chez/support.ss.
+          make -C "$src" bootstrap SCHEME=chezscheme
           make -C "$src" install PREFIX="$IDRIS2_PREFIX"
 
       - name: Save cached Idris2 compiler
