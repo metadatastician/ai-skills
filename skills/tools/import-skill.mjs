@@ -90,6 +90,11 @@ export function importSkill(tree, dirName) {
     sections.push(s);
   }
 
+  // Most file systems limit one path component to 255 bytes; a generated name must fit before anything is written.
+  for (const s of sections) {
+    if (Buffer.byteLength(s.body) > 255) throw new Error(`section file name for ${s.title} would be longer than 255 bytes`);
+  }
+
   const manifest = { layout: "verbatim", name: fields.name, description: fields.description, frontmatter, sections };
   for (const k of ["version", "family"]) if (fields[k] !== undefined) manifest[k] = fields[k];
   const title = firstH1(body);
@@ -109,7 +114,9 @@ export function importSkill(tree, dirName) {
   return { manifest: stored, bodies };
 }
 
-// Read <src>, write <root>/data/<name>/. Returns the destination.
+// Read <src>, write <root>/data/<name>/. Returns the destination. Everything is written into a hidden staging
+// directory beside it and renamed into place only when complete, so a failure never leaves a partial
+// destination behind (the staging directory is removed; build.mjs ignores hidden directories under data/).
 export function importDir(src, root) {
   const real = fs.realpathSync(src);
   if (!fs.statSync(real).isDirectory()) throw new Error(`not a directory: ${src}`);
@@ -117,10 +124,20 @@ export function importDir(src, root) {
   const { manifest, bodies } = importSkill(readTree(real), dirName);
   const dst = resolveInside(root, "data/" + manifest.name);
   if (fs.existsSync(dst)) throw new Error(`destination already exists: ${dst}`);
-  const secDir = resolveInside(root, `data/${manifest.name}/sections`);
-  fs.mkdirSync(secDir, { recursive: true });
-  for (const [f, text] of Object.entries(bodies)) fs.writeFileSync(path.join(secDir, assertSegment(f, "section file")), text, "utf8");
-  fs.writeFileSync(path.join(dst, "manifest.json"), manifestText(manifest), "utf8");
+  const dataDir = resolveInside(root, "data");
+  fs.mkdirSync(dataDir, { recursive: true });
+  const stage = fs.mkdtempSync(path.join(dataDir, `.import-${manifest.name}-`));
+  try {
+    const secDir = path.join(stage, "sections");
+    fs.mkdirSync(secDir);
+    for (const [f, text] of Object.entries(bodies)) fs.writeFileSync(path.join(secDir, assertSegment(f, "section file")), text, "utf8");
+    fs.writeFileSync(path.join(stage, "manifest.json"), manifestText(manifest), "utf8");
+    if (fs.existsSync(dst)) throw new Error(`destination already exists: ${dst}`);
+    fs.renameSync(stage, dst);
+  } catch (e) {
+    fs.rmSync(stage, { recursive: true, force: true });
+    throw e;
+  }
   return { dst, manifest };
 }
 

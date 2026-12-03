@@ -268,3 +268,18 @@ test("R4 check.mjs reports a changed executable bit as drift", () => {
     assert.match(r.out, /executable bit differs: references\/glossary\.md/);
   } finally { rm(root); }
 });
+
+test("R2 a too-long generated body name fails before anything is written, so a retry is not blocked", () => {
+  const root = tmp("import-long-");
+  try {
+    const src = path.join(root, "in", "demo");
+    fs.mkdirSync(path.join(src, "refs"), { recursive: true });
+    fs.writeFileSync(path.join(src, "SKILL.md"), SKILL_MIN);
+    fs.writeFileSync(path.join(src, "refs", "x." + "a".repeat(253)), "long\n"); // a valid 255-byte file name
+    const r = run("import-skill.mjs", [src, "--root", root]);
+    assert.notEqual(r.status, 0, r.out);
+    assert.match(r.out, /longer than 255 bytes/);
+    const data = path.join(root, "data");
+    assert.deepEqual(fs.existsSync(data) ? fs.readdirSync(data) : [], [], "a partial import was left in data/");
+  } finally { rm(root); }
+});

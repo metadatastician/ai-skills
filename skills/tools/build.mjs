@@ -167,7 +167,8 @@ export function skillDirs(root) {
   const base = path.join(root, "data");
   if (!fs.existsSync(base)) return [];
   return fs.readdirSync(base, { withFileTypes: true })
-    .filter((e) => e.isDirectory() && fs.existsSync(path.join(base, e.name, "manifest.json")))
+    // Hidden directories (an importer staging directory left by a killed process) are never skills.
+    .filter((e) => e.isDirectory() && !e.name.startsWith(".") && fs.existsSync(path.join(base, e.name, "manifest.json")))
     .map((e) => e.name).sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
 }
 
