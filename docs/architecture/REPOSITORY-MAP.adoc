@@ -257,7 +257,6 @@ your own repo - but do not read their emptiness as neglect here.
 | `src/bridges/`
 | `src/contracts/`
 | `src/core/`
-| `src/definitions/`
 | `src/errors/`
 | `src/interface/generated/`
 | `src/interface/generated/abi/`

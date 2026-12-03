@@ -52,8 +52,54 @@ them.
 |===
 | ID | Claim (and the artefact that proves or tests it) | Token | PWG | Rocq leg | Lean leg | Receipt
 
-| — | No claims yet | — | — | — | — | —
+| FS-1
+| The skill format specification (roadmap 3.1) is total: every function in
+`src/definitions/SkillFormat/` (Text, Frontmatter, Family, Manifest, Examples)
+is checked under `%default total`, with no holes and no escape hatch.
+| `proven` | n/a | n/a | n/a | R-FS
+
+| FS-2
+| Fail closed: with an empty family table every skill fails the family rule
+(`Family.emptyTableRejects`).
+| `proven` | n/a | n/a | n/a | R-FS
+
+| FS-3
+| An overlay changes only the families it names, and its entry is the one the
+family rule uses (`Family.overlayKeepsOthers`, `Family.overlayWins`).
+| `proven` | n/a | n/a | n/a | R-FS
+
+| FS-4
+| `checkManifest` is sound (`Manifest.checkSound`), and a valid manifest
+passes the family rule (`Manifest.validHasFamily`).
+| `proven` | n/a | n/a | n/a | R-FS
+
+| FS-5
+| On the copy of `data/seam-architect/manifest.json` at 8de8030 held in
+`SkillFormat/Examples.idr` (not the file itself): `manifestOk` and
+`renderable` accept it; eight single-breakage variants are rejected; a
+reference section without `when` is accepted by `manifestOk` but not
+`renderable`. Checked by evaluation.
+| `proven` | n/a | n/a | n/a | R-FS
+
+| FS-6
+| `manifestOk` and `frontmatterOk` state the rules `skills/tools/check.mjs`
+enforces at 8de8030, apart from the differences listed at the end of
+`SkillFormat/Manifest.idr`. No checker relates the Idris2 text to the
+JavaScript; roadmap 3.2 is to test it.
+| `argued` | n/a | n/a | n/a | none
 |===
+
+*R-FS* (receipt for FS-1 to FS-5): commit 1f85c01, 2026-12-03, agent session,
+not CI. Idris 2 0.8.0 built from the `v0.8.0` tag (commit 15a3e4e) with Chez
+Scheme 9.5.8 (Ubuntu package `chezscheme` 9.5.8+dfsg-1).
+`idris2 --typecheck src/definitions/skills-format.ipkg` exited 0.
+`bash scripts/check-proofs.sh idris2` reported PASS for all five
+`src/definitions` modules (the script also requires `No holes` and a clean
+`scan-dangerous.sh`); the run's overall result was FAIL because of
+`.machine_readable/coaptation/core/Coaptation.idr`, which also fails on main
+(8de8030) under 0.8.0 and is outside this claim. Negative control: changing
+one expected result in `Examples.idr` made the typecheck fail (exit 1). No
+CI lane runs `check-proofs.sh idris2` yet, so there is no per-commit receipt.
 
 == Trust boundary
 
@@ -61,7 +107,15 @@ List every axiom, `ASSUMED` boundary specification (third-party code, PROOF-POLI
 §1.1) and recorded exception (§4) here, with the claims that rest on it. Write
 "none" when there are none, so an empty section cannot read as an oversight.
 
-none
+* `ASSUMED`: the Idris 2 0.8.0 compiler and its `prelude` and `base`
+  libraries (FS-1 to FS-5). They were not checked here; Idris2 has no safe
+  mode that would let the import cone count as checked (policy §1.1).
+* `ASSUMED`: the frontmatter build.mjs writes (`yamlScalar`) reads back
+  through check.mjs (`scalar`) as the same string
+  (`Manifest.renderedFrontmatter`). Rests on FS-6; for roadmap 3.2 to test.
+* `ASSUMED`: `Frontmatter.asciiClass` stands in for the Unicode classes
+  \p{Ll} and \p{Nd}. It is narrower, so it may reject names check.mjs
+  accepts, never the reverse. Rests on FS-5 and FS-6.
 
 == Verification commands
 

@@ -17,3 +17,12 @@ verification/proofs/idris2|ABI/Compliance.idr|quarantine| depends on quarantined
 src/interface|Abi/Types.idr|gated| Result code table: fromCodeResultCode (round trip), resultCodeInjective; non-null Handle
 src/interface|Abi/Layout.idr|gated| example struct only; no struct crosses this seam by value (Handle is opaque)
 src/interface|Abi/Foreign.idr|gated| Aspect 3 compares each %foreign name with the export fn text of main.zig (source text, not a built library)
+#
+# The skill format specification (roadmap item 3.1), checked from its own
+# source root. Typechecked 2026-12-03 with Idris 2 0.8.0 (built from the
+# v0.8.0 tag, Chez Scheme 9.5.8). Package: src/definitions/skills-format.ipkg.
+src/definitions|SkillFormat/Text.idr|gated| transparent text helpers the rules are built on
+src/definitions|SkillFormat/Frontmatter.idr|gated| Agent Skills frontmatter rules of check.mjs formatProblems
+src/definitions|SkillFormat/Family.idr|gated| family rule table as a value; emptyTableRejects, overlayKeepsOthers, overlayWins
+src/definitions|SkillFormat/Manifest.idr|gated| manifest, sections, places, manifestOk, renderable; checkSound, validHasFamily
+src/definitions|SkillFormat/Examples.idr|gated| seam-architect copy accepted; eight single-breakage manifests rejected; the missing-when gap
