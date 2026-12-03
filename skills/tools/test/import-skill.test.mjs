@@ -10,6 +10,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { build, canonicalize } from "../build.mjs";
 import { importSkill, readTree } from "../import-skill.mjs";
+import { frontmatterFields } from "../skillmd.mjs";
+import { formatProblems } from "../check.mjs";
 import { SKILLS, run, tmp, rm } from "./util.mjs";
 
 const HAND_WRITTEN = ["hermaneut", "katamorphe", "master-detective", "deal-craft", "nextgen-accessibility-team",
@@ -227,4 +229,12 @@ test("R6 build refuses a section title that no longer matches its heading", () =
   assert.match(String(buildErr(ok, { "a.md": "\n# T\n", "s.md": "## B\ntext\n" })), /title "A" does not match/);
   const file = { id: "f", title: "references/old.md", kind: "file", place: "references/x.md", body: "f.md" };
   assert.match(String(buildErr({ ...good, sections: [...good.sections, file] }, { "a.md": "\n# T\n", "f.md": "x" })), /title "references\/old.md" does not match/);
+});
+
+test("R1 inline YAML comments are not part of a value, quoted or plain", () => {
+  const fm = "name: demo # the name\ndescription: \"Use when # is data\" # a comment\nmetadata:\n  version: '1.0' # v\n  family: seam#not-a-comment\n";
+  assert.deepEqual({ ...frontmatterFields(fm) }, { name: "demo", description: "Use when # is data", version: "1.0", family: "seam#not-a-comment" });
+  assert.deepEqual({ ...frontmatterFields("name: demo\ndescription: 'it''s # data' #c\n") }, { name: "demo", description: "it's # data" });
+  assert.deepEqual(formatProblems("---\n" + fm + "---\n", "demo"), []);
+  assert.match(String((() => { try { frontmatterFields("name: 'demo' trailing\ndescription: d\n"); } catch (e) { return e; } })()), /not a string/);
 });

@@ -16,17 +16,29 @@ export function decodeUtf8(buf, what) {
   try { return UTF8.decode(buf); } catch { throw new Error(`${what} is not valid UTF-8`); }
 }
 
-// One YAML scalar, as far as an Agent Skills frontmatter uses them. Moved here from check.mjs unchanged.
+// After a quoted scalar YAML allows only blanks, or blanks then a "#" comment.
+const afterQuote = (rest) => rest === "" || /^[ \t]+(#.*)?$/.test(rest);
+
+// One YAML scalar, as far as an Agent Skills frontmatter uses them (shared with check.mjs). Inline comments are
+// removed quote-aware: a quoted value is scanned to its real closing quote, and a plain value ends at " #".
 export function scalar(raw) {
-  const t = strip(raw);
+  let t = strip(raw);
   if (t.startsWith("'")) {
-    if (!t.endsWith("'") || t.length < 2) return { error: "unterminated single-quoted string" };
-    return { value: t.slice(1, -1).replace(/''/g, "'") };
+    let i = 1;
+    for (; i < t.length; i++) { if (t[i] === "'") { if (t[i + 1] === "'") i++; else break; } }
+    if (i >= t.length) return { error: "unterminated single-quoted string" };
+    if (!afterQuote(t.slice(i + 1))) return { error: "text after the closing quote" };
+    return { value: t.slice(1, i).replace(/''/g, "'") };
   }
   if (t.startsWith('"')) {
-    try { const v = JSON.parse(t); return typeof v === "string" ? { value: v } : { error: "bad quoted string" }; }
+    let i = 1;
+    for (; i < t.length; i++) { if (t[i] === "\\") i++; else if (t[i] === '"') break; }
+    if (i >= t.length) return { error: "unterminated double-quoted string" };
+    if (!afterQuote(t.slice(i + 1))) return { error: "text after the closing quote" };
+    try { const v = JSON.parse(t.slice(0, i + 1)); return typeof v === "string" ? { value: v } : { error: "bad quoted string" }; }
     catch { return { error: "unsupported double-quoted string" }; }
   }
+  t = t.startsWith("#") ? "" : strip(t.replace(/[ \t]#.*$/, ""));
   // plain scalar: anything YAML would resolve to a non-string is not a string. A leading [ or { makes a flow
   // collection (a sequence or a map), never a string.
   if (t === "" || /^[\[{]/.test(t) || /^(~|null|true|false|yes|no|on|off)$/i.test(t) || /^[-+]?(\.[0-9]+|[0-9][0-9_]*(\.[0-9_]*)?)([eE][-+]?[0-9]+)?$/.test(t)
