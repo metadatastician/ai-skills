@@ -26,5 +26,6 @@ src/interface|Abi/Foreign.idr|gated| Aspect 3 compares each %foreign name with t
 src/definitions|SkillFormat/Text.idr|gated| transparent text helpers the rules are built on
 src/definitions|SkillFormat/Frontmatter.idr|gated| Agent Skills frontmatter rules of check.mjs formatProblems
 src/definitions|SkillFormat/Family.idr|gated| family rule table as a value; emptyTableRejects, overlayKeepsOthers, overlayWins
-src/definitions|SkillFormat/Manifest.idr|gated| manifest, sections, places, manifestOk, renderable; checkSound, validHasFamily
-src/definitions|SkillFormat/Examples.idr|gated| seam-architect copy accepted; eight single-breakage manifests rejected; the missing-when gap
+src/definitions|SkillFormat/Manifest.idr|gated| manifest, sections, places, manifestOk, renderable, checkOk, ruleResults; checkSound, validHasFamily
+src/definitions|SkillFormat/Golden.idr|gated| GENERATED from skills/tools/test/golden/ by skills/tools/golden-idris.mjs: for each of 18 golden manifests, the failing rules of ruleResults and the checkOk verdict
+src/definitions|SkillFormat/Examples.idr|gated| seam-architect copy accepted; eight single-breakage manifests rejected; the missing-when gap, now rejected by checkOk; each example equal to its golden case

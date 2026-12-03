@@ -92,8 +92,8 @@ Doctrine 8: unwired is not done.
 | # | Item | Size
 
 | 3.1 | Idris2 types for the manifest, section kinds and family rules in `src/`, with totality checked. | M
-| 3.2 | Test `check.mjs` against the spec: golden manifests the spec accepts and rejects, run in CI. | M
-| 3.3 | Record the spec in `docs/status/PROOF-STATUS.adoc` with its current receipts. Engineering proofs use the policy §5 tokens, not PWG grades. | S
+| 3.2 | *Done* (PR #36: 18 golden manifests, 3 accepted and 15 rejected; check.mjs adopts the rendering rules). Test `check.mjs` against the spec: golden manifests the spec accepts and rejects, run in CI. | M
+| 3.3 | *Partly done* (PR #36: rows FS-1 to FS-7 with receipts; the CI receipt for the PR head is named in the PR). Record the spec in `docs/status/PROOF-STATUS.adoc` with its current receipts. Engineering proofs use the policy §5 tokens, not PWG grades. | S
 |===
 
 == Phase 4: hardening (must do)

@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: MPL-2.0
 // SPDX-FileCopyrightText: 2026 Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
 
-// Checks for every skill defined in data/: format, family rules, no loss, no drift.
+// Checks for every skill defined in data/: format, family rules, rendering rules, no loss, no drift.
+// The manifest rules are specified in src/definitions/SkillFormat/ (checkOk); tools/test/golden.test.mjs tests
+// this file against that specification on the golden set in tools/test/golden/.
 //
 //   bun tools/check.mjs [--root DIR] [--overlay DIR] [--agentskills PATH]
 //
@@ -122,6 +124,38 @@ export function formatProblems(skillMd, dirName) {
   return problems;
 }
 
+// ---- rendering rules (owner decision 2026-12-03; SkillFormat.Manifest.renderable in src/definitions/) ----
+// Without these, render() in build.mjs accepts a manifest and writes a bad skill: "undefined" in an index line,
+// or one section's file silently replaced by another, or by SKILL.md itself. Section kinds stay open strings;
+// only "lens" has its own index text. The verbatim layout has its own checks in build.mjs and is not covered here.
+const placeKey = (p) => p.split(/[\/\\]/).filter((s) => s !== "" && s !== ".").join("/");
+
+export function renderProblems(data) {
+  if (data.layout !== undefined) return [];
+  if (!Array.isArray(data.sections)) return ["sections must be a list"];
+  const problems = [];
+  const seen = new Map(); // normalised place -> id of the first section that writes it
+  for (const s of data.sections) {
+    if (s.place === "core") continue;
+    const id = JSON.stringify(s.id);
+    const field = s.kind === "lens" ? "question" : "when";
+    if (s[field] === undefined || s[field] === null) {
+      problems.push(`section ${id}: a reference section of kind ${JSON.stringify(s.kind)} needs "${field}"; without it its line in SKILL.md reads "undefined"`);
+    } else if (typeof s[field] !== "string") {
+      problems.push(`section ${id}: "${field}" must be a string, got ${JSON.stringify(s[field])}`);
+    }
+    if (typeof s.place !== "string") continue; // build.mjs refuses a place that is not a string
+    const key = placeKey(s.place);
+    if (key === "SKILL.md") {
+      problems.push(`section ${id}: place ${JSON.stringify(s.place)} names SKILL.md; the build would replace this section's file with SKILL.md itself`);
+    }
+    if (seen.has(key)) {
+      problems.push(`section ${id}: place ${JSON.stringify(s.place)} names the same file as section ${seen.get(key)}; the later body would silently replace the earlier`);
+    } else seen.set(key, id);
+  }
+  return problems;
+}
+
 function crossCheck(dir, AGENTSKILLS) {
   // Optional third-party validator. Never counts as a pass unless it actually ran and exited 0.
   if (!AGENTSKILLS) return { line: "agentskills cross-check: NOT AVAILABLE (not run)", problem: null };
@@ -156,6 +190,9 @@ function checkSkill(root, dirName, overlay, families, agentskills) {
   let canonical;
   try { canonical = manifestText(data); } catch (e) { problems.push(`manifest.json is not I-JSON: ${e.message}`); }
   if (canonical !== undefined && canonical !== fs.readFileSync(mpath, "utf8")) problems.push("manifest.json is not in canonical JCS form (RFC 8785) with one trailing newline");
+
+  // 0b. rendering rules: the manifest must render without "undefined" text or silently replaced files
+  for (const p of renderProblems(data)) problems.push("render: " + p);
 
   // 1. drift: committed output must equal a fresh render
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "skills-check-"));

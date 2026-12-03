@@ -4,16 +4,21 @@
 |||
 ||| `seamArchitect` is a copy of data/seam-architect/manifest.json at
 ||| 8de8030, generated from that file, not the file itself: nothing here
-||| reads the repository's data. Testing the real manifests and check.mjs
-||| against this specification is roadmap item 3.2. The proofs below are
-||| checked by evaluation: they show the rules accept this manifest and
-||| reject small, targeted breakages of it, so the rules are not vacuous.
+||| reads the repository's data. The proofs below are checked by
+||| evaluation: they show the rules accept this manifest and reject small,
+||| targeted breakages of it, so the rules are not vacuous.
+|||
+||| Roadmap item 3.2: every example here is also a case of the golden set
+||| (skills/tools/test/golden/), which check.mjs is tested on. The section
+||| "Agreement with the golden set" at the end proves each example equal to
+||| its generated golden case, so the two cannot drift apart.
 module SkillFormat.Examples
 
 import Data.So
 
 import SkillFormat.Frontmatter
 import SkillFormat.Family
+import SkillFormat.Golden
 import SkillFormat.Manifest
 import SkillFormat.Text
 
@@ -143,11 +148,13 @@ badBodyRejected :
 badBodyRejected = Refl
 
 --------------------------------------------------------------------------------
--- The gap: accepted by check.mjs, not renderable
+-- The gap: accepted by check.mjs at 8de8030, not renderable
 --------------------------------------------------------------------------------
 
-||| A reference section without `when`: check.mjs accepts it (so does
-||| `manifestOk`), but render() would write "undefined" into SKILL.md.
+||| A reference section without `when`: check.mjs at 8de8030 accepted it
+||| (so does `manifestOk`), but render() would write "undefined" into
+||| SKILL.md. Since roadmap item 3.2, check.mjs enforces `checkOk`, which
+||| rejects it.
 public export
 missingWhen : Manifest
 missingWhen =
@@ -161,3 +168,57 @@ missingWhenAccepted = Refl
 export
 missingWhenNotRenderable : renderable Examples.missingWhen = False
 missingWhenNotRenderable = Refl
+
+export
+missingWhenRejected : checkOk Frontmatter.asciiClass Family.builtinFamilies Examples.missingWhen = False
+missingWhenRejected = Refl
+
+--------------------------------------------------------------------------------
+-- Agreement with the golden set (roadmap item 3.2)
+--------------------------------------------------------------------------------
+
+export
+seamIsGolden : Examples.seamArchitect = Golden.seamArchitect
+seamIsGolden = Refl
+
+export
+noLensesIsGolden : ({ sections := filter Examples.notLens Examples.seamSections } Examples.seamArchitect) = Golden.noLenses
+noLensesIsGolden = Refl
+
+export
+unknownFamilyIsGolden : ({ family := "no-such-family" } Examples.seamArchitect) = Golden.unknownFamily
+unknownFamilyIsGolden = Refl
+
+||| The overlay case uses the same manifest; its overlay table is in the
+||| golden case's families.json.
+export
+overlayRuleIsGolden : Examples.seamArchitect = Golden.overlayRule
+overlayRuleIsGolden = Refl
+
+export
+upperNameIsGolden : ({ name := "Seam-architect" } Examples.seamArchitect) = Golden.upperName
+upperNameIsGolden = Refl
+
+export
+doubleHyphenIsGolden : ({ name := "seam--architect" } Examples.seamArchitect) = Golden.doubleHyphen
+doubleHyphenIsGolden = Refl
+
+export
+noTriggerIsGolden : ({ description := "Analyzes architecture seams." } Examples.seamArchitect) = Golden.noTrigger
+noTriggerIsGolden = Refl
+
+export
+escapingPlaceIsGolden :
+  ({ sections := MkSection "x" "X" "glossary" (Ref "../outside.md") (Just "when needed") Nothing "x.md"
+                 :: Examples.seamSections } Examples.seamArchitect) = Golden.escapingPlace
+escapingPlaceIsGolden = Refl
+
+export
+badBodyIsGolden :
+  ({ sections := MkSection "x" "X" "glossary" Core Nothing Nothing "sub/x.md"
+                 :: Examples.seamSections } Examples.seamArchitect) = Golden.badBody
+badBodyIsGolden = Refl
+
+export
+missingWhenIsGolden : Examples.missingWhen = Golden.missingWhen
+missingWhenIsGolden = Refl
