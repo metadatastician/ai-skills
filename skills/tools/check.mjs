@@ -16,6 +16,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { DEFAULT_ROOT, build, loadSkill, manifestText, parseArgs, resolveOverlay, skillDirs } from "./build.mjs";
+import { scalar } from "./skillmd.mjs";
 
 const FAMILY_KINDS = { seam:["modes", "mandate", "lenses-intro", "lens", "workflows", "outputs", "interaction"] };
 const SKIP_SOURCE_LINES = new Set(["Instructions", "See less"]);
@@ -54,26 +55,7 @@ function treeDiff(fresh, actual) {
   return diff;
 }
 
-// ---- native Agent Skills format rules ----
-function scalar(raw) {
-  const t = strip(raw);
-  if (t.startsWith("'")) {
-    if (!t.endsWith("'") || t.length < 2) return { error: "unterminated single-quoted string" };
-    return { value: t.slice(1, -1).replace(/''/g, "'") };
-  }
-  if (t.startsWith('"')) {
-    try { const v = JSON.parse(t); return typeof v === "string" ? { value: v } : { error: "bad quoted string" }; }
-    catch { return { error: "unsupported double-quoted string" }; }
-  }
-  // plain scalar: anything YAML would resolve to a non-string is not a string. A leading [ or { makes a flow
-  // collection (a sequence or a map), never a string.
-  if (t === "" || /^[\[{]/.test(t) || /^(~|null|true|false|yes|no|on|off)$/i.test(t) || /^[-+]?(\.[0-9]+|[0-9][0-9_]*(\.[0-9_]*)?)([eE][-+]?[0-9]+)?$/.test(t)
-      || /^[-+]?(0x[0-9a-fA-F_]+|0o?[0-7_]+|0b[01_]+|\.(inf|nan))$/i.test(t) || /^\d{4}-\d\d-\d\d/.test(t)) {
-    return { value: t, nonString: true };
-  }
-  return { value: t };
-}
-
+// ---- native Agent Skills format rules (scalar() lives in skillmd.mjs, shared with the importer) ----
 export function formatProblems(skillMd, dirName) {
   const problems = [];
   const lines = skillMd.split("\n");
@@ -195,7 +177,8 @@ function checkSkill(root, dirName, overlay, families, agentskills) {
   // 3. family rules
   const kinds = new Set(data.sections.map((s) => s.kind));
   const required = families[data.family];
-  if (!required) problems.push(`unknown family '${data.family}'`);
+  if (data.family === undefined) problems.push("family is unassigned, so no family rules can be checked");
+  else if (!required) problems.push(`unknown family '${data.family}'`);
   else {
     const missing = required.filter((k) => !kinds.has(k)).sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
     if (missing.length) problems.push(`family '${data.family}' requires sections: ${JSON.stringify(missing)}`);

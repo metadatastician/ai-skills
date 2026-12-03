@@ -12,6 +12,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { assertSegment, resolveInside } from "./contain.mjs";
+import { decodeUtf8, firstH1, frontmatterFields, splitFrontmatter } from "./skillmd.mjs";
 
 export const DEFAULT_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -66,7 +67,34 @@ function fmLine(key, value, indent = "") {
   return `${indent}${key}: ${t}`;
 }
 
+// Layout "verbatim": a hand-written SKILL.md carried as data by import-skill.mjs. The frontmatter is kept as
+// text; the body is the core sections in order; every other file of the skill is one section whose place is its
+// path. Nothing is added or reflowed, so the output is the original byte for byte. The parsed fields in the
+// manifest must agree with the frontmatter text, so the two can never drift apart silently.
+function renderVerbatim(data, body) {
+  if (typeof data.frontmatter !== "string") throw new Error("verbatim layout needs a frontmatter string");
+  if (!(data.frontmatter === "" || data.frontmatter.endsWith("\n"))) throw new Error("frontmatter must end with a newline");
+  if (data.frontmatter.split("\n").includes("---")) throw new Error("frontmatter must not contain a '---' line");
+  const got = frontmatterFields(data.frontmatter);
+  for (const k of ["name", "description", "version", "family"]) {
+    if (got[k] !== data[k]) throw new Error(`manifest ${k} ${JSON.stringify(data[k])} does not match the frontmatter (${JSON.stringify(got[k])})`);
+  }
+  const files = {};
+  let skill = "---\n" + data.frontmatter + "---\n";
+  for (const s of data.sections) {
+    const text = body(s);
+    if (s.place === "core") { skill += text; continue; }
+    if (s.place === "SKILL.md" || s.place in files) throw new Error(`section ${s.id}: place ${JSON.stringify(s.place)} is used twice`);
+    files[s.place] = text;
+  }
+  if (firstH1(splitFrontmatter(skill).body) !== data.title) throw new Error(`manifest title ${JSON.stringify(data.title)} does not match the first '# ' heading`);
+  files["SKILL.md"] = skill;
+  return files;
+}
+
 export function render(data, body) {
+  if (data.layout === "verbatim") return renderVerbatim(data, body);
+  if (data.layout !== undefined) throw new Error(`unknown layout ${JSON.stringify(data.layout)}`);
   const files = {};
   const fm = [
     "---",
@@ -103,11 +131,16 @@ export function render(data, body) {
 export function loadSkill(root, dirName) {
   const dir = path.join(root, "data", dirName);
   const data = JSON.parse(fs.readFileSync(path.join(dir, "manifest.json"), "utf8"));
+  // A body is a plain file name inside sections/, never a symlink, and strict UTF-8. Its extension is .md, except
+  // that a verbatim file section keeps the extension of its place (an .svg asset, a .json eval, ...).
   const body = (s) => {
-    if (typeof s.body !== "string" || s.body !== path.basename(s.body) || !s.body.endsWith(".md")) {
-      throw new Error(`section ${s.id}: body must be a plain .md file name, got ${JSON.stringify(s.body)}`);
+    const ext = data.layout === "verbatim" && s.place !== "core" && typeof s.place === "string" ? path.posix.extname(s.place) : ".md";
+    if (typeof s.body !== "string" || s.body.startsWith(".") || /[\/\\\0]/.test(s.body) || path.extname(s.body) !== ext) {
+      throw new Error(`section ${s.id}: body must be a plain ${ext || "extensionless"} file name, got ${JSON.stringify(s.body)}`);
     }
-    return fs.readFileSync(path.join(dir, "sections", s.body), "utf8");
+    const p = path.join(dir, "sections", s.body);
+    if (fs.lstatSync(p).isSymbolicLink()) throw new Error(`section ${s.id}: refusing to read symlink ${p}`);
+    return decodeUtf8(fs.readFileSync(p), `section body ${s.body}`);
   };
   return { data, body };
 }
@@ -134,6 +167,9 @@ export function build(root, outroot) {
       try { return [resolveInside(outroot, rel, data.name), text]; }
       catch (e) { throw new Error(`data/${dirName}: section place ${JSON.stringify(rel)}: ${e.message}`); }
     });
+    // Two places that resolve to one file ("a/b.md" and "a//b.md") would let one silently overwrite the other.
+    const seen = new Set();
+    for (const [p] of files) { if (seen.has(p)) throw new Error(`data/${dirName}: two sections write ${p}`); seen.add(p); }
     plan.push({ name: data.name, skillDir, files });
   }
   for (const { skillDir, files } of plan) {
