@@ -3,7 +3,8 @@
 = Running sealed experiment harnesses on BoJ: design note (ROADMAP 5.1)
 :toc:
 
-Status: scoping note, 2026-12-03. Nothing here is wired to BoJ yet.
+Status: scoping note, 2026-12-03, with the owner's decision of the same day
+(PR #29): wait for `sandbox-mcp`. Nothing here is wired to BoJ yet.
 
 The roadmap scope decision says `features/boj-server` "runs the experiment
 harnesses in a sealed, verified environment", and item 5.1 is "wire
@@ -35,7 +36,8 @@ In this repository:
 * `features/boj-server/README.adoc`: a template stub, with no code, no
   configuration and no recipe. It expands BoJ as "Box of Justice"; the
   boj-server repository calls itself "Bundle of Joy" (for example in its
-  `Containerfile`).
+  `Containerfile`). Owner decision, 2026-12-03: fix the name at the source,
+  in the template this README comes from, not only here.
 * The nextgen harness (`harness/*.mjs`, `score.mjs`): prompt building,
   blinding, scoring and a checked save script, all plain Bun. It hard-codes
   `/home/user/ai-skills`.
@@ -79,9 +81,12 @@ In `hyperpolymath/boj-server` at `a07ede0`:
   nextgen run kept tokens in a text file and lost 20 passes to a restart.
 . *A portable harness.* The nextgen harness needs path arguments before it
   can run inside any container. Changing it would change a sealed record, so
-  the change belongs in a new experiment's harness, not in that one.
+  the change belongs in a new experiment's harness, not in that one. (The
+  owner has decided that the next nextgen run uses the hardened harness, as
+  a new experiment.)
 . *A seal gate.* Before this note, seals were checked by hand with
-  `sha256sum -c`. Now added; see below.
+  `sha256sum -c`, which passes a sealed file that exists locally but git
+  does not track. Now added; see below.
 . *Unverified cartridge behaviour.* The cartridge code was not read, and
   catalogue entries are not evidence that a cartridge works.
 
@@ -93,18 +98,24 @@ is useful now and stays useful when BoJ hosts the run.
 
 Size: S. Built in this change:
 
-* `skills/tools/seal-check.mjs`: reads only; prints OK, MISMATCH or
-  MISSING for each sealed file and the counts; exits 1 unless all are OK;
-  refuses malformed lines, an empty seal, absolute paths, `..` and symlinks
-  below the root.
-* `skills/tools/test/seal-check.test.mjs`: five tests, run by
+* `skills/tools/seal-check.mjs`: reads only; prints OK, MISMATCH, MISSING
+  or UNTRACKED for each sealed file and the counts; exits 1 unless all are
+  OK; refuses malformed lines, an empty seal, a root outside a git work tree,
+  absolute paths, `..` and symlinks below the root.
+* `skills/tools/test/seal-check.test.mjs`: seven tests, run by
   `just skills-test` (so by `just test`). One test reads the recorded
   nextgen seal and expects exactly the post-seal state its `SEAL-NOTE.md`
   documents: `SKILL.md` mismatched, the five git-ignored agent files
-  missing in a fresh clone, the other 32 files OK.
+  missing in a fresh clone (or untracked where they exist), the other 32
+  files OK.
 * `just experiment-seal-check <SEAL.sha256>`.
 
-== Later steps, in order
+== Later steps
+
+The owner decided on 2026-12-03 to wait for `sandbox-mcp` (step 3) rather
+than build steps 1 and 2 first. Steps 1 and 2 stay listed as parts of
+the BoJ-hosted design, not as work to start now. Experiment runs (5.3, 5.4)
+wait for the sandbox.
 
 . *Run record* (S to M): one JCS JSON file per run, written by a script as
   each pass finishes: commit, seal counts before and after, model per role,
@@ -121,10 +132,11 @@ Size: S. Built in this change:
   repository, not here (doctrine 14). Until then this repository should not
   claim that BoJ runs its harnesses.
 
-== Choice for the owner
+== Decision
 
-Elegant long-term option: wait for `sandbox-mcp` and run the deterministic
-stages through BoJ, so one estate tool owns sealed execution. Recommended
-now: do the run record and a plain Podman container first (steps 1 and 2),
-because 5.3 and 5.4 can start on them and they move into BoJ unchanged when
-`sandbox-mcp` lands. This departs from the elegant option only in timing.
+Two options were put to the owner. The elegant long-term option was to wait
+for `sandbox-mcp` and run the deterministic stages through BoJ, so one
+estate tool owns sealed execution. The recommendation was to build the run
+record and a plain Podman container first. The owner chose to wait for
+`sandbox-mcp` (PR #29, 2026-12-03). The seal gate built here stands
+either way.
