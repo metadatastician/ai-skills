@@ -30,7 +30,7 @@ A public library of reusable agent skills, independent of any one estate, with t
 
 . *Skills*: portable Agent Skills (`<name>/SKILL.md` plus reference files) in `skills/skills/`.
 . *Tools that verify them*: plain JavaScript modules in `skills/tools/`, run with Bun. They render a skill from its data, check its format and family rules, and check that the committed output matches a fresh render.
-. *Experiments that show whether a skill works*: sealed protocols, answers and results in `skills/experiments/`. Null results are reported as found.
+. *Experiments that show whether a skill works*: protocols, answers and results in `skills/experiments/`. The nextgen-accessibility-team protocol was sealed by hash before its run; the katamorphe experiment has no seal and counts as descriptive only. Null results are reported as found.
 
 It is not a marketplace. The owner curates what goes in.
 
@@ -46,7 +46,7 @@ Not built yet: the catalogue site (`www/`), the format specification (`src/`), a
 
 == Quick start
 
-You need link:https://bun.sh[Bun] and link:https://just.systems[just]. The repository's `mise.toml` pins the wider toolchain.
+You need link:https://bun.sh[Bun] and link:https://just.systems[just] for the skills commands. The full `just test` also builds the Idris2 ABI and the Zig FFI seam, so it needs Idris2 (with pack) and Zig too. The repository's `mise.toml` pins that wider toolchain (`mise install`).
 
 [source,bash]
 ----
