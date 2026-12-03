@@ -79,12 +79,12 @@ function renderVerbatim(data, body) {
   for (const k of ["name", "description", "version", "family"]) {
     if (got[k] !== data[k]) throw new Error(`manifest ${k} ${JSON.stringify(data[k])} does not match the frontmatter (${JSON.stringify(got[k])})`);
   }
-  const files = {};
+  const files = Object.create(null); // file names from data are keys: no inherited names (constructor, __proto__)
   let skill = "---\n" + data.frontmatter + "---\n";
   for (const s of data.sections) {
     const text = body(s);
     if (s.place === "core") { skill += text; continue; }
-    if (s.place === "SKILL.md" || s.place in files) throw new Error(`section ${s.id}: place ${JSON.stringify(s.place)} is used twice`);
+    if (s.place === "SKILL.md" || Object.hasOwn(files, s.place)) throw new Error(`section ${s.id}: place ${JSON.stringify(s.place)} is used twice`);
     files[s.place] = text;
   }
   if (firstH1(splitFrontmatter(skill).body) !== data.title) throw new Error(`manifest title ${JSON.stringify(data.title)} does not match the first '# ' heading`);
@@ -95,7 +95,7 @@ function renderVerbatim(data, body) {
 export function render(data, body) {
   if (data.layout === "verbatim") return renderVerbatim(data, body);
   if (data.layout !== undefined) throw new Error(`unknown layout ${JSON.stringify(data.layout)}`);
-  const files = {};
+  const files = Object.create(null); // file names from data are keys: no inherited names (constructor, __proto__)
   const fm = [
     "---",
     fmLine("name", data.name),

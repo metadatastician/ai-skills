@@ -71,7 +71,7 @@ export function importSkill(tree, dirName) {
 
   const used = new Set();
   const uniq = (base) => { let id = base || "section", n = 2; while (used.has(id)) id = `${base || "section"}-${n++}`; used.add(id); return id; };
-  const sections = [], bodies = {};
+  const sections = [], bodies = Object.create(null);
   splitSections(body).forEach((text, i) => {
     if (i === 0 && text === "") return;
     const heading = i === 0 ? null : /^## (.*)/.exec(text)[1];
@@ -97,7 +97,7 @@ export function importSkill(tree, dirName) {
   // manifest as it will be stored is what is checked.
   const stored = JSON.parse(manifestText(manifest));
   const files = render(stored, (s) => bodies[s.body]);
-  const want = Object.fromEntries(tree.map((f) => [f.rel, f.text]));
+  const want = Object.assign(Object.create(null), Object.fromEntries(tree.map((f) => [f.rel, f.text])));
   const keys = [...new Set([...Object.keys(files), ...Object.keys(want)])].sort(byCodeUnit);
   const bad = keys.filter((k) => files[k] !== want[k]);
   if (bad.length) throw new Error(`render is not byte-identical to the original: ${JSON.stringify(bad)}`);

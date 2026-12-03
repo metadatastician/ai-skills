@@ -204,3 +204,12 @@ test("build refuses a body that is a symlink", () => {
   } finally { rm(root); rm(outside); }
 });
 test("build refuses an unknown layout", () => assert.match(String(buildErr({ ...good, layout: "other" })), /unknown layout/));
+
+// ---- review findings on PR #28 (each test failed before its fix)
+const SKILL_MIN = "---\nname: demo\ndescription: Use when testing.\n---\n\n# Demo\n";
+
+test("R3 top-level files named after Object.prototype members round-trip", () => {
+  const tree = [{ rel: "SKILL.md", text: SKILL_MIN }, { rel: "__proto__", text: "p\n" }, { rel: "constructor", text: "c\n" }, { rel: "toString", text: "t\n" }];
+  const { manifest } = importSkill(tree, "demo");
+  assert.deepEqual(manifest.sections.filter((s) => s.kind === "file").map((s) => s.place), ["__proto__", "constructor", "toString"]);
+});
