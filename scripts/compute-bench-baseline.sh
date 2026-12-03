@@ -93,7 +93,7 @@ RAW_JSON="$(jq -L "$SCRIPT_DIR" -cS -s --argjson ids "$ids_json" '
       bench_schema_version: 1,
       statistic: "leave-one-out ratio: a workload median divided by the geometric mean of the other workloads medians in the same run",
       method: "arithmetic mean over the source runs (taxonomy: mean of the last 10 CI runs on main)",
-      note: "Manual tolerance override (taxonomy Part IV permits one with a stated reason): the checker fails at 2.0x the baseline ratio or 2.5x the baseline absolute median, not the taxonomy 1.5x, because 1.5x would have failed green runs on shared GitHub runners (max observed ratio 1.53x, absolute 1.65x). Measured numbers are in benchmarks/README.adoc and scripts/check-bench-regression.sh.",
+      note: "Manual tolerance override (taxonomy Part IV permits one with a stated reason): the checker fails at 2.0x the baseline ratio or 2.5x the baseline absolute median, not the taxonomy 1.5x, because 1.5x would have failed green runs on shared GitHub runners (max observed ratio 1.53x, absolute 1.65x). Measured numbers are in benches/README.adoc and scripts/check-bench-regression.sh.",
       window: ($runs | length),
       sources: [ range(0; $runs | length) as $i
                  | { run_id: $ids[$i], commit: $runs[$i].commit } ],

@@ -2,11 +2,11 @@
 
 Portable Agent Skills (`<name>/SKILL.md` plus reference files), built from data.
 
-- `skills/` — the skills. `seam-architect` is generated from `data/`. `proof-craft` is written by hand as a finished `SKILL.md` and is not yet covered by `tools/check.mjs`. Format is checked natively by `tools/check.mjs`; pass `--agentskills PATH` to `tools/check.mjs` to also cross-check with the third-party `agentskills validate`.
+- `skills/` — the skills. `seam-architect` is generated from `data/`. The other nine are written by hand as finished `SKILL.md` files (`deal-craft`, `hermaneut`, `katamorphe`, `master-detective`, `nextgen-accessibility-team`, `origami-designer`, `proof-craft`, `trope-voker`, `tropos`) and are not yet covered by `tools/check.mjs`; converting them to data is roadmap Phase 2. Format is checked natively by `tools/check.mjs`; pass `--agentskills PATH` to `tools/check.mjs` to also cross-check with the third-party `agentskills validate`.
 - `data/` — the source of truth for each skill (below).
 - `originals/` — source texts that are kept unedited. Nothing under `originals/` is ever edited.
 - `experiments/` — recorded experiments, each with its protocol, answers and results.
-- `tools/` — plain ES modules; they need only Bun (Node 22 also works) and no installed packages.
+- `tools/` — plain ES modules; they need only Bun and no installed packages (Node is not used here).
 
 ## Optional private overlay
 
@@ -19,7 +19,7 @@ Some material is kept outside this repository. The tools read an optional overla
 - `data/<name>/manifest.json` holds everything except the section bodies: name, family, version, title, subtitle, description, source, and for each section its id, title, kind, place, optional `when`, optional `question`, and the file name of its body. It is I-JSON in canonical JCS form (RFC 8785): sorted keys, no insignificant whitespace, one line, UTF-8, one trailing newline.
 - `data/<name>/sections/<id>.md` is one file per section body, exactly the text that ends up in the skill.
 
-The tools are plain ES modules that need only Bun (Node 22 also works) and no installed packages.
+The tools are plain ES modules that need only Bun and no installed packages (Node is not used here).
 
 ```bash
 bun skills/tools/build.mjs
@@ -57,4 +57,4 @@ The build writes `---`, the frontmatter, `---`, then the bodies of the `SKILL.md
 bun skills/tools/recover-skills.mjs --names names.txt path/to/exports/ path/to/one-chat.jsonl
 ```
 
-It runs entirely locally: only Node built-ins are used, it opens no network connection, and it writes nothing outside the `--out` directory. `recovered/` is listed in `.gitignore`. Chat exports contain private material, so review everything in `recovered/` before anything from it is committed or shared.
+It runs entirely locally: only built-in `node:` modules, run by Bun, are used, it opens no network connection, and it writes nothing outside the `--out` directory. `recovered/` is listed in `.gitignore`. Chat exports contain private material, so review everything in `recovered/` before anything from it is committed or shared.

@@ -9,7 +9,7 @@
 // family rules (families.json), are read from it when present. Without it the checks that need them report
 // NOT RUN; they are not counted as passes.
 //
-// Exit status is 0 only when every check passes.
+// Exit status is 0 when no check fails. A NOT RUN does not fail the run (it is printed and not counted as a pass).
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
