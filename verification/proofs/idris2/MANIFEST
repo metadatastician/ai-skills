@@ -8,10 +8,10 @@
 verification/proofs/idris2|ABI/Foreign.idr|gated| the one shipped Idris2 module that compiles — real content, not a stub
 verification/proofs/idris2|Types.idr|gated| compiles under idris2 0.7.0 (imports Data.Nat); promoted 2026-11-09 when check-proofs.sh reported an unexpected pass
 .machine_readable/coaptation/core|Coaptation.idr|gated| coaptation Must/Trust gate: hardGateSound, hardGateComplete, mustCannotGap, trustCannotGap; checked 2026-12-03 with idris2 0.8.0 (session run, not CI) after porting the resolveComplete coverage fix from rsr-template-repo 93114b2
-verification/proofs/idris2|ABI/Layout.idr|quarantine| Undefined name NonZero (needs Data.Nat); then a genuine unification failure (S ?x vs f .fieldAlignment)
-verification/proofs/idris2|ABI/Platform.idr|quarantine| Undefined name LTE (needs Data.Nat); then Undefined name lteRefl
-verification/proofs/idris2|ABI/Pointers.idr|quarantine| .nonNull declared at quantity 0 (erased) yet projected into a value position, plus a unification failure — design decision, not a typo
-verification/proofs/idris2|ABI/Compliance.idr|quarantine| depends on quarantined ABI.Layout / ABI.Platform
+verification/proofs/idris2|ABI/Layout.idr|gated| rechecked with Idris2 0.8.0 on 2026-12-03, session run, not CI (the CI proof lane will provide the receipt on the PR); ported verbatim from rsr-template-repo as present at 93114b2: imports Data.Nat; FieldAligned now uses Aligned, which carries an erased non-zero witness for the alignment, so an alignment of 0 can no longer satisfy it
+verification/proofs/idris2|ABI/Platform.idr|gated| rechecked with Idris2 0.8.0 on 2026-12-03, session run, not CI (the CI proof lane will provide the receipt on the PR); ported verbatim from rsr-template-repo as present at 93114b2: imports Data.Nat; lteRefl (gone from base) replaced by Control.Relation.reflexive
+verification/proofs/idris2|ABI/Pointers.idr|gated| rechecked with Idris2 0.8.0 on 2026-12-03, session run, not CI (the CI proof lane will provide the receipt on the PR); ported verbatim from rsr-template-repo as present at 93114b2: nonNull stays erased; safePtrNeverNull reruns the decidable test and refutes the other branch with the erased witness; handlePtrEq via uniqueness of So proofs
+verification/proofs/idris2|ABI/Compliance.idr|gated| rechecked with Idris2 0.8.0 on 2026-12-03, session run, not CI (the CI proof lane will provide the receipt on the PR); ported verbatim from rsr-template-repo as present at 93114b2: sizeAligned uses ABI.Layout.Aligned, so a non-zero struct alignment is now part of the claim
 #
 # The repository's own ABI seam (src/interface/Abi/), checked from its source
 # root so module names match paths. Every repo minted from this template
