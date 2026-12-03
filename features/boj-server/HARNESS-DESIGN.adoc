@@ -1,0 +1,142 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+// Copyright (c) Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
+= Running sealed experiment harnesses on BoJ: design note (ROADMAP 5.1)
+:toc:
+
+Status: scoping note, 2026-12-03, with the owner's decision of the same day
+(PR #29): wait for `sandbox-mcp`. Nothing here is wired to BoJ yet.
+
+The roadmap scope decision says `features/boj-server` "runs the experiment
+harnesses in a sealed, verified environment", and item 5.1 is "wire
+`features/boj-server` to run sealed experiment harnesses and record runs"
+(size L). This note says what that would take.
+
+Sources read: this repository at `8de8030`, and `hyperpolymath/boj-server`
+at `a07ede0` (2026-12-02), read only. The cartridge implementations live in
+a separate repository, `hyperpolymath/boj-server-cartridges`, which was not
+read; anything below about a cartridge's behaviour comes from boj-server's
+catalogue and ADRs, not from its code.
+
+== What a sealed run needs
+
+From `skills/experiments/PROTOCOL-TEMPLATE.adoc`:
+
+. a seal check before the run and after scoring (rule 2.3);
+. arms with no tools, whose text replies a save script writes (5.1);
+. writes confined to one output folder, no overwrite (5.4, 5.5);
+. a record of each pass: model, tokens, time, as it finishes (3.3);
+. deterministic stages (build prompts, blind, score) that run the same
+  anywhere, with paths as arguments (5.6, 8.2);
+. an environment the run cannot change, and evidence of which one it was.
+
+== What exists
+
+In this repository:
+
+* `features/boj-server/README.adoc`: a template stub, with no code, no
+  configuration and no recipe. It expands BoJ as "Box of Justice"; the
+  boj-server repository calls itself "Bundle of Joy" (for example in its
+  `Containerfile`). Owner decision, 2026-12-03: fix the name at the source,
+  in the template this README comes from, not only here.
+* The nextgen harness (`harness/*.mjs`, `score.mjs`): prompt building,
+  blinding, scoring and a checked save script, all plain Bun. It hard-codes
+  `/home/user/ai-skills`.
+* `skills/tools/seal-check.mjs` (added with this note): checks a
+  `SEAL.sha256` and fails loudly.
+
+In `hyperpolymath/boj-server` at `a07ede0`:
+
+* An MCP bridge with 68 tools over stdio. Side-effectful cartridges need
+  the Elixir REST backend on port 7700 and their own backend process; without
+  it they return `{error, hint}`. Its README says most of the 141 catalogued
+  cartridges are "an inspectable catalogue, not live services".
+* `container-mcp` (catalogued): container lifecycle through Podman or
+  Docker. Listed as host-local only.
+* `vordr-mcp` (catalogued): BLAKE3 hashing of container images to detect
+  tampering and drift.
+* `panic-attack-mcp` (catalogued): static analysis.
+* `local-coord-mcp`: a localhost bus where agent sessions claim tasks under
+  supervision, with `coord_report_outcome` for a track record.
+* ADR-0009 `sandbox-mcp`: tier-gated code execution with a local Podman and
+  bubblewrap provider, no network by default, resource caps and image
+  attestation. Status: Proposed. The CHANGELOG says the
+  `panic-attack → sandbox → vordr` chain "is parked behind ADR-0009's
+  sandbox-mcp build-out". It is not in the catalogue.
+* ADR-0007 (trust-tier policy) and ADR-0012 (server-initiated sampling):
+  both Proposed.
+
+== What is missing
+
+. *An execution sandbox.* The thing the roadmap means by "sealed
+  environment" is `sandbox-mcp`, and it is an RFC. `container-mcp` can run a
+  container, but it is general-purpose and not tier-gated (ADR-0009 says so
+  itself).
+. *A way to run the arms.* The arms are agent sessions (roadmap: "agent
+  sessions run the sealed protocols"). BoJ does not make model calls for a
+  client; sampling (ADR-0012) is Proposed. So BoJ can host the
+  deterministic stages, but the model passes stay with agent sessions, and
+  "no tools for the arms" stays a property of how each session is started.
+. *A run record.* No format exists for "this run: seal counts, commit,
+  container image hash, model per role, tokens per pass, deviations". The
+  nextgen run kept tokens in a text file and lost 20 passes to a restart.
+. *A portable harness.* The nextgen harness needs path arguments before it
+  can run inside any container. Changing it would change a sealed record, so
+  the change belongs in a new experiment's harness, not in that one. (The
+  owner has decided that the next nextgen run uses the hardened harness, as
+  a new experiment.)
+. *A seal gate.* Before this note, seals were checked by hand with
+  `sha256sum -c`, which passes a sealed file that exists locally but git
+  does not track. Now added; see below.
+. *Unverified cartridge behaviour.* The cartridge code was not read, and
+  catalogue entries are not evidence that a cartridge works.
+
+== The smallest first step
+
+A seal gate that any runner calls before a run and after scoring, refusing
+to go on unless every sealed file matches. It does not depend on BoJ, so it
+is useful now and stays useful when BoJ hosts the run.
+
+Size: S. Built in this change:
+
+* `skills/tools/seal-check.mjs`: reads only; prints OK, MISMATCH, MISSING
+  or UNTRACKED for each sealed file and the counts; exits 1 unless all are
+  OK; refuses malformed lines, an empty seal, a root outside a git work tree,
+  absolute paths, `..` and symlinks below the root.
+* `skills/tools/test/seal-check.test.mjs`: seven tests, run by
+  `just skills-test` (so by `just test`). One test reads the recorded
+  nextgen seal and expects exactly the post-seal state its `SEAL-NOTE.md`
+  documents: `SKILL.md` mismatched, the five git-ignored agent files
+  missing in a fresh clone (or untracked where they exist), the other 32
+  files OK.
+* `just experiment-seal-check <SEAL.sha256>`.
+
+== Later steps
+
+The owner decided on 2026-12-03 to wait for `sandbox-mcp` (step 3) rather
+than build steps 1 and 2 first. Steps 1 and 2 stay listed as parts of
+the BoJ-hosted design, not as work to start now. Experiment runs (5.3, 5.4)
+wait for the sandbox.
+
+. *Run record* (S to M): one JCS JSON file per run, written by a script as
+  each pass finishes: commit, seal counts before and after, model per role,
+  tokens per pass, start and end times, deviations. Read by item 5.5's
+  evidence check.
+. *Containerised deterministic stages* (M): a pinned image that runs the
+  build, save, blind and score stages with no network, the repository read
+  only and one writable output folder. Its image hash goes in the run
+  record. This can use plain Podman now, or `container-mcp` once its
+  behaviour is checked.
+. *BoJ hosting* (L, blocked upstream): once `sandbox-mcp` with the local
+  provider exists, run step 2 through it, with `vordr-mcp` hashing the image
+  and the outputs. That work belongs in boj-server and its cartridges
+  repository, not here (doctrine 14). Until then this repository should not
+  claim that BoJ runs its harnesses.
+
+== Decision
+
+Two options were put to the owner. The elegant long-term option was to wait
+for `sandbox-mcp` and run the deterministic stages through BoJ, so one
+estate tool owns sealed execution. The recommendation was to build the run
+record and a plain Podman container first. The owner chose to wait for
+`sandbox-mcp` (PR #29, 2026-12-03). The seal gate built here stands
+either way.
