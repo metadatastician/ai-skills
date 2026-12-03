@@ -75,8 +75,11 @@ git-ignored, so in a fresh clone those five lines fail as missing; see
 
 2.3 Check the seal before the run and again after scoring, and record both
 checks in the results. Use `bun skills/tools/seal-check.mjs <SEAL.sha256>`
-(or `sha256sum -c`). Report the counts: OK, MISMATCH, MISSING. (N:
-`sha256sum -c SEAL.sha256` passed after scoring, 0 failures.)
+rather than `sha256sum -c`, because it also fails a sealed file that exists
+locally but git does not track (UNTRACKED), which `sha256sum -c` passes.
+Report the counts: OK, MISMATCH, MISSING, UNTRACKED. (N: `sha256sum -c
+SEAL.sha256` passed after scoring, 0 failures, on a machine where the
+git-ignored agent files existed; see 2.2.)
 
 2.4 Never edit `SEAL.sha256`. Any later change to a sealed file goes in
 `SEAL-NOTE.md`: what changed, why, who decided, the hashes as run and the
@@ -90,8 +93,13 @@ what the arms saw.)
 
 === 3. Arms and fairness
 
-3.1 All arms get the same model, the same brief and the same case files. No
-arm sees the case notes, the protocol, or another arm's output. (N, arms.)
+3.1 Every arm gets the same model, the same case brief and the same case
+material. The arm instructions differ only by the treatment: the skill arm
+gets the skill, the comparison arm gets its own instructions, and nothing
+else differs. Both sets of arm instructions are sealed. No arm sees the case
+notes, the protocol, or another arm's output. (N, arms: the same
+`BRIEF.md` and case files for both arms, with the team's agent files and
+`theory.md` for one arm and `prompts/baseline-brief.md` for the other.)
 
 3.2 If the arms differ in passes or effort, state the difference in the
 protocol and report the cost per arm. (N: the team ran about five agent
@@ -136,8 +144,9 @@ different experiment from the one recorded".)
 
 === 5. No-tool arms and safe output paths
 
-5.1 Arms get no tools unless the skill's claim is about using a tool. Each
-arm replies in plain text, and a save script, not the model, writes the
+5.1 Arms get no tools unless the skill's claim is about using a tool. The
+protocol declares the tool access for the experiment before the seal, and it
+is the same for every arm (3.4). Each arm replies in plain text, and a save script, not the model, writes the
 reply. The runner starts each arm with no tools; the code cannot enforce
 that, so the results say how the arms were started. (N, change 3, rounds (e)
 and (f): `replyRule()` and `harness/save.mjs`. The recorded run gave the arms
@@ -149,9 +158,14 @@ is re-run independently after the run, and failures are reported as found.
 under stricter flags found one arm file that uses axiom K, reported as 14 of
 15.)
 
-5.3 Each prompt carries one machine-readable output policy: reply-only, no
-tools, one save path. The save script reads it. (N, change 3, rounds (d) and
-(f): policy version 2.)
+5.3 Each prompt carries one machine-readable output policy: reply-only, one
+save path, and a `tools` list equal to the tool access the protocol
+declares, fixed before the seal and the same for every arm. That list is
+empty unless the skill's claim is about using a tool (5.1); for a skill such
+as proof-craft it names the tools the treatment needs, and every arm gets
+them. The save script reads the policy. (N, change 3, rounds (d) and (f):
+policy version 2, with an empty `tools` list; N's `save.mjs` accepts only
+an empty list, so a tool experiment needs its own save script.)
 
 5.4 The save path is checked twice, when the prompt is built and when the
 reply is saved: it must be non-empty, relative, free of NUL and of `..`
@@ -227,7 +241,8 @@ Write its output as JCS. (N: `score.mjs`, `score.test.mjs`, `runs/scores.json`.)
 8.3 If an experiment has no decision rule fixed in advance, its result is
 descriptive only and does not meet the evidence bar. (K had an answer key
 but no decision rule or threshold, so its table describes; it does not
-decide.)
+decide. Owner decision, 2026-12-03: katamorphe is descriptive only and needs
+a new sealed A/B plus a repeat.)
 
 === 9. Deviations, and results as found
 
@@ -249,7 +264,11 @@ suggests": "That is a new experiment, not a re-scoring of this one.")
 
 9.5 A repeat run uses the same sealed protocol, cases and harness as the
 first run, decided before the first run's result is known. Report both runs
-whatever they show. (R: "one sealed A/B experiment plus one repeat run".)
+whatever they show. If the harness has changed since the first run, the
+second run is a new experiment, not a repeat (9.4). (R: "one sealed A/B
+experiment plus one repeat run". Owner decision, 2026-12-03: the next
+nextgen run uses the hardened harness, so it is a new experiment; the
+cd566ed run stays recorded as found.)
 
 9.6 Keep what was found apart from what it suggests. Put untested ideas
 under their own heading. (N: "What this suggests (not tested)".)
