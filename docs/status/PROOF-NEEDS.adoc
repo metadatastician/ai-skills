@@ -36,12 +36,14 @@ name into the child's, which once made this line credit the child.)
 |===
 | # | Proof | Status | File
 
-| ABI-1 | Non-null pointer proofs (`So (ptr /= 0)`) | Needed | `verification/proofs/idris2/ABI/Pointers.idr`
-| ABI-2 | Memory layout correctness (`HasSize`, `HasAlignment`) | Needed | `verification/proofs/idris2/ABI/Layout.idr`
-| ABI-3 | Platform type size proofs (per platform) | Needed | `verification/proofs/idris2/ABI/Platform.idr`
-| ABI-4 | FFI function return type proofs | Needed | `verification/proofs/idris2/ABI/Foreign.idr`
-| ABI-5 | C ABI compliance (`CABICompliant`, `FieldsAligned`) | Needed | `verification/proofs/idris2/ABI/Compliance.idr`
+| ABI-1 | Non-null pointer proofs (`So (ptr /= 0)`) | `proven`: `safePtrNeverNull`, `checkPtrZeroIsNothing`, `handlePtrEq` (receipt below) | `verification/proofs/idris2/ABI/Pointers.idr`
+| ABI-2 | Memory layout correctness (alignment, padding) | `proven`: `alignedNeedsPadding`, `zeroAlignmentNeverAligned`; `FieldAligned` needs a non-zero alignment (receipt below) | `verification/proofs/idris2/ABI/Layout.idr`
+| ABI-3 | Platform type size proofs (per platform) | `proven` for the 4 platforms the file declares, over the sizes the file declares; no size is measured on a real target (receipt below) | `verification/proofs/idris2/ABI/Platform.idr`
+| ABI-4 | FFI function return type proofs | `open`: the file compiles and proves only `mapIdPreserves` (a map law for `FFIResult`); `FFIReturns` is defined, but no FFI function's return type is checked against it | `verification/proofs/idris2/ABI/Foreign.idr`
+| ABI-5 | C ABI compliance (`CABICompliant`, `AllFieldsAligned`) | `open`: the predicate is sound (a zero alignment can no longer satisfy it), but the only witness is `emptyStructCompliant`; no real struct layout is checked | `verification/proofs/idris2/ABI/Compliance.idr`
 |===
+
+Receipt for the `proven` rows: Idris2 0.8.0 (commit 15a3e4e), `bash scripts/check-proofs.sh idris2`, CI run 47222673101 on main at 0a26f98 (2026-12-03), `RESULT: PASS`. All five files are gated in `verification/proofs/idris2/MANIFEST`, declare `%default total`, and use no `believe_me`, `assert_total`, `postulate` or holes. These proofs cover the Idris2 model of the ABI; they say nothing yet about the C side of the seam.
 
 === Typing Proofs (Prover Varies)
 
