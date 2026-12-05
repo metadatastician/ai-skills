@@ -113,7 +113,8 @@
     :successors ()
     :ended ""
     (history
-      (entry :phase incubating :since "2026-11-17" :note "created from rsr-template-repo; not yet registered")))
+      (entry :phase incubating :since "2026-11-17" :note "created from rsr-template-repo; not yet registered")
+      (entry :phase incubating :since "2026-11-27" :note "registered in chora-registry (hyperpolymath/chora-registry#130, 190055d)")))
   ; :level is one of experimental alpha beta production lts (standards
   ; 1-formats/deed/vocabulary/maturity.adoc).
   (maturity
@@ -369,9 +370,9 @@
     (identity
       :project "AI Skills"
       ; language | library | service | tool
-      :kind "UNASSIGNED"
+      :kind "library"
       :one-sentence "A public library of reusable agent skills, independent of any one estate, with tooling to verify each skill against its source."
-      :domain "UNASSIGNED")
+      :domain "agent skills")
     (semantic-authority
       :policy "canonical"
       :owns (
@@ -570,7 +571,7 @@
         ; What makes this project special. Agents should DEEPEN this, not broaden it.
         ; Customise this per project — the template default is generic.
         (unique-strength
-          :description "UNASSIGNED"
+          :description "All skills live as data/<name>/ and are generated and checked. Each skill has one sealed A/B experiment plus one repeat run."
           :deepen-not-broaden #t)
         ; ============================================================================
         ; DIVERGENT INVARIANTS
