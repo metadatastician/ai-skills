@@ -113,7 +113,8 @@
     :successors ()
     :ended ""
     (history
-      (entry :phase incubating :since "2026-11-17" :note "created from rsr-template-repo; not yet registered")))
+      (entry :phase incubating :since "2026-11-17" :note "created from rsr-template-repo; not yet registered")
+      (entry :phase incubating :since "2026-11-27" :note "registered in chora-registry (hyperpolymath/chora-registry#130, 190055d)")))
   ; :level is one of experimental alpha beta production lts (standards
   ; 1-formats/deed/vocabulary/maturity.adoc).
   (maturity
