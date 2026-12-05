@@ -1,0 +1,2 @@
+## II. Tropological Mapping (Master Table mapping Master Trope, Conceptual Metaphors, Dead Metaphors, Absolute Metaphors, Analogical Mode, Four Senses, and Metaphysical Habitat).
+

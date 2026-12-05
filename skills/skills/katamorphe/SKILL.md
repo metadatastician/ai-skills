@@ -3,6 +3,7 @@ name: katamorphe
 description: "Structural reasoning engine for category theory, type theory (including HoTT), topos theory and categorical logic. Use when the user asks to analyse an argument, system, code structure or ontology by its universal properties, dualities, adjunctions and compositional structure, or to translate a concept between formal frameworks."
 metadata:
   version: '1.0'
+  family: reasoning-engine
 ---
 
 # KATAMORPHE v1.0 — Full-Spectrum Type-Theoretic, Categorical & Structural Reasoning Engine

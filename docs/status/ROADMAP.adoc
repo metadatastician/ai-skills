@@ -11,8 +11,9 @@ Waiting time (CI runs, owner review, key rotation) is not in the sizes.
 == Current status
 
 * Phase: incubating. Maturity: experimental.
-* Nine skills exist. One (`seam-architect`) is built from data and checked.
-  Eight are hand-written `SKILL.md` files that no tool checks.
+* Nine skills exist. Three (`seam-architect`, `katamorphe`, `tropos`) are built
+  from data and checked. The rest are hand-written `SKILL.md` files that no
+  tool checks.
 * Two experiments are recorded, each with a single run: `katamorphe`
   (ceiling, all arms correct) and `nextgen-accessibility-team` (null, PR #12).
 * The skills tools run from Just recipes (`skills-build`, `skills-check`, `skills-test`, on `just test`) and from the `skills / build-check-test` workflow (PR #16).
@@ -82,8 +83,8 @@ Doctrine 8: unwired is not done.
 | # | Item | Size
 
 | 2.1 | *Done* (PR #28). Generalise `import-seam.mjs` into an importer for any hand-written `SKILL.md`, with tests. | M
-| 2.2 | Convert the hand-written skills (nine, counting deal-craft as one) to `data/<name>/`: hermaneut, katamorphe, master-detective, deal-craft (the router; master-negotiator and sales-expert are now its `references/negotiator.md` and `references/sales-expert.md`), nextgen-accessibility-team (with its `agents/` and `references/`), proof-craft, tropos, origami-designer, trope-voker. One PR per skill, each proving the rendered output is byte-identical to the original. | L
-| 2.3 | Family rules for every family the nine skills use, kept public where possible and in the private overlay where they are owner-particular. | M
+| 2.2 | *Partly done* (set A: `katamorphe` and `tropos`, with the `reasoning-engine` family; their `SKILL.md` gains one frontmatter line, `metadata.family`, and is otherwise byte-identical). Convert the hand-written skills (nine, counting deal-craft as one) to `data/<name>/`: hermaneut, katamorphe, master-detective, deal-craft (the router; master-negotiator and sales-expert are now its `references/negotiator.md` and `references/sales-expert.md`), nextgen-accessibility-team (with its `agents/` and `references/`), proof-craft, tropos, origami-designer, trope-voker. One PR per skill, each proving the rendered output is byte-identical to the original. | L
+| 2.3 | *Partly done* (`reasoning-engine`, public, in `check.mjs` and `Family.idr`; the other families are not decided). Family rules for every family the nine skills use, kept public where possible and in the private overlay where they are owner-particular. | M
 | 2.4 | Source-coverage check for each skill whose source text is in the overlay. Where no source exists, `check.mjs` reports NOT RUN, never a pass. | M
 |===
 
