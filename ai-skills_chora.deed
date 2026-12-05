@@ -369,9 +369,9 @@
     (identity
       :project "AI Skills"
       ; language | library | service | tool
-      :kind "UNASSIGNED"
+      :kind "library"
       :one-sentence "A public library of reusable agent skills, independent of any one estate, with tooling to verify each skill against its source."
-      :domain "UNASSIGNED")
+      :domain "agent skills: authoring as data, verification and sealed experimental evidence")
     (semantic-authority
       :policy "canonical"
       :owns (
@@ -570,7 +570,7 @@
         ; What makes this project special. Agents should DEEPEN this, not broaden it.
         ; Customise this per project — the template default is generic.
         (unique-strength
-          :description "UNASSIGNED"
+          :description "Every skill is data that tools build and check, and every skill carries sealed, blind A/B evidence reported as found."
           :deepen-not-broaden #t)
         ; ============================================================================
         ; DIVERGENT INVARIANTS
