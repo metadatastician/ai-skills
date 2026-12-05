@@ -14,7 +14,7 @@ Waiting time (CI runs, owner review, key rotation) is not in the sizes.
 * Nine skills exist. One (`seam-architect`) is built from data and checked.
   Eight are hand-written `SKILL.md` files that no tool checks.
 * Two experiments are recorded, each with a single run: `katamorphe`
-  (ceiling, all arms correct) and `nextgen-accessibility-team` (null).
+  (ceiling, all arms correct) and `nextgen-accessibility-team` (null, PR #12).
 * The skills tools run from Just recipes (`skills-build`, `skills-check`, `skills-test`, on `just test`) and from the `skills / build-check-test` workflow (PR #16).
 * `main` (`60f387a`) has no failing checks. CodeQL default setup is off.
 * The Idris2 proof lane runs on every PR and `main` push (PRs #32, #34).
@@ -55,7 +55,7 @@ Doctrine 1: holes before anything else.
 | 0.3 | *Done* (PR #30). Licence notices for the bench fixtures: `.json.license` sidecars and a copyright line on the fixtures README. | S | owner, by hand
 | 0.4 | *Done* (PR #27). Shorten the 83-character line in `benches/fixtures/ijson-jcs/README.adoc`. | S | key
 | 0.5 | *Partly done* (PR #27: `benches/README.adoc` written; the baseline is not re-cut because CI discards each run's JSON, so ten `main` runs cannot be fetched). Re-cut `benches/baseline.json` with `compute-bench-baseline.sh` from 10 or more `main` CI runs. Write `benches/README.adoc`, which the baseline and the gate both cite but which does not exist. | S | CI runs, key
-| 0.6 | Report the `ijson_jcs` bench fix upstream to the RSR template as a needed fix. No edits to other repos. | S | owner
+| 0.6 | Report the `ijson_jcs` bench fix (PR #13, here) upstream to the RSR template as a needed fix. No edits to other repos. | S | owner
 |===
 
 == Phase 1: wire what exists (must do)
@@ -68,8 +68,8 @@ Doctrine 8: unwired is not done.
 
 | 1.1 | *Done* (PR #16, `1da5d40`). Just recipes: `skills-build`, `skills-check`, `skills-test` (the `skills/tools/test` suite under Bun). Put them on `just test`. | S
 | 1.2 | *Done* (PR #16, `1da5d40`; the context `skills / build-check-test` is in the producer map, but the org rulesets do not require it yet). A required CI check that runs those recipes. Add it to the required-contexts list so the squabble gate enforces it. | S
-| 1.3 | *Done* (PR #21, `406ac3e`; `:kind`, `:domain` and `unique-strength` filled by the roadmap-refresh PR for owner review; `rsr-profile :capabilities` is still empty). Fill the deed's UNASSIGNED fields (`IS`, `:purpose`, `:position-type`, `:pipeline-position`, `:chain`) from the scope decisions, for owner review. | S
-| 1.4 | *In progress* (chora-registry#130, handled by a delegated session). Register the repo with chora-registry. The deed history says "not yet registered". | S
+| 1.3 | *Done* (PR #21, `406ac3e`; `:kind`, `:domain` and `unique-strength` proposed in PR #38 for owner review; `rsr-profile :capabilities` is still empty). Fill the deed's UNASSIGNED fields (`IS`, `:purpose`, `:position-type`, `:pipeline-position`, `:chain`) from the scope decisions, for owner review. | S
+| 1.4 | *Done* (hyperpolymath/chora-registry PR #130, `190055d`; `:owner metadatastician` and clade `ax`, both owner-ruled; the registry's never-removed check did not run, `GV_BASE_REPOS_JSON` unset). Register the repo with chora-registry. The deed history said "not yet registered"; it now has a later entry recording the registration. | S
 | 1.5 | *Done* (PR #27). Replace the template `README.adoc` with a real one. Remove the template admonition and the three `{{...}}` placeholders. | S
 | 1.6 | *Partly done* (PR #27: Node mention fixed, skill list updated; the AsciiDoc decision is open with the owner). Bring `skills/README.md` in line: it says `proof-craft` is unchecked, and it lists Node 22 as an option although the anchor forbids Node. Decide whether the file becomes AsciiDoc like the rest of `docs/`. | S
 | 1.7 | *Partly done* (PR #27: `test-smoke` wired to `skills-check`; `build-release` waits for 7.2 and `readiness` for 5.5, both still fail loudly). Fill or honestly mark the stub recipes (`build-release`, `test-smoke`, `readiness`) that now fail loudly with "not wired yet". | M
@@ -185,7 +185,6 @@ licence edits, deed review, every experiment result, and every merge.
 == Next actions
 
 . Owner: review and merge the roadmap-refresh PR, including the deed values.
-. Delegated: chora-registry#130 (1.4) and the nextgen-accessibility
-  repeat (5.3). Each reports to the hub.
+. Delegated: the nextgen-accessibility repeat (5.3). It reports to the hub.
 . Owner: decide whether `skills/README.md` becomes AsciiDoc (1.6).
 . Next agent work: 2.2 (one PR per skill), then 2.3 and 2.4.
