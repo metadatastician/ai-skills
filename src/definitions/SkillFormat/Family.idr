@@ -36,13 +36,15 @@ public export
 FamilyTable : Type
 FamilyTable = List (FamilyName, List Kind)
 
-||| The table check.mjs hard-codes at 8de8030 (FAMILY_KINDS). Its one
-||| family, `seam`, is the family of seam-architect. It is a known example,
-||| not a decision about which families exist.
+||| The table check.mjs hard-codes (FAMILY_KINDS). `seam` is the family of
+||| seam-architect; `reasoning-engine` is the family of katamorphe and
+||| tropos. They are known examples, not a decision about which families
+||| exist.
 public export
 builtinFamilies : FamilyTable
 builtinFamilies =
-  [ ("seam", ["modes", "mandate", "lenses-intro", "lens", "workflows", "outputs", "interaction"]) ]
+  [ ("seam", ["modes", "mandate", "lenses-intro", "lens", "workflows", "outputs", "interaction"])
+  , ("reasoning-engine", ["mandate", "foundations", "protocol", "outputs", "output-part"]) ]
 
 ||| The table after reading an overlay's families.json. check.mjs builds
 ||| `{ ...FAMILY_KINDS, ...extra }`, so an overlay entry replaces a built-in

@@ -20,7 +20,10 @@ import { fileURLToPath } from "node:url";
 import { DEFAULT_ROOT, build, loadSkill, manifestText, parseArgs, resolveOverlay, skillDirs } from "./build.mjs";
 import { scalar } from "./skillmd.mjs";
 
-const FAMILY_KINDS = { seam:["modes", "mandate", "lenses-intro", "lens", "workflows", "outputs", "interaction"] };
+const FAMILY_KINDS = {
+  seam:["modes", "mandate", "lenses-intro", "lens", "workflows", "outputs", "interaction"],
+  "reasoning-engine":["mandate", "foundations", "protocol", "outputs", "output-part"],
+};
 const SKIP_SOURCE_LINES = new Set(["Instructions", "See less"]);
 const ALLOWED_KEYS = new Set(["name", "description", "license", "compatibility", "metadata", "allowed-tools"]);
 // Optional third-party cross-check: pass --agentskills PATH (the `agentskills` executable) to enable it. It is a

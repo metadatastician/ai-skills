@@ -3,6 +3,7 @@ name: tropos
 description: "Figural and tropological reasoning engine for metaphor, analogy, metonymy and the rhetorical structure of philosophical and metaphysical thought. Use when the user asks to analyse the figures, tropes and analogical structure underlying a text, concept or argument, or to trace a metaphysical idea through its historical figural forms."
 metadata:
   version: '1.0'
+  family: reasoning-engine
 ---
 
 # TROPOS v1.0 — Full-Spectrum Tropological, Figural & Metaphysical Reasoning Engine

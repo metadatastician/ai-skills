@@ -2,7 +2,7 @@
 
 Portable Agent Skills (`<name>/SKILL.md` plus reference files), built from data.
 
-- `skills/` — the skills. `seam-architect` is generated from `data/`. The other nine are written by hand as finished `SKILL.md` files (`deal-craft`, `hermaneut`, `katamorphe`, `master-detective`, `nextgen-accessibility-team`, `origami-designer`, `proof-craft`, `trope-voker`, `tropos`) and are not yet covered by `tools/check.mjs`; converting them to data is roadmap Phase 2. Format is checked natively by `tools/check.mjs`; pass `--agentskills PATH` to `tools/check.mjs` to also cross-check with the third-party `agentskills validate`.
+- `skills/` — the skills. `seam-architect`, `katamorphe` and `tropos` are generated from `data/` and checked by `tools/check.mjs` (`katamorphe` and `tropos` belong to the `reasoning-engine` family, which requires the section kinds `mandate`, `foundations`, `protocol`, `outputs` and `output-part`). The others are written by hand as finished `SKILL.md` files (`deal-craft`, `hermaneut`, `master-detective`, `nextgen-accessibility-team`, `origami-designer`, `proof-craft`, `trope-voker`) and are not yet covered by `tools/check.mjs`; converting them to data is roadmap Phase 2. Format is checked natively by `tools/check.mjs`; pass `--agentskills PATH` to `tools/check.mjs` to also cross-check with the third-party `agentskills validate`.
 - `data/` — the source of truth for each skill (below).
 - `originals/` — source texts that are kept unedited. Nothing under `originals/` is ever edited.
 - `experiments/` — recorded experiments, each with its protocol, answers and results.

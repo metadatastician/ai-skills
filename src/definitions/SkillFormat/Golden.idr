@@ -35,6 +35,12 @@ public export
 text4 : String
 text4 = "Analyzes architecture seams."
 public export
+text5 : String
+text5 = "Reasoning Demo"
+public export
+text6 : String
+text6 = "Reasoning engine used only as a golden-set stub. Use when checking the reasoning-engine family rule."
+public export
 sec0 : Section
 sec0 = MkSection "x" "X" "glossary" Core Nothing Nothing "sub/x.md"
 public export
@@ -114,10 +120,25 @@ sec25 : Section
 sec25 = MkSection "x" "X" "my-new-kind" (Ref "references/x.md") (Just "when needed") Nothing "x.md"
 public export
 sec26 : Section
-sec26 = MkSection "x" "X" "glossary" (Ref "SKILL.md") (Just "when needed") Nothing "x.md"
+sec26 = MkSection "mandate" "SYSTEM IDENTITY & CORE MANDATE" "mandate" Core Nothing Nothing "section-1.md"
 public export
 sec27 : Section
-sec27 = MkSection "x" "X" "glossary" (Ref "./SKILL.md") (Just "when needed") Nothing "x.md"
+sec27 = MkSection "foundations" "I. THEORETICAL FOUNDATIONS" "foundations" Core Nothing Nothing "section-1.md"
+public export
+sec28 : Section
+sec28 = MkSection "protocol" "II. MULTI-PASS ANALYSIS PROTOCOL" "protocol" Core Nothing Nothing "section-1.md"
+public export
+sec29 : Section
+sec29 = MkSection "outputs" "III. OUTPUT ARCHITECTURE" "outputs" Core Nothing Nothing "section-1.md"
+public export
+sec30 : Section
+sec30 = MkSection "part-1" "I. First output part" "output-part" Core Nothing Nothing "section-1.md"
+public export
+sec31 : Section
+sec31 = MkSection "x" "X" "glossary" (Ref "SKILL.md") (Just "when needed") Nothing "x.md"
+public export
+sec32 : Section
+sec32 = MkSection "x" "X" "glossary" (Ref "./SKILL.md") (Just "when needed") Nothing "x.md"
 
 ||| bad-body: a body that is not a plain .md file name (Examples.badBodyRejected)
 public export
@@ -275,6 +296,32 @@ export
 overlayRuleVerdict : checkOk Frontmatter.asciiClass (withOverlay [("seam", ["checklist"])] Family.builtinFamilies) Golden.overlayRule = False
 overlayRuleVerdict = Refl
 
+||| reasoning-engine: a reasoning-engine skill with every required kind (the family of katamorphe and tropos)
+public export
+reasoningEngine : Manifest
+reasoningEngine =
+  MkManifest "reasoning-demo" "reasoning-engine" "1.0" text5 Nothing text6 Nothing
+  [sec26, sec27, sec28, sec29, sec30]
+export
+reasoningEngineFails : failingRules Frontmatter.asciiClass Family.builtinFamilies Golden.reasoningEngine = []
+reasoningEngineFails = Refl
+export
+reasoningEngineVerdict : checkOk Frontmatter.asciiClass Family.builtinFamilies Golden.reasoningEngine = True
+reasoningEngineVerdict = Refl
+
+||| reasoning-engine-no-protocol: the reasoning-engine family requires a protocol section
+public export
+reasoningEngineNoProtocol : Manifest
+reasoningEngineNoProtocol =
+  MkManifest "reasoning-demo" "reasoning-engine" "1.0" text5 Nothing text6 Nothing
+  [sec26, sec27, sec29, sec30]
+export
+reasoningEngineNoProtocolFails : failingRules Frontmatter.asciiClass Family.builtinFamilies Golden.reasoningEngineNoProtocol = ["familyOk"]
+reasoningEngineNoProtocolFails = Refl
+export
+reasoningEngineNoProtocolVerdict : checkOk Frontmatter.asciiClass Family.builtinFamilies Golden.reasoningEngineNoProtocol = False
+reasoningEngineNoProtocolVerdict = Refl
+
 ||| seam-architect: the seam-architect manifest (a copy of skills/data/seam-architect/manifest.json; Examples.seamArchitect)
 public export
 seamArchitect : Manifest
@@ -293,7 +340,7 @@ public export
 skillMdPlace : Manifest
 skillMdPlace =
   MkManifest "seam-architect" "seam" "2.0" text0 (Just text1) text2 (Just text3)
-  [sec26, sec1, sec2, sec3, sec4, sec5, sec6, sec7, sec8, sec9, sec10, sec11, sec12, sec13, sec14, sec15, sec16, sec17, sec18]
+  [sec31, sec1, sec2, sec3, sec4, sec5, sec6, sec7, sec8, sec9, sec10, sec11, sec12, sec13, sec14, sec15, sec16, sec17, sec18]
 export
 skillMdPlaceFails : failingRules Frontmatter.asciiClass Family.builtinFamilies Golden.skillMdPlace = ["noSkillMdPlace"]
 skillMdPlaceFails = Refl
@@ -306,7 +353,7 @@ public export
 skillMdPlaceDotted : Manifest
 skillMdPlaceDotted =
   MkManifest "seam-architect" "seam" "2.0" text0 (Just text1) text2 (Just text3)
-  [sec27, sec1, sec2, sec3, sec4, sec5, sec6, sec7, sec8, sec9, sec10, sec11, sec12, sec13, sec14, sec15, sec16, sec17, sec18]
+  [sec32, sec1, sec2, sec3, sec4, sec5, sec6, sec7, sec8, sec9, sec10, sec11, sec12, sec13, sec14, sec15, sec16, sec17, sec18]
 export
 skillMdPlaceDottedFails : failingRules Frontmatter.asciiClass Family.builtinFamilies Golden.skillMdPlaceDotted = ["noSkillMdPlace"]
 skillMdPlaceDottedFails = Refl
