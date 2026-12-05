@@ -5,8 +5,8 @@ any case is run. Owner choices by selector: in session_0136P7ZpW7GVpAPcSKZzYx9i
 (inherited unchanged from the 2026-11-21 protocol: team of a lead and four
 reviewers; eight hard cases and one control; win, null and loss bands;
 baseline with a self-review pass), and in the ai-skills parent session
-(session_0136P7Zmgm9XsfHF9R2MoLie), roadmap item 5.3: run the repeat. One choice
-is still open at drafting; see "Open until the owner answers". Nothing below changes after the first
+(session_0136P7Zmgm9XsfHF9R2MoLie), roadmap item 5.3: run the repeat. All
+choices are listed under "Choices made by the owner". Nothing below changes after the first
 run. Any deviation is reported in RESULTS as a deviation.
 
 ## Relation to the first run
@@ -25,11 +25,11 @@ ways, all stated here and none hidden:
    `skills/skills/nextgen-accessibility-team/agents/` (`tools: Read`, plus the
    "Stay in scope" paragraph), not the `.claude/agents/` copies of the first
    run. The hashes are pinned in `SEAL.sha256`. The lead now sees quoted,
-   neutralised reviewer text, and each case file is Base64-encoded inside named UNTRUSTED FILE markers, and
-   the arm must decode it before reviewing (as in the current `material.mjs`).
-   A model with no tools must decode it unaided; the first run saw plain
-   fenced text. This is a real validity risk (decoding errors could lower
-   either arm), it hits both arms equally, and it is reported as a limit.
+   neutralised reviewer text, and each case file sits as plain text in a longer fence between named
+   BEGIN and END UNTRUSTED FILE markers with its byte count. Owner decision
+   (relayed by the hub, 2026-12-05): no Base64; the arms read the case text as
+   the first run's arms did, so `material.mjs` differs from the version
+   hardened after v0.1 only in dropping the encoding.
 3. **Paths.** The harness derives its paths from its own location and takes
    the scratch folder as an argument. The first run's harness hard-coded
    `/home/user/ai-skills`.
@@ -176,14 +176,9 @@ re-extracted.
 - No-tool starts cannot be enforced by code (see Arms).
 - The lead sees quoted reviewer text in this run, unlike the first run.
 - The first run's models are unrecorded.
-- Base64-encoded case files must be decoded unaided by no-tool agents.
 
-## Open until the owner answers
+## Choices made by the owner
 
-- Whether to keep Base64 encoding of case files (as in the current harness,
-  sealed here) or revert to plain fenced text. Unanswered at drafting; the
-  default is to keep it, reported as a limit. Changing it changes
-  `harness/material.mjs` and its hash before the seal.
-
-Decided by the owner (via the hub): API runner script for no tools; models as
-in the table; the recall matcher runs.
+Nothing is open. Decided by the owner (via the hub): API runner script for no
+tools; models as in the Models table; the recall matcher runs; case files as
+plain fenced text, not Base64.

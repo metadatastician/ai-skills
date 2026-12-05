@@ -31,7 +31,7 @@ e6f12de4ddfe252c58af352618432e5c66f8636cfd5c5585e5257eb905a00ae2  skills/experim
 57027aa2db01a05cb7becf6a1852ecd628ec0ab4b6402dfeed3f407de7d2a996  skills/experiments/2026-12-05-nextgen-accessibility-ab-v02/cases/c9/BRIEF.md
 d98bd01695b8ec5f92b19cd55c794ae8b16d31c023401a8fa196f3661a268fea  skills/experiments/2026-12-05-nextgen-accessibility-ab-v02/cases/c9/signup.html
 3b9f531ec78414f4904e30e97f9f04450f2f1e035bc64e140c2caaff9e829e68  skills/experiments/2026-12-05-nextgen-accessibility-ab-v02/harness/build.mjs
-1744f04620da9b8e604e7fad024ad562d59de255d1e48e2328ca4bdf87a43e89  skills/experiments/2026-12-05-nextgen-accessibility-ab-v02/harness/material.mjs
+8d40f5df651d64031de49f81652b94da5fbc70460db278bdcea27caa5bb6778b  skills/experiments/2026-12-05-nextgen-accessibility-ab-v02/harness/material.mjs
 daea463e15c723727006850d11ab5c616e6aa25645a9f7232244fe152ea797f5  skills/experiments/2026-12-05-nextgen-accessibility-ab-v02/harness/recall.mjs
 b5d5020aaf9e0c62e7eecd53e994976e51ee85c7ee33f0a1259c867fc6390501  skills/experiments/2026-12-05-nextgen-accessibility-ab-v02/harness/run-api.mjs
 ac198bfd973e77a76ba2bb5be92b47271538c31a9a2fa99368543df35d84c8fc  skills/experiments/2026-12-05-nextgen-accessibility-ab-v02/harness/run-api.test.mjs
@@ -40,7 +40,7 @@ a82ef66f12fcbe8fe442a08d8555fb6008276d280759b17c97790dca2083c6ec  skills/experim
 b6661eae1a0795b170e27eb9a165ebfa4e81e401459bdab7bc8127f839cb30b7  skills/experiments/2026-12-05-nextgen-accessibility-ab-v02/prompts/baseline-brief.md
 f4e5b6a519eafb924c4ee2bffc751b6a3cab45e09d2c0a4eaa447de1b15887cb  skills/experiments/2026-12-05-nextgen-accessibility-ab-v02/prompts/extractor.md
 9e814fed4f4e6c0d8239922bb2815c60553c64f942c46f6e2ecea2f683344b95  skills/experiments/2026-12-05-nextgen-accessibility-ab-v02/prompts/judge.md
-75bf880e9320a3343f08c2701a034a65a629bfae9e20979db362e36289cbfaca  skills/experiments/2026-12-05-nextgen-accessibility-ab-v02/protocol.md
+4933d68fc7d6e3aa98504b2bcb9e3d25d673255f47ddbb0818e260337a850c35  skills/experiments/2026-12-05-nextgen-accessibility-ab-v02/protocol.md
 a8f5ae6145b53eb33c4cd076b2562e44692d2b78f73f46789bebcdb4a830e278  skills/experiments/2026-12-05-nextgen-accessibility-ab-v02/runs/blinding.json
 78b1f806200f2e1ab596cff20a11e31e21d826804dbddf0042aa7f58965682b0  skills/experiments/2026-12-05-nextgen-accessibility-ab-v02/score.mjs
 7b9129e11368f0e6d5c84d5e6b3d7fcbe2afc994dc169829b2df7e868ab7652e  skills/experiments/2026-12-05-nextgen-accessibility-ab-v02/score.test.mjs
