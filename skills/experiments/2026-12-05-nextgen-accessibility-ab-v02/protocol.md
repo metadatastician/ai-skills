@@ -5,9 +5,8 @@ any case is run. Owner choices by selector: in session_0136P7ZpW7GVpAPcSKZzYx9i
 (inherited unchanged from the 2026-11-21 protocol: team of a lead and four
 reviewers; eight hard cases and one control; win, null and loss bands;
 baseline with a self-review pass), and in the ai-skills parent session
-(session_0136P7Zmgm9XsfHF9R2MoLie), roadmap item 5.3: run the repeat. Choices
-still open at drafting, to be filled by the owner before the merge, are listed
-under "Open until the owner answers". Nothing below changes after the first
+(session_0136P7Zmgm9XsfHF9R2MoLie), roadmap item 5.3: run the repeat. One choice
+is still open at drafting; see "Open until the owner answers". Nothing below changes after the first
 run. Any deviation is reported in RESULTS as a deviation.
 
 ## Relation to the first run
@@ -66,10 +65,15 @@ expert review misses, more than the reverse?
   The arm text and the output rule therefore disagree slightly (the paragraph
   says "Read only the theory file"; the rule says no files). This is a known
   limit, kept because the agent files are sealed as they ship.
-- The tool-using agent files cannot be started tool-less by code. The run log
-  (`runs/run-log.md`) records, for each agent, exactly how it was started.
-  RESULTS states whether every start was tool-less. A start with tools is a
-  reported deviation, never silent.
+- Tool-less is enforced in code. Every agent is started by
+  `harness/run-api.mjs`, which calls the model API directly with a request body
+  that has no `tools` and no `tool_choice` field (asserted before sending,
+  tested in `harness/run-api.test.mjs`) and refuses any reply holding a tool
+  call. No agent is started through a tool-bearing runner. `runs/run-log.md`
+  records per pass the model asked and served, request id, endpoint and request
+  fields. Owner choice (relayed by the hub): an API runner script. The key
+  comes from the environment only, never a file or argument. A refused or
+  truncated reply is a loud failure with no retry, reported as a deviation.
 
 ## Models
 
@@ -80,10 +84,17 @@ tier, the same tier for both arms:
 
 | Role | Model |
 |---|---|
-| Arms (reviewers, lead, baseline p1 and p2) | OPEN: see "Open until the owner answers" |
-| Extractor | OPEN |
-| Judges (two) | OPEN |
-| Recall matcher (secondary) | OPEN |
+| Arms (reviewers, lead, baseline p1 and p2) | `claude-opus-5-5` |
+| Judges (two) | `claude-opus-5-5` |
+| Extractor | `claude-haiku-5-5` |
+| Recall matcher (secondary) | `claude-haiku-5-5` |
+
+Owner choice, relayed by the hub: top tier for arms and judges, smallest tier
+for extractor and matcher; the same model serves both arms. Settings fixed in
+`run-api.mjs`: effort `medium` (set explicitly), `max_tokens` 16000, no
+thinking field (thinking is on by default and cannot be disabled on these
+models), no fallback model, so a refusal is a failure, never a silent switch.
+The v0.1 models are unrecorded, so comparison with v0.1 is by tier only.
 
 The model that actually served each pass is recorded in `runs/run-log.md`.
 
@@ -169,12 +180,10 @@ re-extracted.
 
 ## Open until the owner answers
 
-1. The model tier for each role (table above), the same for both arms.
-2. How tool-less agents are started (a runner that calls the model with no
-   tools, or a declared deviation). The protocol must not be merged with this
-   open.
-3. Whether the recall matcher runs.
-4. Whether to keep Base64 encoding of case files (as in the current harness,
-   sealed here) or to revert to plain fenced text. Keeping it is the
-   recorded default; changing it changes `material.mjs` and its hash before
-   the seal.
+- Whether to keep Base64 encoding of case files (as in the current harness,
+  sealed here) or revert to plain fenced text. Unanswered at drafting; the
+  default is to keep it, reported as a limit. Changing it changes
+  `harness/material.mjs` and its hash before the seal.
+
+Decided by the owner (via the hub): API runner script for no tools; models as
+in the table; the recall matcher runs.
