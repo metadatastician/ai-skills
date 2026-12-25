@@ -1,6 +1,6 @@
 ---
 name: trope-voker
-description: Trope-oriented thinking, capture, classification, transformation, and particularity analysis. Use this skill whenever the user asks to encode, voke, particularise, classify, compare, transform, check, or database/store a trope; mentions Haec, trope-checker, trope-particularity, Vocarium, Hermeneia, voking, imminence queries, semantic appearances, surface-to-core meaning, residues, use-model floors, or wants a language for talking about tropes. This skill turns fuzzy conceptual material into disciplined trope records, Haec-like transformations, Trope IR sketches, Vocarium entries, Hermeneia query needs, and trope-theory-grounded explanations.
+description: Trope-oriented capture, classification, transformation and particularity analysis of one situated property-instance (this quality, this bearer, this context, this record). Use when the user asks to encode, voke, particularise, classify, compare, transform, check or store a trope, or mentions Haec, Trope IR, trope-checker, trope-particularity, Vocarium, Hermeneia, voking, imminence queries, semantic appearances, surface-to-core meaning, residues or use-model floors. Not for lists of story cliches or plain synonym requests with no particularity question. Use tropos instead for figures of speech, metaphor or metaphysical analogy; hermaneut for a critical reading of a whole text; katamorphe for category- or type-theoretic structure; proof-craft to verify a proof.
 ---
 
 # Trope Voker
@@ -23,6 +23,8 @@ Keep three senses of trope distinct:
 - **trope-the-valuation**: a bottleneck/path grade by analogy, useful for repair priorities but not the object itself.
 
 When the user says “trope” ambiguously, infer the intended sense from the task, then state the sense briefly if it matters.
+
+Terms, project map and verdicts are expanded in `references/framework.md`; worked captures (word substitution, surface-to-core code, literary reading, database requirement) are in `references/examples.md`. Read the matching example before producing a card or transformation report for the first time.
 
 ## Core object model
 
@@ -68,6 +70,8 @@ Use these operations consistently:
 | `compose` | a trope passes through multiple transformations |
 | `promote` | a trope record becomes evidence, proof trace, audit support, or database warrant |
 
+`resemble`, `conflict`, `compose` and `promote` have no fixed grade: derive it from the case. For the others the grade follows from the definition: `preserve` = all fields Present, bond Intact, merge Single; `project[S]` = fields in S Present, the rest Dropped; `collapse[P]` = quality Predicated(P); `detach` = bond Severed; `attenuate[δ]` = the degraded field Attenuated(δ); `fuse[τ]` = merge Fused(τ).
+
 Treat `conflated` as a fault or warning state: an unlabelled merge of particulars. Prefer “fuse with provenance” over “merge”.
 
 ## Loss-shape vocabulary
@@ -111,7 +115,7 @@ Use for conceptual, literary, UI, social, or design analysis.
 
 ### B. Capture card
 
-Use when the user wants a database-ready entry or reusable object.
+Use when the user wants a database-ready entry or reusable object. If a shell is available, `bun scripts/trope_card.mjs "label" [--out card.json]` (path relative to this skill; Node 22 also works) emits an empty JSON card to fill. The YAML below and the JSON card carry the same fields.
 
 ```yaml
 trope_id:
@@ -151,7 +155,7 @@ Use when the user asks what happens under rewriting, translation, lowering, syno
 
 ### D. Haec / Trope IR sketch
 
-Use when the user asks for formalization, implementation, or checker-facing output. Keep it small and explicitly mark front-end claims.
+Use when the user asks for formalization, implementation, or checker-facing output. Keep it small and explicitly mark front-end claims. This skill ships no Haec parser, Trope IR schema or checker: label these as sketches, never as checked output. The "O2 obligation" is the separate duty to show that the front end lowered the source faithfully (`references/framework.md`, Firewalls).
 
 ```haec
 let source = trope { quality = "...", bearer = "...", context = "...", record = "..." }
@@ -208,6 +212,16 @@ voke:
     primary:
     tie_breakers: []
 ```
+
+## Check before returning
+
+- The bearer is a concrete occurrence, not a category.
+- All four fields are filled, or marked unknown; unknown provenance is written as unknown, never invented.
+- Every lost field is named in the grade.
+- A `p-sufficient` or `p-insufficient` verdict has a stated use-model floor to compare against, and every field and bond/merge value is compared with it. No floor means `exploratory`.
+- Nothing claims that trope-checker, Vocarium or Hermeneia ran unless a tool call in this session ran it.
+
+Stop when the artifact answers the question; do not add further cards or formalism unasked. If no bearer or use can be identified, ask one question for it rather than inventing one, or return an `exploratory` reading labelled as such.
 
 ## Guardrails against bad trope talk
 

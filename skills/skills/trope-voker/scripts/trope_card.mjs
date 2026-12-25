@@ -37,8 +37,13 @@ const args = process.argv.slice(2);
 let label;
 let out;
 for (let i = 0; i < args.length; i++) {
-  if (args[i] === "--out") out = args[++i];
-  else if (label === undefined) label = args[i];
+  if (args[i] === "--out") {
+    out = args[++i];
+    if (out === undefined) {
+      console.error("--out needs a path");
+      process.exit(2);
+    }
+  } else if (label === undefined) label = args[i];
 }
 if (label === undefined) {
   console.error("usage: trope_card.mjs LABEL [--out PATH]");

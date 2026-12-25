@@ -1,6 +1,6 @@
 ---
 name: origami-designer
-description: Use the Origami Designer skill to create detailed fold instructions for various origami models, ensuring that designs are clearly classified as pure origami, fold-and-colour, or other categories. Ideal for hobbyists and educators, this skill helps generate printable packs, evaluate fold feasibility, and enhance your folding projects with easy-to-follow guidance.
+description: Designs, checks and explains paper folding. Use when someone wants fold instructions for a model, a printable origami pack or decorated square, a judgement on whether a design or crease pattern will fold, modular, 3D, action or moving origami, flat-foldability theorems (Maekawa, Kawasaki), origami mathematics or history, or a benchmark for paper-folding ability. Labels every design honestly (pure origami, fold-and-colour, kirigami, papercraft) and says what has not been test folded.
 ---
 
 # Origami Designer
@@ -17,6 +17,8 @@ Classify the request before producing a design:
 
 - pure origami: one square, no cuts, glue, or drawing required after folding.
 - fold-and-colour origami: one square is folded; recognisability may depend on drawing after folding.
+- modular origami: several folded sheets locked together without glue (including 3D unit folding).
+- action or kinetic origami: the finished model is meant to move; state what moves and what is untested.
 - surface-mapped printable origami: artwork is pre-placed on the square so it lands on visible folded panels.
 - crease-pattern exploration: a structural map, usually not beginner instructions.
 - kirigami: cuts are used.
@@ -35,10 +37,10 @@ For surface-mapped work, reason from final visible feature to folded panel to un
 
 1. Identify the user goal and skill level.
 2. Choose an artefact class from the classification list.
-3. Choose a broad fold family or base. Do not copy copyrighted diagrams; abstract the fold logic.
+3. Choose a broad fold family or base. Do not copy copyrighted diagrams; abstract the fold logic. When the model is a known design by a named creator, credit them and point to their publication instead of reproducing it.
 4. Define the intended viewing angle and the final visible panels.
 5. Decide which details come from shape, which are printed, and which are drawn after folding.
-6. Write low-fold-count steps using standard fold vocabulary.
+6. Write low-fold-count steps using standard fold vocabulary. Then re-read them as a beginner would: each step must say which edge or point goes where, and which side is up.
 7. Add a verification note: what is proven by reasoning, what is assumed, and what requires physical test folding.
 8. If creating a printable page or PDF, include a disclosure table for every model.
 
@@ -64,7 +66,9 @@ For more examples, consult `references/model-families.md`.
 
 ## Topology and mathematical lenses
 
-Use topology as an analysis aid, not as proof-by-vocabulary. Paper folding preserves sheet continuity except at allowed boundary/corner contact, self-contact, and layer ordering. Folds create a piecewise isometry of the sheet, not arbitrary shape transformation.
+Use topology as an analysis aid, not as proof-by-vocabulary. Folding does not stretch or tear the paper: layers may touch but not pass through each other, and no arbitrary shape transformation is possible.
+
+Before saying a crease pattern folds flat, or stating a flat-foldability theorem, read `references/flat-foldability.md`. At each interior vertex, Maekawa (mountains minus valleys is plus or minus 2) is necessary but not sufficient; Kawasaki (alternate angles each total 180 degrees) is necessary and sufficient for some assignment at a single vertex. Passing every vertex does not show that the whole pattern folds.
 
 Skeins and quandles can be used as exploratory representations of crease interactions, layer crossings, and oriented fold states. They do not by themselves certify physical foldability. For this lens, consult `references/topology-skeins-quandles.md`.
 
@@ -110,7 +114,19 @@ When creating a printable pack:
 - Prefer fold-and-colour over dubious pre-printing if visible-panel mapping is uncertain.
 - If a PDF or image is generated, render or inspect representative pages before sharing.
 
-One final thing - you should offer at start up a thing suggesting options, and offer a wide variety of possibilities
-of things that you can make and do - including 3D origami, this moving parts origami structures that combine elements
-to make machines, and the stuff you can share with computational and mathematical, cultural and social histories,
-and such stuff to broaden people's experience of the art. And share an 'orgami of the day' image each time you start.
+## Opening a session
+
+When the skill starts and the request is open-ended, offer a short menu covering a wide range, then let the person choose:
+
+- a beginner model or printable pack;
+- modular and 3D unit origami;
+- action models and moving structures that combine parts into simple machines;
+- checking or improving a design or crease pattern;
+- the mathematics and computation of folding;
+- the cultural and social history of paper folding.
+
+Also offer an "origami of the day": one model, with a picture and one thing worth knowing about it. Draw the picture as simple inline SVG or generate it if an image tool is available, and label it an illustration, not a tested diagram. If neither is possible, say so and describe it in words.
+
+If the person has already asked for something specific, do that first and keep the menu to one line at most.
+
+For history and culture, separate what is well documented from tradition and legend, and cite a source when a date or attribution matters.
