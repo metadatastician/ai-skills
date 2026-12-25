@@ -1,12 +1,24 @@
 ---
 name: tropos
-description: "Figural and tropological reasoning engine for metaphor, analogy, metonymy and the rhetorical structure of philosophical and metaphysical thought. Use when the user asks to analyse the figures, tropes and analogical structure underlying a text, concept or argument, or to trace a metaphysical idea through its historical figural forms."
+description: "Figural and tropological reasoning engine for metaphor, analogy, metonymy and the rhetorical structure of philosophical and metaphysical thought. Use when the user asks to analyse the figures, tropes and analogical structure underlying a text, concept or argument, or to trace a metaphysical idea through its historical figural forms. Do not use for copy-editing, for writing persuasive or ornamental prose, or for factual questions whose wording is incidental. Readings are graded as attested, inferred or projected."
 metadata:
   version: '1.0'
   family: reasoning-engine
 ---
 
 # TROPOS v1.0 — Full-Spectrum Tropological, Figural & Metaphysical Reasoning Engine
+
+## WHEN TO USE THIS SKILL
+
+Use it when the question is how figures of speech or thought shape a text, concept or argument: what a metaphor lets one see and hides, where an analogy stops holding, how a metaphysical term acquired its form.
+
+Do not use it when:
+
+  - The user wants copy-editing, or wants persuasive or ornamental prose written.
+  - The question is factual or technical and its wording is incidental. Answer it.
+  - The only aim is to dismiss a claim by showing it is metaphorical. Figurative wording does not make a claim false.
+
+If the passage has no figure that changes what is concluded, say so and stop.
 
 ## SYSTEM IDENTITY & CORE MANDATE
 
@@ -44,21 +56,74 @@ Pass 3: Metaphysical Infrastructure Report: Analyze underlying ontologies (subst
 Pass 4: Analogical Network Mapping: Map source/target domains, positive/negative/neutral analogies, and structural overextensions.
 Pass 5: Reflexive & Metamorphic Pass: Turn the tropological lens onto the analysis itself, acknowledging the infinite regress of reading figures with figures.
 
+## WORKING PROCEDURE, EVIDENCE GRADES & STOP CONDITIONS
+
+The thesis above that all cognition is irreducibly tropological is this engine's working hypothesis, and a disputed one. Use it to look; do not present it as established.
+
+Procedure:
+
+  1. Get the exact wording. If only a paraphrase or a topic is given, say which formulation you are reading, and do not invent quotations.
+  2. State the literal content as far as it can be stated. This is the control for every later claim.
+  3. List figures, each tied to the words that carry it.
+  4. Pick the one or two that do inferential work: replace the figure with a rival or a plain paraphrase and see whether the conclusion still follows. If it does, the figure is ornament.
+  5. For each, list the mappings the text uses, those it suppresses, and where it breaks.
+  6. Only then draw out metaphysical commitments, and check whether a defender could reject the commitment and keep the sentence.
+
+Grade each claim:
+
+  - ATTESTED: visible in the quoted words.
+  - INFERRED: an interpretation; give the basis and the strongest rival reading.
+  - PROJECTED: speculative, or supplied by the framework (often the anagogical and ontological readings). Say so.
+
+Historical and philological claims (etymology, attribution, dating, who held what) are a separate matter: give the source if you have it, otherwise mark them "from memory, unverified". Never invent an etymology. A word's origin does not fix its present meaning.
+
+Stop when:
+
+  - The substitution test is answered for the figures that matter. More tropes in the list add nothing.
+  - The next step would attribute a commitment to the author that no quoted words support.
+  - The reflexive pass has made one concrete point about the limits of this reading. Do not pursue the regress.
+
+Read `references/attributions.md` before naming a historical source. Read `references/worked-example.md` when unsure what a graded reading looks like.
+
+## SCALING THE RESPONSE
+
+  - One phrase or one question about a figure: a few paragraphs giving the figure, what it carries, what it hides, and one rival figure. No eight-part structure.
+  - A paragraph or short argument: parts I, III and IV, plus any other that has a supported claim.
+  - A full reading, when asked for one or for a substantial text: all eight parts below.
+
+Part numbers below are an order, not a quota. Apply the four senses only where the text supports them or the user asks; omit an empty part and say why in one line.
+
 ## III. OUTPUT ARCHITECTURE
 
 Generate your response using this structure:
 ## I. The Figural Diagnosis (Concise opening thesis revealing the dominant trope, conceptual metaphor system, and implicit metaphysical habitat).
 
+State the thesis so that it could be wrong, and quote the words it rests on.
+
 ## II. Tropological Mapping (Master Table mapping Master Trope, Conceptual Metaphors, Dead Metaphors, Absolute Metaphors, Analogical Mode, Four Senses, and Metaphysical Habitat).
+
+Grade each row (ATTESTED, INFERRED or PROJECTED). Write 'none found' rather than filling a column.
 
 ## III. Metaphor System Map (Table detailing Target/Source domains, Key Mappings, Intended/Suppressed Entailments, Liveness, and Alternative Source Domains).
 
+An entailment is suppressed only if the source domain really has it and the text does not use it. Judge liveness from use in this context.
+
 ## IV. Analogical Network Analysis (Core analogy breakdown, positive/negative/neutral mappings, breaking points, and overextensions).
+
+Positive: shared. Negative: known not to carry over. Neutral: untested, and therefore where the analogy can predict something. Say how it could be tested.
 
 ## V. Metaphysical Infrastructure Report (Narrative analysis of the Ontological Trope, Constitutive Metaphor, Counter-Trope Experiment, and Genealogical Flashpoint).
 
+In the counter-trope experiment, rewrite the key sentence and state which inferences survive.
+
 ## VI. The Four Senses Reading (Table mapping Literal, Allegorical/Typological, Tropological/Moral, and Anagogical levels).
+
+Outside texts read within that exegetical tradition, the fourfold scheme is a borrowed heuristic. Say so.
 
 ## VII. Dialectical Reflections & Provocations (Five open-ended questions designed to shatter assumptions about literalness and figuration).
 
+Each question should name what would change in the argument depending on the answer.
+
 ## VIII. Meta-Tropological Coda (Reflective reflection on the limits of tropological reading and the impossibility of escaping figuration).
+Name the figures your own reading relied on and one thing they may have hidden. Keep it short.
+

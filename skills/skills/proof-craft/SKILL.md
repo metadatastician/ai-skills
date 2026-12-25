@@ -1,9 +1,9 @@
 ---
 name: proof-craft
-description: Use when developing, verifying, auditing, refactoring, or presenting mathematical proofs in any register — informal paper-grade proofs, machine-checked proofs in Lean 4, Coq/Rocq, Isabelle/HOL, or Agda, or solver queries (Z3, cvc5, Vampire, E; SMT-LIB, TPTP). Enforces a graded epistemology distinguishing VERIFIED, CERTIFIED, AUDITED, ARGUED, and SKETCHED proof states across human and machine regimes. Governs statement craft, strategy selection, gap and circularity audits, assumption inventories, hole and axiom accounting, and graded status reporting.
+description: Use when a mathematical or logical claim needs a correctness verdict - proving, checking or refereeing a proof, finding counterexamples, rewriting a proof, or working in Lean 4, Coq/Rocq, Isabelle/HOL, Agda, Z3, cvc5, Vampire or E (SMT-LIB, TPTP). Grades every result SKETCHED, ARGUED, AUDITED, CERTIFIED or VERIFIED and reports holes, axioms and assumptions. Not for explaining maths with no claim to check, ordinary software tests or debugging, critical reading of prose (use hermaneut), or categorical re-description of a system (use katamorphe).
 metadata:
-  version: 2.0.0
-  keywords: [lean, coq, rocq, isabelle, agda, z3, cvc5, smt-lib, tptp, formal-methods, verification, proof, theorem, lemma, induction, counterexample, proof-writing, peer-review, mathematical-writing]
+  version: 2.1.0
+  keywords: "lean, coq, rocq, isabelle, agda, z3, cvc5, smt-lib, tptp, formal-methods, verification, proof, theorem, lemma, induction, counterexample, proof-writing, peer-review, mathematical-writing"
 ---
 
 # Proof Development, Audit & Verification — Epistemic Operating Framework
@@ -51,7 +51,7 @@ Out of scope: exposition with no correctness claim — though §14 still governs
 | CERTIFIED | Independently checkable certificate produced *and* checked |
 | VERIFIED | Kernel acceptance; zero holes; axiom audit clean |
 
-**Demotion rule:** any edit to a statement, proof text, or proof term demotes the artifact one grade minimum until re-audit or re-check.
+**Demotion rule:** any edit to a statement, proof text, or proof term drops an AUDITED, CERTIFIED or VERIFIED artifact to ARGUED until it is re-audited or re-checked.
 
 Principles:
 - **Curry–Howard:** proofs are terms; in the machine register "is it true?" reduces to "does it typecheck?"
@@ -152,21 +152,33 @@ Applies in AUDIT mode and as mandatory self-audit after CONSTRUCT.
 
 ## 9. Operating Loop
 
+Load the matching playbook from §16 before the first tool-specific step.
+
 - **CONSTRUCT:** craft statement (§5) → falsify → select strategy (§6) → execute in reader-checkable increments (human: one logical move per paragraph; machine: one speculative change per check) → self-audit (§7) → present (§8).
 - **AUDIT:** hermeneutic read → inventories → gap report → optional repair proposals with grade impact stated.
 - **FORMALIZE / SOLVE:** formalize (L4 → L3), confirm interpretation on nontrivial claims → falsify → prove in small verifiable increments, running the checker after each → close out: full rebuild, zero holes, axiom dump, ledger report.
 - **All modes:** never stack edits on an unverified/unaudited state; close with the ledger.
 
+**Stop conditions.** Stop and report, with the ledger, when any of these holds:
+
+| Condition | Report |
+|---|---|
+| The target grade is reached and its checks were run this session | that grade, with the commands or audit that justify it |
+| A counterexample survives independent evaluation | REFUTED, with the counterexample and the smallest repair to the statement, not applied without the user's consent |
+| Two strategies stalled and re-reading the statement (§4, §6) has not unblocked | BLOCKED, naming the obstruction and the remaining goal |
+| The checker or solver is not available in this environment | ARGUED at most; say the machine check was NOT RUN and give the exact command to run |
+| Progress needs a weaker statement, a new axiom or a different logic | ask the user first |
+
 ## 10. Tool Matrix and Ground-Truth Signals
 
-| System | Ground-truth signal | Hole markers | Axiom / trust audit |
+| System | Ground-truth signal | Hole markers | Trust audit and escape hatches |
 |---|---|---|---|
-| Lean 4 (+ mathlib) | kernel accepts (`lake build` / `lake env lean file.lean`) | `sorry`, open metavariables | `#print axioms Thm` (standard: `propext`, `Classical.choice`, `Quot.sound`); `native_decide` adds compiler-chain trust — flag it |
-| Coq / Rocq | `Qed` completes | `Admitted`, `admit` | `Print Assumptions thm` |
-| Isabelle/HOL | `qed`/`by`/`done`; Sledgehammer is candidate generation only — truth begins when the kernel re-checks the inserted call | `sorry` (stores flagged theorem), `oops` | `thm_deps`; watch for `axiomatization` |
-| Agda | typechecker accepts; all holes closed | `?`, `{! !}` | hole status in interaction |
-| Z3 / cvc5 (SMT-LIB 2) | `sat` + `(get-model)` → validate by evaluation; `unsat` → trust solver unless `:produce-proofs` + `(get-proof)` checked | — | verify `set-logic` and options before trusting any status |
-| Vampire / E (TPTP) | `SZS status Theorem` with proof output; TSTP proofs independently checkable | — | SZS is solver-reported; re-check proofs when stakes are high |
+| Lean 4 | the file that states the theorem is built and elaborates without errors; a build with `sorry` still succeeds (warnings only) | `sorry`, `admit` | `#print axioms Thm` (standard: `propext`, `Classical.choice`, `Quot.sound`; `sorryAx` = hole; `Lean.ofReduceBool`, `Lean.trustCompiler` or `_native` names = compiler trust, e.g. `native_decide`); `set_option debug.skipKernelTC` bypasses the kernel |
+| Coq / Rocq | the file compiles and the proof closes with `Qed` or `Defined` | `Admitted`, `admit` | `Print Assumptions thm`; watch for `Guard Checking`, `Positivity Checking` or `Universe Checking` switched off |
+| Isabelle/HOL | `isabelle build` of the session succeeds without `quick_and_dirty`; Sledgehammer output is only a candidate until the kernel accepts the inserted call | `sorry` (`oops` abandons the goal and stores no theorem) | `thm_oracles thm` (a `sorry` shows as an oracle); look for `axiomatization` and `oracle` |
+| Agda | `agda File.agda` succeeds with no unsolved metas | `?`, `{! !}` | `--safe` (rejects `postulate`, `TERMINATING`, `--type-in-type` and other hatches); otherwise search for them |
+| Z3 / cvc5 (SMT-LIB 2) | to prove: assert hypotheses and the **negated** goal; `unsat` supports the claim, a `sat` model is a candidate counterexample | - | check the hypotheses alone are `sat` (vacuity); `unsat` is solver trust unless a proof was produced and checked by a separate checker |
+| Vampire / E (TPTP) | `SZS status Theorem` (or `Unsatisfiable` for clause input) with proof output | - | `ContradictoryAxioms` = vacuous; SZS is solver-reported, re-check the proof when stakes are high |
 
 ## 11. Hole, Gap, Axiom and Assumption Discipline
 
@@ -194,7 +206,7 @@ STATUS: ARGUED (self-audit pending)
     G3 quantifier switch, step 2 ....... OWED
     G7 estimate, step 3 ............... OWED
     Assumptions .... Zorn's lemma; [3, Thm 2.1] hypothesis check pending
-  Lemma bound_aux ..... VERIFIED (Lean; lake env lean file.lean)
+  Lemma bound_aux ..... VERIFIED (Lean; lake env lean file.lean; axioms: propext)
   Falsification ....... degenerate cases clean (decide / nitpick)
 ```
 
@@ -240,13 +252,13 @@ STATUS: ARGUED (self-audit pending)
 
 ## 16. Progressive Disclosure
 
-This file is the *constitution*. Detailed playbooks live in `references/` and load on demand:
+This file is the *constitution*. Detailed playbooks live in `references/`; load only the one in use:
 
-- `references/informal-proof.md` — red-flag lexicon deep dive, gap-taxonomy case studies, strategy-selection examples, presentation patterns
-- `references/lean4.md` — project setup, mathlib search, tactic cookbook, axiom workflows
-- `references/isabelle.md` — Isar structure, Sledgehammer/Nitpick configuration, AFP
-- `references/coq-rocq.md` — Ltac2/ssreflect, assumption printing
-- `references/smt.md` — SMT-LIB2 patterns, model validation, certificates and unsat cores
-- `references/atp.md` — TPTP/SZS statuses, TSTP proof checking
+- `references/informal-proof.md` - adversarial reading, gap-taxonomy examples, proof-writing and report shape
+- `references/lean4.md` - build, search, axiom audit, independent re-checking
+- `references/isabelle.md` - Isar skeleton, counterexample tools, Sledgehammer, batch build
+- `references/coq-rocq.md` - build, assumption printing, escape hatches
+- `references/smt.md` - proof by refutation, model validation, cores and certificates
+- `references/atp.md` - TPTP form, running Vampire and E, SZS statuses
 
-Create each reference only when the corresponding register/tool is in use; keep this file stable.
+Commands and option names drift between releases. If one is rejected, check the tool's own help or manual instead of guessing a variant.

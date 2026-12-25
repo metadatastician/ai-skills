@@ -4,7 +4,7 @@ This reference supports conversations about representing origami mathematically.
 
 ## Origami as piecewise isometry
 
-An origami fold maps a flat sheet into 3D by preserving distances within each face of the crease pattern. Creases create hinges; faces remain locally rigid in ideal rigid origami. A design must respect:
+An ideal folded state maps the flat sheet into space without stretching or tearing: distances measured along the paper are preserved. Layers may touch but must not pass through one another. Faces staying flat and rigid *during* the motion is the stronger condition of rigid origami, and not every foldable model meets it. For flat-fold conditions see `flat-foldability.md`. A design must respect:
 
 - sheet continuity;
 - crease graph structure;
@@ -15,7 +15,7 @@ An origami fold maps a flat sheet into 3D by preserving distances within each fa
 
 ## Topological view
 
-At a coarse level, a folded sheet is an embedding or immersion of a polygonal surface with crease singularities. Folding changes embedding and layer ordering, not the intrinsic metric of each face. This is why arbitrary shape/colour transformations are not valid consequences of folding.
+At a coarse level, a folded sheet is a non-crossing placement of a polygonal surface with creases: in a flat-folded state layers coincide in the plane, so it is usually treated as a limit of embeddings together with a layer order. Folding changes placement and layer order, not the intrinsic metric of the paper. This is why arbitrary shape/colour transformations are not valid consequences of folding.
 
 ## Skein-like representation
 

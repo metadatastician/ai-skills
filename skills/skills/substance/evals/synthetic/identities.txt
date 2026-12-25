@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# SPDX-FileCopyrightText: 2026 metadatastician
+# Each line: the label of a total, then the labels it should sum to.
+# A leading minus subtracts. An optional ~N sets the tolerance (default 0.01).
+total_income grants donations meal_sales catering_contracts
+total_costs staff_costs food_costs rent utilities apportioned_overheads
+surplus total_income -total_costs
+total_meals paid_meals free_meals

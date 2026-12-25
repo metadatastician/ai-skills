@@ -50,31 +50,30 @@ never a pass.
 
 == The current baseline
 
-`benches/baseline.json` records a window of 12 runs. Every one of its twelve
-`sources` entries names the same commit. Its numbers are copied from the
-baseline file below and are not re-measured here.
+`benches/baseline.json` records a window of 12 runs of `main` at commit
+`bcb19914`: the push run and eleven manual dispatches, run one after another on
+2026-12-25. Its numbers are copied from the baseline file below.
 
 [cols="2,1,2,2",options="header"]
 |===
 | Workload | Iterations | Mean median (ns) | Mean leave-one-out ratio
 
-| `escape_hatches` | 5 | 208714204.9 | 6.823
-| `ijson_jcs` | 5 | 176391924.4 | 5.438
-| `required_contexts` | 5 | 12812400.3 | 0.165
-| `root_shape` | 5 | 12782074.1 | 0.164
+| `escape_hatches` | 5 | 151187744.3 | 5.990
+| `ijson_jcs` | 5 | 155341464.2 | 6.221
+| `required_contexts` | 5 | 9415200.2 | 0.148
+| `root_shape` | 5 | 11056733.3 | 0.182
 |===
 
-*Status: the baseline is not yet re-cut* (roadmap item 0.5). It has not been
-reproduced from `main` CI runs of this repository. The reason is practical.
-The CI job writes each run's JSON to a temporary file and discards it, so the
-runs cannot be fetched afterwards. Until they can, the baseline stays as it is
-and this file does not invent a replacement.
+Checked against its own 12 source runs, ratios ran from 0.81 to 1.25 times the
+baseline and absolute medians up to 1.28 times. All runs fell within about an
+hour, so this is likely narrower than the spread across days. The limits were
+not changed, and their reasoning still cites the earlier, wider observations.
 
 == How to re-cut the baseline
 
-. Make CI keep each run's document, for example by uploading
-  `benches/template_bench.sh --json .` output as a workflow artifact. This is a
-  change to a workflow and needs the owner.
+. CI prints each run's document as one `bench-run-json:` line in the job log.
+  Dispatch `proven-tests.yml` on `main` one run at a time, because the workflow
+  cancels an in-progress run on the same ref.
 . Collect at least ten distinct runs from `main`. Put each in a folder named
   with the digits of its run id, for example `runs/123456/run.json`. The script
   takes the run id from that folder name and refuses duplicates.

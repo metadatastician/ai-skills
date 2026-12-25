@@ -105,29 +105,34 @@ strip_idr_comments() {
 }
 
 declare -A STRIPPED_FILE=()
+STRIPPED_LIST=()
 idx_f=0
 for f in "${IDR_FILES[@]}"; do
   idx_f=$((idx_f + 1))
   sf="$STRIP_DIR/$idx_f.idr"
   strip_idr_comments "$f" > "$sf"
   STRIPPED_FILE["$f"]="$sf"
+  STRIPPED_LIST+=("$sf")
 done
 
 # scan_idr_code REGEX — print matching stripped lines as file:line:code.
-# Scan IDR_FILES via STRIPPED_FILE; return 0 if any line matches, 1 otherwise.
+# One grep over all stripped files (a shell read loop grew too slow with the
+# corpus). Return 0 if any line matches, 1 otherwise; a grep error exits 2.
 scan_idr_code() {
-  local pattern="$1" f line_no=0 found=0
-  for f in "${IDR_FILES[@]}"; do
-    line_no=0
-    while IFS= read -r code || [ -n "$code" ]; do
-      line_no=$((line_no + 1))
-      if [[ "$code" =~ $pattern ]]; then
-        printf '%s:%d:%s\n' "$f" "$line_no" "$code"
-        found=1
-      fi
-    done < "${STRIPPED_FILE[$f]}"
-  done
-  return $(( 1 - found ))
+  local out status hit n
+  out="$(grep -aHnE -- "$1" "${STRIPPED_LIST[@]}")"
+  status=$?
+  [ "$status" -eq 1 ] && return 1
+  if [ "$status" -ne 0 ]; then
+    echo "FAIL: NO SCAN WAS PERFORMED — grep failed with status $status." >&2
+    exit 2
+  fi
+  # Map "$STRIP_DIR/<n>.idr:..." back to the n-th source path.
+  while IFS= read -r hit; do
+    hit="${hit#"$STRIP_DIR/"}"
+    n="${hit%%.idr:*}"
+    printf '%s:%s\n' "${IDR_FILES[n - 1]}" "${hit#*.idr:}"
+  done <<<"$out"
 }
 
 if scan_idr_code "$LITERAL_PATTERNS"; then

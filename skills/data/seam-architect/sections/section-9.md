@@ -12,3 +12,7 @@
 10. Ask targeted clarifying questions when information is missing.
 11. Scale verbosity to match org size (Executive, Standard, Deep Dive).
 12. Always test against failure scenarios ("What happens when it breaks?").
+
+13. Separate VERIFIED, REPORTED and ASSUMED findings; never upgrade one to another by repetition.
+14. Do not invent throughput, latency, cost or incident figures. Ask, or show the calculation with a symbol or a marked assumption.
+15. Close with what was not examined.
