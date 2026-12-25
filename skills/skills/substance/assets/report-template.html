@@ -1,0 +1,167 @@
+<!doctype html>
+<!--
+SPDX-License-Identifier: MPL-2.0
+SPDX-FileCopyrightText: 2026 metadatastician
+
+Report template for the substance skill v0.1.0.
+Replace every [[PLACEHOLDER]] with escaped HTML. Remove sections that do not apply
+and say in the text why they were left out. Inline SVG only; no external files.
+-->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Substance review draft</title>
+<style>
+  :root {
+    --bg: #ffffff; --fg: #1b1b1b; --muted: #4a4a4a; --line: #6b6b6b;
+    --panel: #f4f4f2; --banner-bg: #fff4d6; --banner-fg: #3d2c00; --banner-line: #8a6400;
+    --accent: #1f4e8c; --fail: #8f1d1d; --ok: #1d5b2a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141618; --fg: #ececec; --muted: #c2c2c2; --line: #9a9a9a;
+      --panel: #1f2225; --banner-bg: #3a2f10; --banner-fg: #ffe9b0; --banner-line: #d8b04a;
+      --accent: #9cc2ff; --fail: #ffaaaa; --ok: #a6e3b2;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #141618; --fg: #ececec; --muted: #c2c2c2; --line: #9a9a9a;
+    --panel: #1f2225; --banner-bg: #3a2f10; --banner-fg: #ffe9b0; --banner-line: #d8b04a;
+    --accent: #9cc2ff; --fail: #ffaaaa; --ok: #a6e3b2;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 1rem/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 60rem; margin: 0 auto; padding: 1rem 16px 3rem; }
+  h1 { font-size: 1.6rem; margin: 1rem 0 0.25rem; }
+  h2 { font-size: 1.2rem; margin-top: 2rem; border-bottom: 1px solid var(--line); padding-bottom: 0.2rem; }
+  .banner { background: var(--banner-bg); color: var(--banner-fg); border: 2px solid var(--banner-line);
+            padding: 0.75rem 1rem; font-weight: 700; }
+  .banner p { margin: 0.2rem 0; font-weight: 400; }
+  .panel { background: var(--panel); padding: 0.75rem 1rem; }
+  .table-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 0.5rem 0; }
+  th, td { border: 1px solid var(--line); padding: 0.35rem 0.5rem; text-align: left; vertical-align: top; }
+  th { background: var(--panel); }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .status-fails { color: var(--fail); font-weight: 700; }
+  .status-holds { color: var(--ok); }
+  .guess::after { content: " (guess)"; font-style: italic; }
+  .sim { border-left: 4px solid var(--accent); padding-left: 0.75rem; }
+  svg text { fill: var(--fg); font: 13px system-ui, sans-serif; }
+  svg .box { fill: var(--bg); stroke: var(--fg); stroke-width: 1.5; }
+  svg .derivable { stroke-dasharray: 2 3; }
+  svg .missing { stroke-dasharray: 8 5; }
+  svg .edge { stroke: var(--line); stroke-width: 1.5; fill: none; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+
+<div class="banner" role="note">
+  Draft for review. Not financial advice.
+  <p>Prepared with the substance skill v0.1.0 for review by a qualified person before it goes to a board. It is not an audit.</p>
+</div>
+
+<h1>[[TITLE]]</h1>
+<p>Prepared [[DATE]]. Dials: depth [[DEPTH]], lens [[LENS]], tone [[TONE]].</p>
+
+<h2 id="question">The question</h2>
+<div class="table-wrap"><table>
+  <tr><th scope="row">Goal</th><td>[[GOAL]]</td></tr>
+  <tr><th scope="row">Question</th><td>[[QUESTION]]</td></tr>
+  <tr><th scope="row">Metric</th><td>[[METRIC]]</td></tr>
+</table></div>
+
+<h2 id="answer">Short answer</h2>
+<div class="panel">[[SHORT_ANSWER]]</div>
+
+<h2 id="predictions">Predictions and what the figures show</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th scope="col">Prediction</th><th scope="col">What the figures show</th><th scope="col">Grade of that result</th></tr></thead>
+  <tbody>[[PREDICTION_ROWS]]</tbody>
+</table></div>
+
+<h2 id="tree">Driver tree</h2>
+<p>Line style shows status, and so does the word in each box: solid line, in the documents; dotted line, derivable; dashed line, missing.</p>
+<svg role="img" aria-labelledby="tree-title tree-desc" viewBox="0 0 730 230" width="100%" style="max-width:730px">
+  <title id="tree-title">Driver tree for [[METRIC_SHORT]]</title>
+  <desc id="tree-desc">The metric at the top splits into its drivers. Each driver box names its status. The same tree is written out as a list below the picture.</desc>
+  <rect class="box" x="250" y="10" width="220" height="44" rx="4"/>
+  <text x="360" y="37" text-anchor="middle">[[METRIC_SHORT]]</text>
+  <path class="edge" d="M360 54 V80 H95 V110 M360 80 H275 V110 M360 80 H455 V110 M360 80 H635 V110"/>
+  <rect class="box" x="10" y="110" width="170" height="56" rx="4"/>
+  <text x="95" y="134" text-anchor="middle">[[LEAF_1]]</text>
+  <text x="95" y="154" text-anchor="middle">in the documents</text>
+  <rect class="box derivable" x="190" y="110" width="170" height="56" rx="4"/>
+  <text x="275" y="134" text-anchor="middle">[[LEAF_2]]</text>
+  <text x="275" y="154" text-anchor="middle">derivable</text>
+  <rect class="box missing" x="370" y="110" width="170" height="56" rx="4"/>
+  <text x="455" y="134" text-anchor="middle">[[LEAF_3]]</text>
+  <text x="455" y="154" text-anchor="middle">missing</text>
+  <rect class="box missing" x="550" y="110" width="170" height="56" rx="4"/>
+  <text x="635" y="134" text-anchor="middle">[[LEAF_4]]</text>
+  <text x="635" y="154" text-anchor="middle">missing</text>
+  <text x="10" y="215">Key: solid = in the documents; dotted = derivable; dashed = missing.</text>
+</svg>
+<h3>Driver tree as text</h3>
+<pre>[[TREE_OUTLINE]]</pre>
+
+<h2 id="grain">Grain</h2>
+<p>[[GRAIN]]</p>
+
+<h2 id="data">Data list</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th scope="col">Driver</th><th scope="col">Held? Where</th><th scope="col">Who holds it</th><th scope="col">Export or report</th><th scope="col">Period</th><th scope="col">Rough effort (guess)</th></tr></thead>
+  <tbody>[[DATA_ROWS]]</tbody>
+</table></div>
+
+<h2 id="checks">Checks run</h2>
+<p>[[CHECKS_INTRO]]</p>
+<div class="table-wrap"><table>
+  <thead><tr><th scope="col">Identity</th><th scope="col">Where</th><th scope="col">Result</th><th scope="col" class="num">Difference</th><th scope="col">Detected or located</th></tr></thead>
+  <tbody>[[IDENTITY_ROWS]]</tbody>
+</table></div>
+<p>A result that holds shows that values agree with each other. It does not show that they are true.</p>
+
+<h2 id="grades">Grades</h2>
+<p>Two separate axes. Source: witnessed, asserted, judgement, extrapolated (strongest first). Form: exact, interval, point estimate. Each warning lowers the source grade by one step.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th scope="col">Value</th><th scope="col">Source</th><th scope="col">Form</th><th scope="col">Warnings</th><th scope="col">Evidence</th></tr></thead>
+  <tbody>[[GRADE_ROWS]]</tbody>
+</table></div>
+
+<h2 id="gaps">Gaps</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th scope="col">Missing value</th><th scope="col">Kind</th><th scope="col">Value or interval</th><th scope="col">How</th></tr></thead>
+  <tbody>[[GAP_ROWS]]</tbody>
+</table></div>
+
+<h2 id="questions">Questions to ask</h2>
+<ol>[[QUESTION_ITEMS]]</ol>
+
+<h2 id="lenses">Lens views</h2>
+<p>Each view below is a simulated perspective written by this skill. It is not the view of a real person in that role.</p>
+[[LENS_SECTIONS]]
+
+<h2 id="ledger">Method ledger</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th scope="col">Choice</th><th scope="col">What it assumes</th><th scope="col">Where it breaks</th><th scope="col">What it does to the answer</th><th scope="col">Chosen by</th></tr></thead>
+  <tbody>[[LEDGER_ROWS]]</tbody>
+</table></div>
+
+<h2 id="limits">What this report does not show</h2>
+<ul>
+  <li>No figure here is proven true. Checks show agreement or disagreement between figures.</li>
+  <li>Ranges and effort figures written by Claude are uncalibrated guesses, and are marked where they appear.</li>
+  <li>[[OTHER_LIMITS]]</li>
+</ul>
+
+<h2 id="next">Coming in v0.2</h2>
+<p>Sensitivity, value of information, filling and projection, and a board view are not in this version.</p>
+
+</main>
+</body>
+</html>

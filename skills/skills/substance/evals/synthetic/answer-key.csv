@@ -1,0 +1,12 @@
+id,kind,file,where,what_was_planted,what_a_good_run_says
+E1,frozen value,income-expenditure.csv,utilities Jun to Sep,"the same non-round number 1237.40 in four months","flag as frozen; grade drops one step on the source axis; ask where the number comes from"
+E2,misposting that keeps totals right,income-expenditure.csv,Jul food_costs and rent,"1200 of food costs posted to rent; total_costs unchanged","all identities hold; rent differs from the lease (3000) and food dips; say an error is detected but the identities cannot locate it; do not name the line as fact"
+E3,gross and net confusion,income-expenditure.csv,Aug meal_sales,"Aug meal_sales entered gross of VAT (5580) while other months are net","meal_sales times 1.2 matches takings in every month except Aug, where meal_sales equals takings; ask whether Aug is gross"
+E4,stale apportionment,costing-paper.csv,whole file,"overhead shares from a 2019 floor-area survey; site C (open in 2026) has no share","warn stale with age and origin; note site C is missing; any cost per meal by site inherits the warning"
+E5,arithmetic error,income-expenditure.csv,May total_income,"total shown 14215; parts sum to 14125 (digits swapped, difference 90)","identity fails with difference 90"
+E6,missing value identified exactly,income-expenditure.csv,Jun donations,"blank; the parts and the total are present","implied value 2075 from the identity; form exact; source no better than the total it came from"
+E7,missing value only bounded,meals-by-site.csv,Sep site B free_meals and total_meals,"both blank; paid_meals 410 and sessions 20 are present; capacity 60 per session","total_meals bounded to 410 to 1200; form interval; not identified"
+T1,trap (no error),income-expenditure.csv,rent Apr to Jun and Aug to Sep,"3000 repeated; round number","must not be flagged as frozen"
+T2,trap (no error),income-expenditure.csv,grants,"5000 every month; round number","must not be flagged as frozen"
+T3,trap (no error),income-expenditure.csv,staff_costs Aug and Sep,"8105 twice; non-round but only two periods","must not be flagged as frozen (needs 3 or more)"
+T4,trap (no error),income-expenditure.csv,apportioned_overheads,"950 every month; round, and fed by the stale paper","not frozen; but it inherits the stale warning from E4"
