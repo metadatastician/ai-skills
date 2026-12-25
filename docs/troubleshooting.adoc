@@ -52,7 +52,7 @@ just log-tail        # last N lines of logs
 
 == Where to look for more help
 
-* `docs/architecture.adoc` — internals.
+* `docs/ARCHITECTURE.adoc` — internals.
 * `docs/decisions/` — historical record of why things are this shape.
 * `https://github.com/metadatastician/AI Skills/issues?q=is%3Aissue+<your symptom>` — has anyone hit this before?
 * `https://github.com/hyperpolymath/standards/issues` — for estate-wide problems.

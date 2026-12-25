@@ -74,7 +74,7 @@ just lint        # static checks
 . State the *why* in the PR body — what does this dependency unlock?
 . Check provenance (maintained, audited, no malicious history).
 . Pin to a SHA, not a tag.
-. Update `docs/architecture.adoc#Dependencies`.
+. Update `docs/ARCHITECTURE.adoc#Dependencies`.
 
 == Adding an ADR
 

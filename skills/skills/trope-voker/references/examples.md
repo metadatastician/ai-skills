@@ -18,7 +18,7 @@ Operation: `resemble[joy] candidate`.
 Use-model floor:
 
 ```yaml
-quality: Attenuated(3) or better
+quality: Attenuated(mild) or better  # qualitative; no numeric scale is defined
 bearer: Present
 context: Present
 record: Present
@@ -48,11 +48,12 @@ record: source span plus front-end lowering claim
 Transformation:
 
 ```yaml
-operation: realise / project / attenuate
+operation: project + attenuate
 realisation: AffineScript record update
 residue:
   preserves: [field override, copy-like surface intent]
   rejects: [prototype semantics, dynamic property set]
+  check: [object spread copies own enumerable properties and runs getters; say whether the target keeps that]
   requires: [closed record shape, ownership checked]
 ```
 
