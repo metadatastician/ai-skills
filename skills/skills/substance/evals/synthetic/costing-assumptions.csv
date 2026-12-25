@@ -1,0 +1,5 @@
+key,value,unit,source,date
+overhead_pool_monthly,950,GBP per month,2019 budget paper,2019-03
+capacity_per_session,60,meals per session,kitchen manager,2026-01
+lease_rent_monthly,3000,GBP per month,lease schedule,2024-04
+vat_rate_meal_sales,0.20,fraction,finance note (fictional),2026-04
