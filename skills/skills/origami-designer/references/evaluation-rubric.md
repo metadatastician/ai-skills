@@ -6,6 +6,7 @@ Score out of 100.
 
 - Starts from stated shape.
 - Uses legal folds.
+- Where a crease pattern is given, interior vertices pass the checks in `flat-foldability.md`.
 - Does not require cuts/glue unless disclosed.
 - No impossible colour/shape transformation.
 
@@ -42,6 +43,10 @@ Score out of 100.
 
 - Correctly labels pure origami, fold-and-colour, kirigami, papercraft, surface-mapped, or decorative paper.
 - States test status and limitations.
+
+## Gate
+
+If the sequence cannot be folded as written, the design fails whatever its total. If it was not physically folded, report the score as provisional and reasoned-only.
 
 ## Benchmark standard
 

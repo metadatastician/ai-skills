@@ -8,3 +8,12 @@ Generate structured artifacts appropriate for the selected mode and verbosity le
 * Artifact 4: Critical Path Trace (Sequence diagram/trace breakdown with compound availability math, latency budget, weakest link analysis)
 * Artifact 5: Seam Health Dashboard Summary (Overview counts, health distribution, top 5 risks, org gaps, pattern coverage %, security posture %)
 * Artifact 6: Context Map (DDD Bounded Context Map diagram with relationship definitions and risks)
+
+
+Scale the artifacts to the question:
+
+* One seam or one question: a direct answer, the one table or trace that supports it, and the next action.
+* A few seams or one critical path: Artifacts 1 and 3, plus 4 for a path.
+* A system audit: all artifacts that have content. Do not emit empty or invented columns; write UNKNOWN.
+
+Read the scoring rubric before putting any number in a Health Score column.

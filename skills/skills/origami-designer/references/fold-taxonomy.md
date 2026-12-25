@@ -4,8 +4,8 @@ Use this as a compact vocabulary reference.
 
 ## Primitive folds
 
-- Valley fold: bring the paper toward the folder; the crease valley opens upward in diagrams.
-- Mountain fold: fold away from the folder; the crease forms a ridge.
+- Valley fold: bring the paper toward you; the crease forms a trough (a V seen from the side).
+- Mountain fold: fold the paper away, behind; the crease forms a ridge. A valley on one side is a mountain on the other.
 - Unfold: open the paper after setting a crease.
 - Turn over: flip the sheet to work on the other side.
 - Rotate: change page orientation without changing layer order.
@@ -17,7 +17,7 @@ Use this as a compact vocabulary reference.
 - Squash fold: open a pocket and flatten it symmetrically.
 - Pleat: adjacent mountain and valley folds forming a step.
 - Crimp: local pleated displacement, often for heads, beaks, tails, or vehicle fronts.
-- Rabbit ear: two valley folds and one mountain fold gather a triangular flap into a point.
+- Rabbit ear: valley folds along the three angle bisectors of a triangle, plus one mountain fold from where they meet to one side, gather it into a pointed flap.
 - Petal fold: lift a flap while bringing edges to a centre line; common in bird/frog bases.
 - Sink fold: push a point inside the model; advanced for beginners unless shown clearly.
 - Blintz fold: fold corners to the centre.
@@ -28,9 +28,17 @@ Use this as a compact vocabulary reference.
 - Kite base: two adjacent edges folded to a diagonal; useful for heads, ears, tails, dresses.
 - Preliminary/square base: collapse from diagonal and horizontal/vertical creases; used in many animals and flowers.
 - Waterbomb base: triangular collapsed base; useful for inflatable or petal forms.
-- Fish base: elongated base from kite/preliminary logic; useful for animals.
+- Fish base: elongated base built from the kite base with two rabbit-eared points; useful for animals.
 - Bird base: preliminary base plus petal folds; cranes and more advanced animals.
-- Frog base: bird-base extension; advanced for beginners.
+- Frog base: made from the preliminary or waterbomb base by squash folding and petal folding each of the four flaps; not an extension of the bird base. Advanced for beginners.
+
+## Beyond single-sheet flat folds
+
+- Modular: many folded units locked together without glue (for example Sonobe units).
+- 3D unit folding: large numbers of small triangular units stacked into solid shapes.
+- Action models: parts that move when pulled or pressed (flapping bird, jumping frog, snapping beak).
+- Kinetic structures: flexagons, waterbomb tessellation tubes, Miura-ori and other folded surfaces that expand or flex. A machine-like assembly usually combines several of these and needs a physical test for every joint.
+- Curved and wet folding: rely on the material; the flat-fold vertex conditions do not apply to curved creases.
 
 ## Instruction discipline
 
