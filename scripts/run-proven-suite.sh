@@ -246,6 +246,8 @@ if [ "$RUN_BENCH" -eq 1 ]; then
     BENCH_TMP="$(mktemp)"
     run_lane "Template benchmark execution (--json)" \
       bash -c "bash benches/template_bench.sh --json . > '$BENCH_TMP'"
+    # One line per run, so a baseline can be re-cut from CI logs (benches/README.adoc).
+    printf 'bench-run-json: %s\n' "$(jq -c . "$BENCH_TMP")"
     run_lane "Six-Sigma leave-one-out benchmark regression gate" \
       bash scripts/check-bench-regression.sh "$BENCH_TMP" benches/baseline.json
   fi
